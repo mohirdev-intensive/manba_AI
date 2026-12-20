@@ -1,38 +1,84 @@
-# PRD — Product Requirements Document
+# PRD — manba_AI
 
-> Faza 1 da birinchi versiya (nima va nega), Faza 3 da batafsil versiya.
-> Stakeholder hal qilishi kerak bo'lgan savollar → `OPEN_QUESTIONS.md`. Taxminlar **ASSUMPTION** deb belgilanadi.
+> Nima va nega quramiz. Texnik stack Faza 3 da yoziladi.
+> Buyurtmachi o'ylab topilgan, uni AI o'ynaydi: `inputs/01-buyurtmachi-xati.md`. Hali tasdiqlanmagan joylar **ASSUMPTION** deb belgilangan.
 
-- **Versiya:** 0.1 · **Sana:** YYYY-MM-DD · **Holat:** draft
+- **Versiya:** 0.1 · **Sana:** 2026-12-21 · **Holat:** 1-versiya, dasturchi tasdiqlagan (2026-12-21)
 
 ## 1. Muammo
-<Qanday muammo bor, kimda, hozir qanday hal qilinyapti.>
+Kerakli javob ko'pincha uzun va ko'p hujjatlar ichida bo'ladi. Uni qo'lda qidirish sekin, oddiy AI chat esa
+manbasiz javob beradi yoki o'ylab topadi, shuning uchun unga tekshirmasdan ishonib bo'lmaydi.
+
+Misol (Namuna Bank): mijoz liniyada kutib turganda yangi operator javobni o'nlab qoidadan qidiradi, ikki operator
+bir savolga ikki xil javob beradi, noto'g'ri javob esa qimmatga tushadi.
 
 ## 2. Maqsad va muvaffaqiyat mezonlari
-<Loyiha nimaga erishishi kerak. Qanday o'lchaymiz (metrikalar).>
+Foydalanuvchi o'z hujjatlari bo'yicha oddiy so'zlar bilan savol beradi va qisqa, manbasini tekshirsa bo'ladigan javob oladi.
+
+| Ko'rsatkich | Maqsad | Qanday o'lchanadi |
+|---|---|---|
+| To'g'ri band topilishi | kamida 90% | Namuna Bank, 40 savolli test |
+| Javob to'g'riligi | kamida 85% | shu test; to'g'ri javoblarni dasturchi tekshirgan |
+| Javob vaqti | odatda 10 soniyagacha | shu testda |
+
+Bular maqsad, natija emas. O'lchangan raqam past chiqsa, o'shasi yoziladi.
 
 ## 3. Foydalanuvchilar (personas)
 | Rol | Kim | Asosiy ehtiyoj |
 |---|---|---|
+| Hujjat egasi | Istalgan sohadagi odam, o'z hujjatlari bor | Hujjatini yuklab, tez va ishonchli javob olish |
+| Operator (namuna) | Namuna Bank aloqa markazining yangi xodimi | Mijoz kutayotganda qoidani bandi bilan topish |
+| Birinchi marta kirgan odam | Loyihani ko'rayotgan tekshiruvchi yoki ish beruvchi | Hujjat qidirmasdan darrov sinab ko'rish |
 
 ## 4. Asosiy foydalanish ssenariylari (user stories)
-- Men <rol> sifatida <nima qilmoqchiman>, chunki <nega>.
+- Men hujjat egasi sifatida fayl yuklab savol bermoqchiman, chunki hammasini o'qib chiqishga vaqtim yo'q.
+- Men operator sifatida javob yonida hujjat nomi va bandini ko'rmoqchiman, chunki mijozga aniq gapirishim kerak.
+- Men operator sifatida javob yo'qligini ochiq bilmoqchiman, chunki noto'g'ri va'da qimmatga tushadi.
+- Men birinchi marta kirgan odam sifatida tayyor namunada sinab ko'rmoqchiman, chunki qo'limda hujjat yo'q.
 
 ## 5. Funksional talablar
-| ID | Talab | Muhimlik (Must/Should/Could) |
+| ID | Talab | Muhimlik |
 |---|---|---|
-| F1 | | Must |
+| F1 | Hujjatlar bo'yicha o'zbekcha va ruscha savolga qisqa javob | Must |
+| F2 | Har javobda hujjat nomi va bandi; bosilsa asl matn ochiladi | Must |
+| F3 | Javob hujjatda bo'lmasa, "topilmadi" deydi, taxmin qilmaydi | Must |
+| F4 | Ikki hujjat bir-biriga zid bo'lsa, shuni aytadi va ikkala manbani ko'rsatadi | Must |
+| F5 | Namuna Bank hujjatlari (15-20 ta) birinchi ekranda tayyor turadi | Must |
+| F6 | 40 savolli sifat testi: band topilishi va javob to'g'riligi alohida o'lchanadi | Must |
+| F7 | Har savolning tokeni va narxi yoziladi, kunlik limit bor | Must |
+| F8 | Promptlar alohida, versiyalangan faylda; o'zgarsa, sifat testi qayta ishlaydi | Must |
+| F9 | Hujjat yuklash: PDF, Word, matn; 5 tagacha fayl, har biri 10 MB gacha (sonlar ASSUMPTION, Faza 2 da tekshiriladi) | Should |
+| F10 | Yuklangan fayl faqat egasiga ko'rinadi va 24 soatdan keyin o'chadi (muddat ASSUMPTION) | Should, F9 bilan birga |
+| F11 | Yuklashdan oldin "matn tashqi AI xizmatiga yuboriladi, maxfiy hujjat yuklamang" ogohlantirishi va rozilik belgisi | Should, F9 bilan birga |
+| F12 | Javobga foydali/foydasiz bahosi | Could |
+
+Vaqt yetmasa, avval F12, keyin F9-F11 keyingi versiyaga o'tadi. Yuklash asosiy g'oya bo'lgani uchun uni saqlashga harakat qilinadi.
 
 ## 6. Nofunksional talablar
-<Tezlik, foydalanuvchilar soni, xavfsizlik, til(lar), mobil, SEO, accessibility.>
+- **Umumiylik:** kod, prompt va interfeysda sohaga xos so'z bo'lmaydi.
+- **Xavfsizlik:** hujjat ichidagi matn buyruq emas, ma'lumot; ochiq sahifada so'rovlar soni cheklanadi; kalitlar kodda turmaydi.
+- **Byudjet:** iloji boricha bepul; pullik xizmat faqat dasturchi roziligi bilan.
+- **Qurilma:** telefon va kompyuterda ishlaydi (ASSUMPTION).
+- **Interfeys tili:** o'zbekcha (ASSUMPTION).
+- **Muddat:** taxminan 2026-12-27, aniq sana tasdiqlanmagan.
 
 ## 7. Doiradan tashqari (Out of scope)
-<Bu versiyada nima QILINMAYDI.>
+Skaner qilingan PDF, akkauntlar va rollar, hujjatlarni doimiy saqlash, bank mijozi uchun chat, ovoz, CRM bilan ulash,
+moliyaviy maslahat, haqiqiy bank hujjatlari yoki mijozlarning shaxsiy ma'lumoti.
 
 ## 8. Ekranlar / sahifalar ro'yxati
-<Asosiy sahifalar va ulardagi elementlar.>
+1. **Asosiy ekran:** savol maydoni, javob va manbalar; Namuna Bank tanlangan holda turadi, yonida "O'z hujjatingni yukla".
+2. **Manba oynasi:** hujjatning asl matni, kerakli band ajratib ko'rsatilgan.
+3. **Yuklash oynasi:** ogohlantirish, rozilik belgisi, fayl tanlash, cheklovlar.
 
 ## 9. Texnik yo'nalish (Faza 3 da to'ldiriladi)
-Batafsil: `ARCHITECTURE.md`, `decisions.md`.
+Intensiv mavzusi LLM API va embedding ishlatishni talab qiladi. Qolgani: `ARCHITECTURE.md`, `decisions.md`.
 
 ## 10. Xavf va taxminlar
+| Xavf | Nima qilamiz |
+|---|---|
+| Muddat juda qisqa | Ish tartibi: savol-javob va manba → sifat testi → yuklash → deploy |
+| Namuna hujjatlar va test savollarini AI yozadi, natija sun'iy yaxshi chiqishi mumkin | To'g'ri javoblarni dasturchi tekshiradi; README da shu cheklov ochiq yoziladi |
+| Sifat faqat bank namunasida o'lchanadi | README da boshqa hujjatlarda natija boshqacha bo'lishi mumkinligi yoziladi |
+| O'zbekcha matnda qidiruv sifati past bo'lishi mumkin | Faza 2 da tekshiriladi |
+| Ochiq sayt xarajatni oshirib yuborishi mumkin | Kunlik limit va so'rovlar cheklovi |

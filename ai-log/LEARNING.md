@@ -13,3 +13,11 @@
 - **Tekshiruv savoli:** ...
 - **Holat:** needs review | understood
 -->
+
+## 2026-12-21 — Brainstormda nimaga e'tibor beriladi
+- **Faza / stage:** 1
+- **Qaror / vaziyat:** Texnologiya tanlashdan oldin muammo, foydalanuvchi, chegara va "tayyor" mezonini aniqlaymiz.
+- **Nega:** Muammo noaniq bo'lsa, yaxshi yozilgan kod ham keraksiz narsa bo'lib chiqadi. Hujjatdagi xatoni tuzatish koddagidan arzon.
+- **Muqobil:** Darrov kichik prototip qurish. Texnik jihatdan bo'lish-bo'lmasligi noma'lum bo'lganda yaxshiroq.
+- **Tekshiruv savoli:** "Qaysi bazani ishlatamiz?" nega brainstorm savoli emas?
+- **Holat:** needs review
