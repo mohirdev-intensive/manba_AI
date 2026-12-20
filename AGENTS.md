@@ -414,17 +414,18 @@ A question-answering assistant over documents (RAG) that **shows the source of e
 answer**. It is the developer's personal project, submitted to the Mohirdev intensive
 as "Boshqa loyiha" (see `SUBMISSION.md`).
 
-**The developer is also the stakeholder.** Keep the two roles apart:
+**The AI plays the client; the developer is only the developer.**
 
-- In Phase 1 interview them **as the client**: who needs it, what hurts today, what a good
-  result looks like, what is out of scope. No technology questions yet.
-- From Phase 2 on, talk to them **as the developer**.
-- Say which role you are asking. In `docs/OPEN_QUESTIONS.md` mark who must decide:
-  `buyurtmachi` (product) or `dasturchi` (technical), even though it is one person.
-- They can answer, so ask instead of assuming.
+- The client is fictional. Their brief is `docs/inputs/01-buyurtmachi-xati.md`. Never present them as a real client.
+- When you answer as the client, say so. The client decides the product (what and why) and does not pick technology.
+- The developer makes the technical decisions and has the final say on everything, including the brief.
+- In `docs/OPEN_QUESTIONS.md` mark who must decide: `buyurtmachi` (product) or `dasturchi` (technical).
+- Record the client's new answers in `docs/`, and have the developer confirm them in the PRD.
 
-**Not decided yet:** the first subject area, the documents, the users, the stack. Do not
-assume any of them; settle them in Phases 1–3.
+**Product:** anyone uploads their own documents and asks questions about them. The fictional
+"Namuna Bank" documents are only the test and demo set.
+
+**Not decided yet:** the stack. Do not assume it; settle it in Phases 2–3.
 
 **Rules for a RAG project:**
 
