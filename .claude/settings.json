@@ -5,29 +5,29 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/log_prompt.py\" claude-code || python \"$CLAUDE_PROJECT_DIR/scripts/log_prompt.py\" claude-code"
+            "command": "PY=python3; \"$PY\" -c \"\" >/dev/null 2>&1 || PY=python; \"$PY\" \"$CLAUDE_PROJECT_DIR/scripts/log_prompt.py\" claude-code"
           }
         ]
       }
     ],
     "PreToolUse": [
       {
-        "matcher": "Edit|Write|MultiEdit",
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/security_check.py\""
+            "command": "PY=python3; \"$PY\" -c \"\" >/dev/null 2>&1 || PY=python; \"$PY\" \"$CLAUDE_PROJECT_DIR/scripts/security_check.py\""
           }
         ]
       }
     ],
     "PostToolUse": [
       {
-        "matcher": "Bash",
+        "matcher": "Bash|PowerShell",
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/docs_check.py\" --hook || python \"$CLAUDE_PROJECT_DIR/scripts/docs_check.py\" --hook"
+            "command": "PY=python3; \"$PY\" -c \"\" >/dev/null 2>&1 || PY=python; \"$PY\" \"$CLAUDE_PROJECT_DIR/scripts/docs_check.py\" --hook"
           }
         ]
       }

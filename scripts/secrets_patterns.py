@@ -1,5 +1,14 @@
 """Shared patterns for things that look like real secrets (used by the hooks)."""
 import re
+import sys
+
+
+def use_utf8():
+    """Windows defaults to a legacy code page; hook JSON and our docs are UTF-8."""
+    for stream in (sys.stdin, sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+
 
 PATTERNS = [
     ("Anthropic API key", re.compile(r"sk-ant-[A-Za-z0-9_\-]{20,}")),
@@ -8,6 +17,7 @@ PATTERNS = [
     ("GitHub token", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{30,}")),
     ("Google API key", re.compile(r"\bAIza[0-9A-Za-z_\-]{30,}")),
     ("Telegram bot token", re.compile(r"\b\d{8,10}:AA[A-Za-z0-9_\-]{30,}")),
+    ("Hugging Face token", re.compile(r"\bhf_[A-Za-z0-9]{30,}")),
     ("Slack token", re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{10,}")),
     ("Stripe live key", re.compile(r"\b[rs]k_live_[A-Za-z0-9]{20,}")),
     ("Private key block", re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |PGP )?PRIVATE KEY-----")),

@@ -39,7 +39,7 @@ Bu shablon aynan shularni isbotlaydigan izlarni (prompts, qarorlar, learning log
 
 ### 1. Fork qiling
 Yuqoridagi **Use this template** → **Create a new repository** tugmasini bosing (yoki **Fork**).
-Repo nomini loyihangizga moslang, masalan `mall-portal`. **Public** qiling, ish beruvchilar ko'rishi uchun.
+Repo nomini loyihangizga moslang, masalan `manba_AI`. **Public** qiling, ish beruvchilar ko'rishi uchun.
 
 ### 2. Kompyuteringizga oling
 ```bash
@@ -67,7 +67,7 @@ AI ga shunday yozing (o'zbekcha yozishingiz mumkin):
 ```text
 Salom! Men shu shablon bilan yangi loyiha boshlayapman. AGENTS.md ni o'qi,
 TODOS.md ni ko'r va Faza 1 (brainstorm) ni boshlaymiz.
-Loyiha: projects/mall-portal (savdo markazi uchun onlayn portal).
+Loyiha: manba_AI (hujjatlardan savol-javob qiladigan AI yordamchi).
 ```
 
 Tekshirish: bir-ikki xabardan keyin `ai-log/raw/` va `ai-log/sessions/` da bugungi sana bilan fayl paydo bo'lishi kerak.
@@ -127,6 +127,7 @@ VERSION, CHANGELOG.md  ← versiyalar va o'zgarishlar
 PORTFOLIO.md           ← oxirida siz yozasiz
 docs/
   PRD.md, OPEN_QUESTIONS.md (siz yoki buyurtmachi hal qiladigan savollar), RESEARCH.md, ARCHITECTURE.md, STAGES.md, DEPLOY.md
+  inputs/              ← boshlang'ich materiallar
   brainstorm/          ← brainstorm suhbatlari xulosalari
   decisions.md         ← har bir muhim qaror: nega, nima rad etildi, qachon qayta ko'rish
   lessons.md           ← xatolar va ulardan chiqarilgan qoidalar
@@ -137,20 +138,16 @@ ai-log/
   LEARNING.md          ← nimani o'rgandingiz
   COSTS.md             ← vaqt, tokenlar, pul: loyiha qanchaga tushdi
   PROGRESS.md          ← o'sish statistikasi
-projects/              ← loyiha g'oyalari va asosiy topshiriq
+projects/              ← loyiha g'oyalari
 guide/                 ← har faza uchun qo'llanma
 scripts/               ← hooklar: prompt logger, xavfsizlik, hujjat tekshiruvi, statistika
 ```
 
-## Topshiriq va topshirish
+## Topshirish
 
-Asosiy topshiriq: **[projects/mall-portal](../projects/mall-portal/README.md)** — real buyurtmachi bilan bo'lgan suhbat asosida savdo markazi uchun onlayn portal.
-Hamma bir xil loyihani qiladi, lekin har kimning yechimi, dizayni va qarashi o'zgacha bo'ladi.
+Muddat va tekshiruv ro'yxati: [SUBMISSION.md](../SUBMISSION.md). Formada **Boshqa loyiha** tanlanadi.
 
-**1–2 hafta ichida** natijani yuboring: [SUBMISSION.md](../SUBMISSION.md).
-Eng yaxshi ishlar mualliflari Mohirdev jamoasiga taklif qilinishi mumkin.
-
-Keyin to'xtamang: [projects/SUGGESTED_PROJECTS.md](../projects/SUGGESTED_PROJECTS.md) dan yana 3–4 ta loyiha tanlang. Har biri bilimingizdagi **boshqa** bo'shliqni to'ldirsin.
+Keyingi loyihalar uchun g'oyalar: [projects/SUGGESTED_PROJECTS.md](../projects/SUGGESTED_PROJECTS.md).
 
 ---
 

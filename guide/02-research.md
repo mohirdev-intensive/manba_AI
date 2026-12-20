@@ -9,15 +9,15 @@ Vositalar, modellar va narxlar har oy o'zgaradi. Yaxshi dasturchi taklif qilishd
 
 ## Nimalarni o'rganasiz
 1. **O'xshash loyihalar.** Boshqalar bu muammoni qanday hal qilgan? Nimasi yaxshi, nimasi yomon?
-2. **Qiyin qismlar.** Masalan, mall portalda: interaktiv qavat xaritasi qanday quriladi? Do'konlar ma'lumotini kim va qanday yangilaydi?
+2. **Qiyin qismlar.** Loyihangizda eng ko'p noaniqlik qayerda? Boshqalar uni qanday hal qilgan? Hujjatlar qayerdan olinadi, litsenziyasi qanday?
 3. **Vositalar va stack.** Qaysi framework, database, hosting mos keladi? Bepul limitlari qancha?
 4. **AI modellar va API lar** (kerak bo'lsa). Qaysi model, qancha turadi, qanday cheklovlari bor?
 
 ## Qanday qilinadi
 ```text
 Faza 2: research. docs/PRD.md ni o'qi. Hech narsa taklif qilishdan oldin internetdan tadqiq qil:
-1) savdo markazlari uchun o'xshash portallar (kamida 5 ta, havolalar bilan),
-2) interaktiv qavat xaritasini qilishning usullari,
+1) <mavzu> bo'yicha o'xshash loyihalar (kamida 5 ta, havolalar bilan),
+2) <eng qiyin qism> ni qilishning usullari,
 3) mos stack va bepul hosting variantlari, hozirgi limitlari bilan.
 Har bir faktga manba havolasi va sanani qo'y. Faktlarni o'z fikringdan ajrat.
 Natijani docs/RESEARCH.md ga yoz, oxirida qisqa tavsiya ber.

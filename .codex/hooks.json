@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$(git rev-parse --show-toplevel)/scripts/log_prompt.py\" codex || python \"$(git rev-parse --show-toplevel)/scripts/log_prompt.py\" codex"
+            "command": "PY=python3; \"$PY\" -c \"\" >/dev/null 2>&1 || PY=python; \"$PY\" \"$(git rev-parse --show-toplevel)/scripts/log_prompt.py\" codex"
           }
         ]
       }
@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$(git rev-parse --show-toplevel)/scripts/docs_check.py\" --hook || python \"$(git rev-parse --show-toplevel)/scripts/docs_check.py\" --hook"
+            "command": "PY=python3; \"$PY\" -c \"\" >/dev/null 2>&1 || PY=python; \"$PY\" \"$(git rev-parse --show-toplevel)/scripts/docs_check.py\" --hook"
           }
         ]
       }

@@ -17,6 +17,9 @@ import re
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from secrets_patterns import use_utf8  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
 CL_HEAD = re.compile(r"^## (\d{4}-\d{2}-\d{2}) — (.+?)(?: \((\d+\.\d+\.\d+)\))?$")
@@ -112,7 +115,7 @@ def hook():
     notes = check()
     if m.group(1) == "commit":
         changed = subprocess.run(["git", "-C", ROOT, "show", "--name-only", "--format=", "HEAD"],
-                                 capture_output=True, text=True).stdout.split()
+                                 capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.split()
         if not any(os.path.basename(f) in ("CHANGELOG.md", "TODOS.md", "VERSION", "README.md") for f in changed):
             notes.append("This commit changed no docs file. If the change is notable, update CHANGELOG.md, "
                          "VERSION and README.md; either way keep '## Now' in TODOS.md current.")
@@ -126,6 +129,7 @@ def hook():
 
 
 if __name__ == "__main__":
+    use_utf8()
     if "--hook" in sys.argv:
         try:
             hook()

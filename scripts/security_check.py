@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Block edits that put secrets into code (pre-edit hook).
 
-Claude Code: PreToolUse on Edit|Write|MultiEdit. Gemini CLI: BeforeTool on
+Claude Code: PreToolUse on Edit|Write|MultiEdit|NotebookEdit. Gemini CLI: BeforeTool on
 write_file|replace. Reads the hook JSON on stdin; if the new content contains
 something that looks like a real secret, prints why to stderr and exits 2
 (the tool call is blocked, the AI sees the reason and fixes it).
@@ -12,26 +12,27 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from secrets_patterns import PUBLIC_SECRET_VAR, find_secret  # noqa: E402
+from secrets_patterns import PUBLIC_SECRET_VAR, find_secret, use_utf8  # noqa: E402
 
 TEMPLATE_SUFFIXES = (".example", ".sample", ".template", ".dist")
 
 
 def new_text(tool_input: dict) -> str:
-    parts = [tool_input.get("content"), tool_input.get("new_string")]
+    parts = [tool_input.get("content"), tool_input.get("new_string"), tool_input.get("new_source")]
     for edit in tool_input.get("edits") or []:
         parts.append(edit.get("new_string"))
     return "\n".join(p for p in parts if isinstance(p, str))
 
 
 def main() -> int:
+    use_utf8()
     try:
         data = json.loads(sys.stdin.read() or "{}")
     except json.JSONDecodeError:
         print("{}")
         return 0
     tool_input = data.get("tool_input") or {}
-    path = tool_input.get("file_path") or tool_input.get("path") or ""
+    path = tool_input.get("file_path") or tool_input.get("notebook_path") or tool_input.get("path") or ""
     base = os.path.basename(path).lower()
     if base.startswith(".env") and not base.endswith(TEMPLATE_SUFFIXES):
         print("{}")

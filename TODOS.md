@@ -1,8 +1,8 @@
 ## Now
-Phase 0: the template is forked, nothing started yet. Next step: choose a project in projects/ and start Phase 1 (brainstorm) with the AI.
+Phase 1 (brainstorm) is about to start: manba_AI, a document question-answering assistant that cites its sources. Next step: interview the developer as the client.
 
 ## Open
-- [ ] Choose a project (projects/SUGGESTED_PROJECTS.md)
+- [ ] Choose the first subject area, its users and its documents
 - [ ] Phase 1: brainstorm with AI (guide/01-brainstorm.md)
 
 ## Phases
@@ -14,4 +14,5 @@ Phase 0: the template is forked, nothing started yet. Next step: choose a projec
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
-- [x] Fork the template (0.0.0)
+- [x] Choose the project: idea 3, AI assistant (0.0.0)
+- [x] Create the repo from the template and adapt it (0.0.0)

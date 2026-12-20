@@ -21,3 +21,17 @@ Thumbs.db
 
 # local AI tool state (keep shared config)
 .claude/settings.local.json
+
+# source documents, indexes and model files (the docs say how to get them)
+/data/
+/models/
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.onnx
+.ipynb_checkpoints/
+mlruns/
+wandb/
+kaggle.json
+.streamlit/secrets.toml

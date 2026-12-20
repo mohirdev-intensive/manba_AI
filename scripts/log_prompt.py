@@ -15,7 +15,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from secrets_patterns import redact  # noqa: E402
+from secrets_patterns import redact, use_utf8  # noqa: E402
 
 
 def repo_root() -> str:
@@ -52,6 +52,7 @@ def main() -> None:
 
 if __name__ == "__main__":
     try:
+        use_utf8()
         main()
     except Exception as exc:  # never break the user's prompt
         print(f"log_prompt: {exc}", file=sys.stderr)

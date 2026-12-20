@@ -11,13 +11,13 @@ hech kimga kerak bo'lmagan narsa. Yaxshi dasturchi avval **muammoni** tushunadi.
 
 1. **Materiallarni yig'ing.** O'z loyihangiz bo'lsa: g'oya, referens saytlar, eskizlar.
    Buyurtmachi uchun bo'lsa: uning so'zlari (ovozli xabar, yozishmalar, uchrashuv yozuvlari).
-   Mall portal topshirig'ida hammasi `projects/mall-portal/inputs/` da.
+   Hammasini `docs/inputs/` ga qo'ying.
 2. **Ovozli rejimda gaplashing.** ChatGPT, Claude yoki Gemini ilovasida voice mode yoqing va
    loyihani do'stingizga tushuntirgandek gapiring: kimlar uchun, nima muammo, nima kutilyapti.
    Uzun gapirishdan qo'rqmang. Keyin suhbat matnini `docs/brainstorm/` ga saqlang.
 3. **AI sizga savol bersin.** Coding agentga yozing:
    ```text
-   docs/brainstorm/ va projects/mall-portal/inputs/ ni o'qi. Men bu loyihani tushunishim kerak.
+   docs/brainstorm/ va docs/inputs/ ni o'qi. Men bu loyihani tushunishim kerak.
    Menga 5 tadan savol ber: foydalanuvchilar, maqsad, asosiy funksiyalar, cheklovlar.
    Buyurtmachi javob berishi kerak bo'lgan savollarni OPEN_QUESTIONS.md ga yoz.
    ```
@@ -31,8 +31,8 @@ hech kimga kerak bo'lmagan narsa. Yaxshi dasturchi avval **muammoni** tushunadi.
 
 ## Buyurtmachi uchun ishlaganda
 - Buyurtmachi o'rniga qaror qabul qilmang. Bilmagan narsangiz → `OPEN_QUESTIONS.md`.
-- Mall topshirig'ida buyurtmachiga savol bera olmaysiz, shuning uchun eng muhim savollarga
-  **o'zingiz asosli taxmin** qiling va uni PRD da ASSUMPTION deb yozing. Bu ham baholanadi.
+- Javob kechiksa yoki savol berib bo'lmasa, eng muhim savollarga **o'zingiz asosli taxmin**
+  qiling va uni PRD da ASSUMPTION deb yozing.
 
 ## Keyingi faza
 Brainstorm natijasini **research** bilan mustahkamlang: [02-research.md](02-research.md).

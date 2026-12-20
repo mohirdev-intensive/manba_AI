@@ -9,6 +9,10 @@ Usage:  python3 scripts/prompt_stats.py
 import glob
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from secrets_patterns import use_utf8  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCORE = re.compile(r"\*\*Score:\*\*\s*(\d)(?:\s*/\s*5)?(.*)")
@@ -52,4 +56,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    use_utf8()
     main()

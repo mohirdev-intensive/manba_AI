@@ -1,8 +1,6 @@
 # Loyiha g'oyalari
 
-**Asosiy topshiriq:** [mall-portal](mall-portal/README.md) — hamma shu bilan boshlaydi.
-
-Keyin yana 3–4 ta loyiha qiling. Qoida: **har bir loyiha bilimingizdagi yangi bo'shliqni to'ldirsin.**
+Qoida: **har bir loyiha bilimingizdagi yangi bo'shliqni to'ldirsin.**
 Har biri uchun yangi repo oching (shu shablondan: *Use this template*).
 
 | # | Loyiha | Qanday bo'shliqni to'ldiradi |
