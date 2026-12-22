@@ -1,0 +1,28 @@
+NAMUNA HUJJAT. "Namuna Bank" o'ylab topilgan bank. Bu hujjat haqiqiy emas, faqat sinov uchun yozilgan.
+
+NAMUNA BANK
+ISTE'MOL KREDITI BERISH QOIDALARI
+Tahrir: 3 · Kuchga kirgan sana: 2026-10-01
+
+1-bo'lim. Umumiy qoidalar
+1.1. Iste'mol krediti 18 yoshdan 65 yoshgacha bo'lgan, doimiy daromadi bor jismoniy shaxslarga beriladi.
+1.2. Kredit miqdori 5 000 000 so'mdan 80 000 000 so'mgacha.
+1.3. Kredit muddati 6 oydan 36 oygacha.
+
+2-bo'lim. Ariza berish
+2.1. Ariza filialda yoki bank ilovasi orqali beriladi.
+2.2. Kerakli hujjatlar: shaxsni tasdiqlovchi hujjat va oxirgi 6 oylik daromad haqida ma'lumotnoma.
+2.3. Ariza 2 ish kunida ko'rib chiqiladi. Rad etilsa, mijozga SMS yuboriladi.
+
+3-bo'lim. To'lovlar
+3.1. Oylik to'lov har oyning kredit berilgan kuniga to'g'ri keladigan sanasida amalga oshiriladi.
+3.2. To'lov 1 kundan ortiq kechiksa, kechiktirilgan summaga har kun uchun 0,1% penya hisoblanadi.
+3.3. To'lov 30 kundan ortiq kechiksa, bank kreditni muddatidan oldin to'liq qaytarishni talab qilishi mumkin.
+
+4-bo'lim. Muddatidan oldin to'lash
+4.1. Mijoz kreditni istalgan vaqtda qisman yoki to'liq muddatidan oldin to'lashi mumkin.
+4.2. Muddatidan oldin to'lash uchun jarima olinmaydi.
+4.3. Qisman to'langanda mijoz tanlaydi: oylik to'lov kamayadi yoki kredit muddati qisqaradi.
+
+5-bo'lim. Kreditni yopish
+5.1. Kredit to'liq to'langandan keyin 3 ish kuni ichida bank kredit yopilgani haqida ma'lumotnoma beradi.

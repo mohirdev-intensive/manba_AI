@@ -4,6 +4,21 @@ Every decision someone could question later: a library, database, architecture,
 hosting, data format, or an approach tried and rejected. Newest first.
 Never edit an old entry: add a new one that supersedes it and say so.
 
+## 2026-12-22 — Run the 40-question test against a whole-documents-in-prompt baseline too
+Why: the Namuna Bank set is small (15-20 documents) and may fit in one prompt, so RAG has to prove it beats the simple method on correctness, cost per question or time. The developer agreed. Results go side by side in the test report and README, whatever they show.
+Rejected: testing RAG alone (no evidence it is needed); comparing only with ChatGPT/NotebookLM by hand (not repeatable).
+Revisit when: time runs short before 2026-12-27; then the baseline is cut first, after the RAG test itself.
+
+## 2026-12-22 — The product's main difference: a shared document base for an organization, with measured quality
+Why: the developer's test (docs/RESEARCH.md) showed ChatGPT and NotebookLM answer 2 short documents well, so citations alone are not a difference. We use a ready LLM too; the value is a common base for many staff, a 40-question test with a known error rate, fixed behaviour on conflicting documents (NotebookLM did not flag the conflict), and control over model, cost and integration. File upload stays to show the system works in any field.
+Rejected: "a smarter assistant than ChatGPT" (not true, we use the same kind of model); a personal tool competing with NotebookLM.
+Revisit when: the 40-question test shows no advantage over ready tools, or ready tools add the same controls for free.
+
+## 2026-12-21 — Version 1 must be finished by 2026-12-27
+Why: confirmed by the developer; six days from today. Research is kept short (about half a day) so planning and building have time.
+Rejected: none; the date is fixed by the intensive.
+Revisit when: the organisers change the date.
+
 ## 2026-12-21 — One quoted prompt was removed from the raw log
 Why: the developer asked for it. The quote came from an earlier conversation, inside a message from another session, and the developer does not want those prompts in this public repo. It was replaced by a visible note; nothing else in `ai-log/raw/2026-12-21.md` changed. One-time exception to "never edit the raw log".
 Rejected: leaving the quote in; deleting the whole entry or file.

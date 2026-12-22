@@ -3,7 +3,7 @@
 > Nima va nega quramiz. Texnik stack Faza 3 da yoziladi.
 > Buyurtmachi o'ylab topilgan, uni AI o'ynaydi: `inputs/01-buyurtmachi-xati.md`. Hali tasdiqlanmagan joylar **ASSUMPTION** deb belgilangan.
 
-- **Versiya:** 0.1 · **Sana:** 2026-12-21 · **Holat:** 1-versiya, dasturchi tasdiqlagan (2026-12-21)
+- **Versiya:** 0.2 · **Sana:** 2026-12-22 · **Holat:** 0.1 dasturchi tasdiqlagan (2026-12-21); 0.2 da asosiy farq qo'shildi (dasturchi qarori, 2026-12-22)
 
 ## 1. Muammo
 Kerakli javob ko'pincha uzun va ko'p hujjatlar ichida bo'ladi. Uni qo'lda qidirish sekin, oddiy AI chat esa
@@ -13,6 +13,11 @@ Misol (Namuna Bank): mijoz liniyada kutib turganda yangi operator javobni o'nlab
 bir savolga ikki xil javob beradi, noto'g'ri javob esa qimmatga tushadi.
 
 ## 2. Maqsad va muvaffaqiyat mezonlari
+**Asosiy farq (0.2 da qo'shildi):** bir kishi bir necha hujjat bilan ishlasa, ChatGPT yoki NotebookLM yetadi
+(sinov: `RESEARCH.md`). manba_AI **tashkilot** uchun: ko'p xodim bitta umumiy hujjatlar bazasidan javob oladi,
+sifati o'lchangan va ochiq yozilgan, zid hujjatlarda xatti-harakat bir xil, model, narx va ulash nazorat ostida.
+Fayl yuklash tizim har qanday sohada ishlashini ko'rsatadi.
+
 Foydalanuvchi o'z hujjatlari bo'yicha oddiy so'zlar bilan savol beradi va qisqa, manbasini tekshirsa bo'ladigan javob oladi.
 
 | Ko'rsatkich | Maqsad | Qanday o'lchanadi |
@@ -45,6 +50,7 @@ Bular maqsad, natija emas. O'lchangan raqam past chiqsa, o'shasi yoziladi.
 | F4 | Ikki hujjat bir-biriga zid bo'lsa, shuni aytadi va ikkala manbani ko'rsatadi | Must |
 | F5 | Namuna Bank hujjatlari (15-20 ta) birinchi ekranda tayyor turadi | Must |
 | F6 | 40 savolli sifat testi: band topilishi va javob to'g'riligi alohida o'lchanadi | Must |
+| F6a | Shu 40 savol "hamma hujjatni birdan promptga berish" usulida ham sinaladi; to'g'rilik, narx va vaqt RAG bilan yonma-yon ko'rsatiladi | Should |
 | F7 | Har savolning tokeni va narxi yoziladi, kunlik limit bor | Must |
 | F8 | Promptlar alohida, versiyalangan faylda; o'zgarsa, sifat testi qayta ishlaydi | Must |
 | F9 | Hujjat yuklash: PDF, Word, matn; 5 tagacha fayl, har biri 10 MB gacha (sonlar ASSUMPTION, Faza 2 da tekshiriladi) | Should |

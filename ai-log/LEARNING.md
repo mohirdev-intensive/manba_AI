@@ -20,4 +20,30 @@
 - **Nega:** Muammo noaniq bo'lsa, yaxshi yozilgan kod ham keraksiz narsa bo'lib chiqadi. Hujjatdagi xatoni tuzatish koddagidan arzon.
 - **Muqobil:** Darrov kichik prototip qurish. Texnik jihatdan bo'lish-bo'lmasligi noma'lum bo'lganda yaxshiroq.
 - **Tekshiruv savoli:** "Qaysi bazani ishlatamiz?" nega brainstorm savoli emas?
+- **Javob (2026-12-21):** "U texnik yechim, shuning uchun 3-fazaga qoldiramiz." To'g'ri. Qo'shimcha: baza talabga qarab tanlanadi (masalan, fayllar 24 soatda o'chishi), talab esa brainstormda aniqlanadi.
+- **Holat:** understood
+
+## 2026-12-21 — Tadqiqotda manbaga qanday ishonish
+- **Faza / stage:** 2
+- **Qaror / vaziyat:** Narx va limitlar rasmiy sahifadan olindi; blogdagi raqamlar "ikkilamchi" deb belgilandi.
+- **Nega:** Bloglar eskiradi va bir-biridan ko'chiradi. Masalan, Gemini bepul kunlik limiti turli saytlarda 20 dan 1 500 gacha yozilgan.
+- **Muqobil:** Bitta blogga ishonish tezroq, lekin noto'g'ri raqam butun byudjet hisobini buzadi.
+- **Tekshiruv savoli:** Nega embedding modelini umumiy test (Belebele) natijasi bilan emas, o'zimizning 40 savolda tanlaymiz?
+- **Javob (2026-12-21):** "Umumiy test o'rtacha natijani ko'rsatadi, ko'pincha boshqa til va mavzuda; bizga o'z foydalanuvchilarimiz savolida to'g'ri javob kerak." To'g'ri. Aniqlik: Belebele'da o'zbekcha qism bor, asosiy farq mavzu va savol turida.
+- **Holat:** understood
+
+## 2026-12-21 — Bepul AI reja va maxfiylik
+- **Faza / stage:** 2
+- **Qaror / vaziyat:** Bepul Gemini rejasida yuborilgan ma'lumot mahsulotni yaxshilashga ishlatiladi, pullikda yo'q.
+- **Nega:** Foydalanuvchi hujjatini bunday xizmatga yuborish uning roziligisiz ma'lumotni uchinchi tomonga berish bo'ladi.
+- **Muqobil:** Namuna Bank kabi ochiq namuna hujjatlar uchun bepul reja muammo emas.
+- **Tekshiruv savoli:** "Bepul" xizmat narxini kim, qanday to'laydi?
+- **Holat:** needs review
+
+## 2026-12-21 — O'z RAG tizimimiz va tayyor vosita (build vs buy)
+- **Faza / stage:** 2
+- **Qaror / vaziyat:** Dasturchi sinovda ChatGPT va NotebookLM yaxshi javob berganini ko'rib, "bizniki nega kerak?" deb so'radi.
+- **Nega:** Biz ham tayyor LLM ishlatamiz, shuning uchun farq modelning aqlida emas: o'lchangan sifat, umumiy baza, nazorat va ulash imkoniyatida.
+- **Muqobil:** Bir kishi va bir necha hujjat uchun tayyor vosita arzonroq va tezroq.
+- **Tekshiruv savoli:** Qanday holatda mijozga "o'zimiz qurmaylik, NotebookLM oling" deb aytasiz?
 - **Holat:** needs review
