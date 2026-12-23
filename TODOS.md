@@ -1,12 +1,13 @@
 ## Now
-Phase 4: Stage 1 (0.1.0) is done, the API answers questions with sources. Deadline: 2026-12-27.
-Next step: Stage 2 (0.2.0), the 40-question quality test. No search or prompt tuning before it exists.
+Phase 4, Stage 2 (0.2.0): the 40 questions and the measuring script are written, not yet run as a full test. Deadline: 2026-12-27.
+Next step: the developer checks eval/TEKSHIRUV.md, then we measure and only after that tune.
 
 ## Open
 - [ ] Developer: read the sample documents and check that the four planned conflicts are the only ones
 - [ ] Developer: note the daily free limit of gemini-3.5-flash-lite in AI Studio
-- [ ] Stage 2: write 40 questions; the developer checks the expected answers and clauses
-- [ ] Stage 2: script that measures retrieval and answers separately
+- [ ] Developer: check the 40 questions in eval/TEKSHIRUV.md
+- [ ] Stage 2: run the full test and save the first results before any tuning
+- [ ] Stage 2: known miss, a Russian question was answered in Uzbek (R2)
 - [ ] Stage 2: compare embedding, keyword and hybrid search, and the number of passages
 - [ ] Stage 2: known miss, the early loan repayment conflict is not noticed (02, 1.2 is not in the top 5)
 - [ ] Stage 2: known miss, the answer sometimes mixes Cyrillic words into Uzbek text

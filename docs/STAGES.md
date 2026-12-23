@@ -35,9 +35,9 @@
 **Maqsad:** sifatni raqam bilan bilish. Sozlash faqat test tayyor bo'lgandan keyin boshlanadi.
 
 **Vazifalar:**
-- [ ] AI 40 savol yozadi: oddiy, ruscha, javobi yo'q, zid va yashirin buyruqli
-- [ ] Dasturchi to'g'ri javob va bandlarni tekshiradi (1–2 soat ajrating)
-- [ ] Skript: band topilishi va javob to'g'riligi alohida
+- [x] AI 40 savol yozadi: oddiy, ruscha, javobi yo'q, zid va yashirin buyruqli
+- [ ] Dasturchi to'g'ri javob va bandlarni tekshiradi: `eval/TEKSHIRUV.md` (1–2 soat ajrating)
+- [x] Skript: band topilishi va javob to'g'riligi alohida
 - [ ] Uch qidiruv turini va band sonini (5 yoki ko'proq) solishtirish
 - [ ] "Hamma hujjatni promptga berish" usuli bilan solishtirish (F6a)
 

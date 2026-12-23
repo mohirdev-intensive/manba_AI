@@ -4,6 +4,11 @@ Every decision someone could question later: a library, database, architecture,
 hosting, data format, or an approach tried and rejected. Newest first.
 Never edit an old entry: add a new one that supersedes it and say so.
 
+## 2026-12-23 — Answers are scored by fixed rules, not by another LLM
+Why: an answer is right when the status matches, the expected facts (such as "30 000") are in the text and every needed clause is cited. The rules give the same verdict every time and anyone can check them. A person reads the failures, because a right answer in other words can fail.
+Rejected: an LLM as judge (its own mistakes, more cost and free-limit use); reading 40 answers by hand after every change.
+Revisit when: many right answers fail only because of wording.
+
 ## 2026-12-23 — Embedding search is the default until the 40-question test decides
 Why: in six hand-asked questions hybrid search pushed the right clause (02, 3.2) out of the top 5 for a Russian question, because keyword search only matched Russian documents; embeddings ranked it first. Six questions are too few to settle it.
 Rejected: hybrid as the default (the plan in ARCHITECTURE.md); tuning now, before a test set exists. Known cost: embeddings miss clause 02, 1.2 on early loan repayment, which hybrid finds.

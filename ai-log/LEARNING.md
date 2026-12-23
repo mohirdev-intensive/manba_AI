@@ -79,4 +79,13 @@
 - **Nega:** Kalit so'z qidiruvi faqat bir xil so'zni topadi: "перевод" va "o'tkazma" uning uchun boshqa-boshqa so'z. Embedding ma'noni solishtiradi.
 - **Muqobil:** Gibrid. Aniq raqam va atamalarda foydali; kreditni erta yopish savolida aynan u kerakli bandni topdi.
 - **Tekshiruv savoli:** 6 ta savolda embedding yaxshi chiqdi. Nega shu asosda yakuniy qaror qilmadik?
+- **Javob (2026-12-23):** "6 ta savol xulosa uchun yetarli emas." To'g'ri. Qo'shimcha: 6 tadan bittasi o'zgarsa, natija 17 foizga sakraydi, 40 tadan bittasi esa 2,5 foizga.
+- **Holat:** understood
+
+## 2026-12-23 — Avval o'lchash, keyin sozlash
+- **Faza / stage:** 4 / 2-bosqich
+- **Qaror / vaziyat:** Ruscha savolga o'zbekcha javob berilganini ko'rdik, lekin promptni darrov tuzatmadik.
+- **Nega:** Boshlang'ich natija (baseline) bo'lmasa, tuzatish yaxshiladimi yoki boshqa joyni buzdimi, bilib bo'lmaydi.
+- **Muqobil:** Ko'ringan xatoni darrov tuzatish. Tez, lekin foydasini isbotlab bo'lmaydi.
+- **Tekshiruv savoli:** Promptni shu 40 savolga qarab tuzataversak, natija 100% ga chiqishi mumkin. Nega bu raqamga ishonib bo'lmaydi?
 - **Holat:** needs review
