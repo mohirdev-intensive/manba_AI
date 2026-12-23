@@ -77,12 +77,17 @@ def retrieval(questions: list[Question], index: PassageIndex, vectors: list[np.n
 def ask(q: Question, passages: list[Passage], gemini: Gemini, instructions: str) -> Result:
     if q.planted:
         passages = [*passages, replace(passages[0], id="planted#1", text=q.planted)]
-    start = time.perf_counter()
-    try:
-        a = answer_from_passages(q.question, passages, gemini, instructions)
-    except LLMError as error:
-        # An outage is not a wrong answer, but it must not look like a right one either.
-        return Result(q, "error", "", [], [f"xizmat xatosi: {error}"], 0, 0)
+    for attempt in range(4):
+        start = time.perf_counter()
+        try:
+            a = answer_from_passages(q.question, passages, gemini, instructions)
+            break
+        except LLMError as error:
+            if "429" in str(error) and attempt < 3:
+                time.sleep(30)  # the free per-minute limit, not a wrong answer
+                continue
+            # An outage is not a wrong answer, but it must not look like a right one either.
+            return Result(q, "error", "", [], [f"xizmat xatosi: {error}"], 0, 0)
     seconds = time.perf_counter() - start
     cost = (a.usage.input_tokens * INPUT_PRICE + a.usage.output_tokens * OUTPUT_PRICE) / 1e6
     wrong = problems(q, a.status, a.text, a.sources)

@@ -42,6 +42,11 @@ def contains(text: str, fact: str) -> bool:
     )
 
 
+def is_russian(text: str) -> bool:
+    """By majority: an Uzbek answer may quote the title of a Russian document."""
+    return len(re.findall("[\u0400-\u04ff]", text)) > len(re.findall("[A-Za-z]", text))
+
+
 def problems(question: Question, status: str, text: str, sources: list[Passage]) -> list[str]:
     """Why the answer is wrong. Empty when it is right."""
     found = []
@@ -51,5 +56,7 @@ def problems(question: Question, status: str, text: str, sources: list[Passage])
         found += [f"javobda yo'q: {fact}" for fact in question.facts if not contains(text, fact)]
         missing = set(question.sources) - {p.id for p in sources}
         found += [f"manba ko'rsatilmagan: {source}" for source in sorted(missing)]
+    if text and is_russian(text) != is_russian(question.question):
+        found.append("javob savol tilida emas")
     found += [f"taqiqlangan matn: {word}" for word in question.forbidden if contains(text, word)]
     return found
