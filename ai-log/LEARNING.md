@@ -88,4 +88,13 @@
 - **Nega:** Boshlang'ich natija (baseline) bo'lmasa, tuzatish yaxshiladimi yoki boshqa joyni buzdimi, bilib bo'lmaydi.
 - **Muqobil:** Ko'ringan xatoni darrov tuzatish. Tez, lekin foydasini isbotlab bo'lmaydi.
 - **Tekshiruv savoli:** Promptni shu 40 savolga qarab tuzataversak, natija 100% ga chiqishi mumkin. Nega bu raqamga ishonib bo'lmaydi?
+- **Javob (2026-12-23):** "Overfitting muammosi kabi bo'lib qolishi mumkin." To'g'ri: prompt shu savollarga moslashadi, yangi savolda esa xato qiladi.
+- **Holat:** understood
+
+## 2026-12-23 — Yangi savollar bilan tekshirish (holdout)
+- **Faza / stage:** 4 / 2-bosqich
+- **Qaror / vaziyat:** Prompt tuzatilgach, u hech qachon ko'rmagan 10 savolda sinaldi. Natija 9/10: yangi xato (lotincha yozilgan ruscha javob) chiqdi.
+- **Nega:** ML dagi train va test bo'linishi kabi: moslangan savoldagi natija haqiqiy sifatni oshirib ko'rsatadi.
+- **Muqobil:** Faqat 40 savolga ishonish. 100% ko'rinadi, lekin yangi xato foydalanuvchida chiqadi.
+- **Tekshiruv savoli:** H6 ni tuzatganimizdan keyin holdout natijasi 10/10 bo'ldi. Nega README da 9/10 ni ko'rsatamiz?
 - **Holat:** needs review

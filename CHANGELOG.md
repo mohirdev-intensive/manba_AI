@@ -17,6 +17,16 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-23 — Measured quality and correct answer language (0.2.0)
+
+### Added
+- A 40-question quality test, checked by the developer, that measures search and answers separately.
+- 10 fresh questions to see whether a prompt fix also works outside the test set.
+- First results, limits and a comparison with putting all documents in the prompt: `eval/README.md`.
+### Fixed
+- Russian questions are answered in Russian; before, some were answered in Uzbek.
+- The sample tariff for early loan repayment now says the 1% is a fee.
+
 ## 2026-12-23 — Question-answering core (0.1.0)
 
 ### Added

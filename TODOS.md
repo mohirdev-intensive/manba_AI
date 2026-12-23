@@ -1,12 +1,14 @@
 ## Now
-Phase 4, Stage 2 (0.2.0): first measurement is saved, before any tuning: 38/40 answers right, 34/34 clauses found (eval/README.md). Deadline: 2026-12-27.
-Next step: fix the answer language in prompt v2, measure again, release 0.2.0. Then Stage 3, the page and the live site.
+Phase 4: Stage 2 (0.2.0) is done, 40/40 on the test set and 9/10 on first contact with fresh questions (eval/README.md). Deadline: 2026-12-27.
+Next step: Stage 3 (0.3.0), the page, limits and the live site.
 
 ## Open
-- [ ] Developer: confirm the new wording of C1 and the mark on U14 in eval/TEKSHIRUV.md
-- [ ] Stage 2: Russian questions answered in Uzbek (R2, R3): prompt v2, then run both methods again
-- [ ] Stage 3: look at the slowest answers, up to 12.8 s against the 10 s target
+- [ ] Developer: check the 10 fresh questions in eval/holdout.json
+- [ ] Stage 3: page with question, answer, sources and sample questions, usable on a phone
+- [ ] Stage 3: rate limit, daily budget, notice that questions go to Google
 - [ ] Stage 3: check the Gemini terms for a public site (OPEN_QUESTIONS 12)
+- [ ] Stage 3: deploy to Render, docs/DEPLOY.md with rollback, independent review of the public endpoint
+- [ ] Known flaw: some answers mix in words from the other language ("25 000 so'm" in Russian text)
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
@@ -14,6 +16,7 @@ Next step: fix the answer language in prompt v2, measure again, release 0.2.0. T
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 2: 40-question quality test, search choice and answer language (0.2.0)
 - [x] Stage 1: question-answering core with checked citations (0.1.0)
 - [x] Phase 3: stack, architecture and stages confirmed by the developer (0.0.0)
 - [x] Phase 2: research with sources, developer tested ChatGPT and NotebookLM (0.0.0)

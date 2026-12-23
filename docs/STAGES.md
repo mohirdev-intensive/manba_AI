@@ -36,15 +36,15 @@
 
 **Vazifalar:**
 - [x] AI 40 savol yozadi: oddiy, ruscha, javobi yo'q, zid va yashirin buyruqli
-- [x] Dasturchi to'g'ri javob va bandlarni tekshirdi (C1 ning yangi matni va U14 tasdig'i kutilmoqda): `eval/TEKSHIRUV.md` (1–2 soat ajrating)
+- [x] Dasturchi to'g'ri javob va bandlarni tekshirdi: `eval/TEKSHIRUV.md` (1–2 soat ajrating)
 - [x] Skript: band topilishi va javob to'g'riligi alohida
 - [x] Uch qidiruv turini va band sonini (5 yoki ko'proq) solishtirish
 - [x] "Hamma hujjatni promptga berish" usuli bilan solishtirish (F6a)
-- [ ] Javob tilini tuzatish (prompt v2) va qayta o'lchash
+- [x] Javob tilini tuzatish (prompt v2) va qayta o'lchash
 
 **Tayyor deb hisoblanadi:**
-- [ ] Natijalar jadvali `eval/` da, sana, model va prompt versiyasi bilan
-- [ ] Maqsad 90% va 85%; past chiqsa, haqiqiy raqam va sababi yoziladi
+- [x] Natijalar jadvali `eval/` da, sana, model va prompt versiyasi bilan
+- [x] Maqsad 90% va 85%: band topilishi 34/34, javoblar 40/40; cheklovlari `eval/README.md` da
 
 ## Stage 3 — Sahifa va jonli sayt · 0.3.0
 **Maqsad:** istalgan odam havolani ochib, savol bera oladi.

@@ -2,7 +2,7 @@
 
 <p align="center">
   Tashkilot hujjatlari bo'yicha savollarga javob beradigan va har javobning manbasini ko'rsatadigan AI yordamchi.<br>
-  <sub>Versiya 0.1.0 · veb · Python, FastAPI, Gemini</sub>
+  <sub>Versiya 0.2.0 · veb · Python, FastAPI, Gemini</sub>
 </p>
 
 > **Holat:** savol-javob API si ishlaydi. Sahifa va jonli sayt hali yo'q.
@@ -21,7 +21,7 @@ manba_AI bitta umumiy hujjatlar bazasidan javob beradi, hujjat nomi va bandini k
 
 Bir kishi va bir necha hujjat uchun ChatGPT yoki NotebookLM yetadi: buni o'zimiz [sinab ko'rdik](docs/RESEARCH.md).
 Bu loyiha tashkilot uchun: umumiy baza, 40 savolda o'lchanadigan sifat, nazorat qilinadigan narx.
-Birinchi o'lchovda 40 savoldan 38 tasiga to'g'ri javob berdi. Hujjat va savollarni AI yozgan, shuning uchun haqiqiy hujjatlarda natija pastroq bo'lishi mumkin: [natijalar va cheklovlar](eval/README.md).
+40 savollik testda hammasiga, prompt moslanmagan 10 ta yangi savolda birinchi urinishda 9 tasiga to'g'ri javob berdi. Hujjat va savollarni AI yozgan, shuning uchun haqiqiy hujjatlarda natija pastroq bo'lishi mumkin: [natijalar va cheklovlar](eval/README.md).
 
 ## Namuna
 

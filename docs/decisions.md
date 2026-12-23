@@ -4,6 +4,11 @@ Every decision someone could question later: a library, database, architecture,
 hosting, data format, or an approach tried and rejected. Newest first.
 Never edit an old entry: add a new one that supersedes it and say so.
 
+## 2026-12-23 — Code decides the answer language, the model only follows it
+Why: "answer in the language of the question" failed on 2 of 40 questions with RAG and 6 with all documents, because the model followed the passages. The server now detects the language and sends it as a field; both methods have no wrong language left in the 40 questions.
+Rejected: a stronger sentence in the prompt only (a request, not a check); translating the answer in a second call (double cost and time).
+Revisit when: a third language is added. After the fix RAG has 40/40 and all documents 38/40, a small gap; RAG stays mainly for the cost.
+
 ## 2026-12-23 — Embedding search with 5 passages is final for version 1; RAG stays
 Why: on 34 questions with a source, embeddings found every needed clause in the top 5; hybrid 26, keyword 22. RAG answered 38/40 against 32/40 for all documents in the prompt, at about a tenth of the cost ($0.0005 against $0.0047 per question). Most of the gap (6 against 2) is the wrong answer language, a prompt fault, so the comparison is repeated after the fix. Confirms the provisional entry below.
 Rejected: hybrid search (keywords pull in documents in the question's language); all documents in the prompt.
