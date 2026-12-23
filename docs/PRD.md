@@ -3,7 +3,7 @@
 > Nima va nega quramiz. Qanday quramiz: `ARCHITECTURE.md`.
 > Buyurtmachi o'ylab topilgan, uni AI o'ynaydi: `inputs/01-buyurtmachi-xati.md`. Hali tasdiqlanmagan joylar **ASSUMPTION** deb belgilangan.
 
-- **Versiya:** 0.3 · **Sana:** 2026-12-23 · **Holat:** 0.1 dasturchi tasdiqlagan (2026-12-21); 0.2 da asosiy farq qo'shildi (2026-12-22); 0.3 da texnik yo'nalish va undan kelib chiqqan cheklovlar qo'shildi (2026-12-23)
+- **Versiya:** 0.4 · **Sana:** 2026-12-24 · **Holat:** 0.1 dasturchi tasdiqlagan (2026-12-21); 0.2 da asosiy farq qo'shildi (2026-12-22); 0.3 da texnik yo'nalish va undan kelib chiqqan cheklovlar qo'shildi (2026-12-23); 0.4 da savollar tarixi va kunlik statistika qo'shildi (2026-12-24)
 
 ## 1. Muammo
 Kerakli javob ko'pincha uzun va ko'p hujjatlar ichida bo'ladi. Uni qo'lda qidirish sekin, oddiy AI chat esa
@@ -57,6 +57,8 @@ Bular maqsad, natija emas. O'lchangan raqam past chiqsa, o'shasi yoziladi.
 | F10 | Yuklangan fayl faqat egasiga ko'rinadi va ko'pi bilan 24 soat saqlanadi; server qayta ishga tushsa, undan oldin ham o'chadi (sahifada yoziladi) | Should, F9 bilan birga |
 | F11 | Yuklashdan oldin "matn tashqi AI xizmatiga yuboriladi, maxfiy hujjat yuklamang" ogohlantirishi va rozilik belgisi | Should, F9 bilan birga |
 | F11a | Asosiy ekranda "savolingiz Google xizmatiga yuboriladi, shaxsiy ma'lumot yozmang" yozuvi | Must |
+| F13 | Savollar tarixi: foydalanuvchining o'z savollari va javoblari, faqat uning brauzerida (dasturchi qo'shdi, 2026-12-24) | Should |
+| F14 | Kunlik statistika: bugun qaysi hujjat va band bo'yicha ko'p savol berildi, nechta savolga javob topilmadi (dasturchi qo'shdi, 2026-12-24) | Should |
 | F12 | Javobga foydali/foydasiz bahosi | Could |
 
 Vaqt yetmasa, avval F12, keyin F9-F11 keyingi versiyaga o'tadi. Yuklash asosiy g'oya bo'lgani uchun uni saqlashga harakat qilinadi.

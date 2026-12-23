@@ -107,3 +107,11 @@
 - **Muqobil:** Tekshiruvni sahifadagi JavaScript'da qilish. Uni chetlab, API ga to'g'ridan-to'g'ri so'rov yuborish mumkin.
 - **Tekshiruv savoli:** So'rovlar sonini nega kirish kodidan OLDIN tekshiramiz? Teskari bo'lsa, nima bo'lardi?
 - **Holat:** needs review
+
+## 2026-12-24 — Ma'lumot qayerda saqlanadi: brauzer yoki server
+- **Faza / stage:** 4 / 3-bosqich
+- **Qaror / vaziyat:** Savollar tarixi brauzerda (`localStorage`), umumiy statistika serverda, faqat sonlar.
+- **Nega:** Saytda foydalanuvchi hisobi yo'q. Tarix serverda tursa, kim kimniki ekanini ajratib bo'lmaydi va savollar boshqalarga ko'rinib qoladi.
+- **Muqobil:** Baza va login. Tarix hamma qurilmada ko'rinadi, lekin yangi qism va ko'proq mas'uliyat qo'shiladi.
+- **Tekshiruv savoli:** Telefoningizda bergan savolingiz kompyuteringizdagi tarixda ko'rinadimi? Nega?
+- **Holat:** needs review

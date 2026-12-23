@@ -4,6 +4,16 @@ Every decision someone could question later: a library, database, architecture,
 hosting, data format, or an approach tried and rejected. Newest first.
 Never edit an old entry: add a new one that supersedes it and say so.
 
+## 2026-12-24 — Question history stays in the browser, the server only counts clauses
+Why: the developer asked for a history page and daily statistics. There are no user accounts, so a history on the server would show one person's questions to everyone, and questions may hold personal data. The server therefore keeps only counts per document and clause.
+Rejected: saving questions in a database (privacy, and a new part to run three days before the deadline).
+Revisit when: users get accounts, or the statistics must survive a restart. The free Render server sleeps after 15 minutes without visitors and the counts are lost then.
+
+## 2026-12-24 — Page design 5, a document list on the left
+Why: the developer chose it from eight samples (docs/design/). The list shows what the assistant knows, and uploaded documents can join it later. The developer added a thicker question box with the logo above it, and the history button under the list.
+Rejected: two panes with the open document (the assistant's suggestion), chat (the system does not remember earlier questions).
+Revisit when: a collection has too many documents for a list.
+
 ## 2026-12-24 — Free Gemini tier with an access code first, paid tier later
 Why: this is a learning project, so the developer wants no cost while building. Google's terms allow only the paid tier for users in the EEA, Switzerland and the UK, so a free site cannot be open to everyone; an access code keeps it to invited people. Uploads are built but stay off on the site until the paid tier.
 Rejected: paying $5 now (about 10,000 questions, not refundable); a public site on the free tier (breaks the terms).

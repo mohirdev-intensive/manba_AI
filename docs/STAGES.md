@@ -53,6 +53,7 @@
 - [x] Asosiy ekran, namuna savollar, manba oynasi; telefonda ham ishlaydi
 - [x] So'rovlar cheklovi, kunlik limit, token va narx yozuvi
 - [x] Savol Google xizmatiga ketishi haqida yozuv
+- [x] Tanlangan dizayn (5-namuna), savollar tarixi va kunlik statistika
 - [ ] Render'ga deploy, faqat testlar o'tganda; `docs/DEPLOY.md` va orqaga qaytarish
 - [ ] Ochiq endpointlarni alohida sessiyada tekshirish (independent review)
 
@@ -64,7 +65,7 @@
 **Boshlash sharti:** pullik Gemini rejasi va xarajat chegarasi yoqilgan. Aks holda bosqich keyingi versiyaga o'tadi.
 
 **Vazifalar:**
-- [ ] Ogohlantirish va rozilik belgisi
+- [ ] Chap ro'yxatda "Hujjat qo'shish" tugmasi; ogohlantirish va rozilik belgisi
 - [ ] PDF, Word va matn; tur, son va hajm tekshiruvi
 - [ ] Sessiya bo'yicha ajratish, 24 soatda o'chirish
 

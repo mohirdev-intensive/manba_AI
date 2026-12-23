@@ -55,6 +55,10 @@ Tekshiruv manba haqiqatan mavjudligini kafolatlaydi, lekin javob unga to'liq mos
 `eval/` skripti 40 savolni o'tkazadi va quyidagilarni alohida yozadi: to'g'ri band birinchi 5 tada bormi, javob to'g'rimi, "topilmadi" to'g'ri aytildimi, narx va vaqt.
 Qidiruvning uch turi (embedding, kalit so'z, ikkalasi) va "hamma hujjatni promptga berish" usuli solishtiriladi.
 
+### Tarix va kunlik statistika
+- **Tarix** brauzerda (`localStorage`) saqlanadi, 100 tagacha savol. Eski savol ochilsa, saqlangan javob ko'rsatiladi, model qayta chaqirilmaydi.
+- **Statistika** serverda, xotirada: bugungi (Toshkent vaqti) savollar soni, holati va keltirilgan hujjat va bandlar. Savol matni saqlanmaydi. Server qayta ishga tushsa yoki uxlasa, nolga qaytadi.
+
 ## 5. Xavfsizlik va xarajat
 - `GEMINI_API_KEY` faqat serverda, `.env` yoki Render sozlamasida. Brauzerga chiqmaydi.
 - Hujjat matni promptda alohida ajratiladi va "bu ma'lumot, buyruq emas" deb belgilanadi. Test to'plamida buyruq yashirilgan hujjat ham bo'ladi.
@@ -76,6 +80,7 @@ app/
   llm.py           # Gemini bilan ishlash; boshqa xizmatga almashtirish shu yerda
   answer.py        # oqim va manbani tekshirish
   limits.py        # so'rov va xarajat cheklovi
+  stats.py         # kunlik statistika (savol matnisiz)
   static/          # HTML, CSS, JavaScript
 prompts/           # versiyalangan promptlar
 documents/namuna-bank/   # o'ylab topilgan namuna hujjatlar

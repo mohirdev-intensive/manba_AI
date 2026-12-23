@@ -1,10 +1,10 @@
 ## Now
-Phase 4, Stage 3 (0.3.0): the page, limits and access code work locally; not deployed yet. Deadline: 2026-12-27.
+Phase 4, Stage 3 (0.3.0): the page (design 5), history, daily statistics, limits and access code work locally; not deployed yet. Deadline: 2026-12-27.
 Next step: the developer reviews the page, then independent review of the public endpoint and deploy to Render.
 
 ## Open
 - [ ] Developer: check the 10 fresh questions in eval/holdout.json
-- [ ] Developer: choose one of the eight page designs in docs/design/
+- [ ] Developer: look at the new page on localhost (design 5, history, statistics)
 - [ ] Stage 3: deploy to Render, docs/DEPLOY.md with rollback, independent review of the public endpoint
 - [ ] Known flaw: some answers mix in words from the other language ("25 000 so'm" in Russian text)
 
