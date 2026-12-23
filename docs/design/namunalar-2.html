@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>manba_AI: yana 4 ta namuna</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e4e6e8;color:#1b1f23;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+.intro{max-width:1080px;margin:0 auto;padding:28px 20px 0}
+.intro h1{margin:0 0 6px;font-size:26px}.intro p{margin:0;max-width:65ch}
+nav{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px}nav a{color:#1d4ed8;padding:8px 0}
+article{max-width:1080px;margin:0 auto;padding:36px 20px 0}
+article:last-of-type{padding-bottom:60px}
+article>h2{margin:0;font-size:20px}article>p{margin:4px 0 14px;max-width:70ch;color:#41484f}
+.frame{border-radius:8px;overflow:hidden;border:1px solid #b9bfc5}
+.frame p,.frame h3,.frame ul,.frame ol{margin:0;padding:0;list-style:none}
+.btn{display:inline-block;padding:10px 20px;font-weight:600;white-space:nowrap}
+
+/* 5 */
+.e{display:grid;grid-template-columns:270px 1fr;background:#fff;color:#1f2a37;min-height:500px}
+.e .side{background:#15324b;color:#d5e2ec;padding:22px 0}
+.e .brand{padding:0 20px 18px;font-size:18px;font-weight:700;color:#fff}
+.e .side small{display:block;padding:0 20px 6px;color:#a9c0d2;font-size:14px}
+.e li{padding:9px 20px;font-size:15px}
+.e li.on{background:#fff;color:#15324b;font-weight:600}
+.e .main{padding:28px 32px}
+.e .line{display:flex;gap:10px}
+.e .box{flex:1;border:1px solid #7b8b9a;border-radius:4px;padding:10px 14px}
+.e .btn{background:#15324b;color:#fff;border-radius:4px}
+.e .ans{font-size:22px;line-height:1.4;margin:32px 0 22px}
+.e .quote{background:#eaf1f6;border-radius:4px;padding:16px 18px}
+.e .quote b{color:#15324b}
+.e .quote small{display:block;color:#4c5c6b;margin-top:6px;font-size:14px}
+
+/* 6 */
+.f{background:#dcdcd8;padding:36px 20px;color:#111}
+.f .paper{max-width:700px;margin:auto;background:#fff;padding:44px 52px 40px}
+.f .head{display:flex;justify-content:space-between;gap:16px;border-bottom:3px solid #111;padding-bottom:10px;font-weight:700}
+.f .head span{font-weight:400;color:#555}
+.f .q{display:flex;justify-content:space-between;gap:16px;align-items:center;border-bottom:1px solid #111;padding:22px 0 12px;font-size:18px}
+.f .btn{border:1px solid #111;color:#111}
+.f .ans{font:25px/1.45 Cambria,"Noto Serif",serif;margin:30px 0 64px}
+.f sup{font-size:15px;color:#b3261e;font-weight:700}
+.f .notes{border-top:1px solid #111;padding-top:14px;font-size:15px}
+.f .notes li{display:grid;grid-template-columns:22px 1fr;margin-bottom:10px}
+.f .notes b{color:#b3261e}
+
+/* 7 */
+.g{background:#fff6e9;color:#33241a;padding:32px 24px 40px}
+.g .in{max-width:860px;margin:auto}
+.g .brand{font-weight:700;color:#a63c06}
+.g h3{font-size:30px;line-height:1.2;margin:14px 0 18px}
+.g .line{display:flex;gap:10px}
+.g .box{flex:1;background:#fff;border:2px solid #a63c06;border-radius:12px;padding:12px 16px}
+.g .btn{background:#a63c06;color:#fff;border-radius:12px;padding:13px 22px}
+.g .topics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.g .topics li{border-radius:12px;padding:16px;font-size:14.5px}
+.g .topics strong{display:block;font-size:18px;margin-bottom:4px}
+.g .t1{background:#cfe8df}.g .t2{background:#ffd9a0}.g .t3{background:#d9ddf7}.g .t4{background:#f6cfc9}.g .t5{background:#e3e6bd}.g .t6{background:#ead6ec}
+
+/* 8 */
+.h{display:grid;grid-template-columns:300px 1fr;background:#1c1f24;color:#e6e8eb;min-height:480px;font-size:15px}
+.h .side{border-right:1px solid #353a42;padding:18px 0}
+.h .brand{padding:0 18px 14px;font-weight:700;color:#7fd1ff}
+.h .side small{padding:0 18px;color:#a2a9b3;font-size:13.5px}
+.h li{padding:10px 18px;border-top:1px solid #2b3037}
+.h li.on{background:#2b3440}
+.h .side li small{padding:0;display:block}
+.h .side li .ok{color:#8bdc9b}.h .side li .no{color:#c3c8d0}.h .side li .bad{color:#ffbf69}
+.h .main{padding:18px 24px}
+.h .box{border:1px solid #6c7582;border-radius:4px;background:#14161a;padding:11px 14px;display:flex;justify-content:space-between;gap:12px}
+.h .box span{color:#a2a9b3;white-space:nowrap}
+.h .warn{color:#ffbf69;font-weight:600;margin:24px 0 12px}
+.h .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.h .two div{border:1px solid #454c57;border-radius:4px;padding:16px}
+.h .two strong{display:block;font-size:24px;margin-bottom:6px;white-space:nowrap}
+.h .two small{color:#a2a9b3;display:block;margin-top:10px;font-size:13.5px}
+@media(max-width:700px){.e,.h{grid-template-columns:1fr}.h .side{border-right:0;border-bottom:1px solid #353a42}.g .topics,.h .two{grid-template-columns:1fr}.f .paper{padding:26px 20px}.e .line,.g .line,.f .q{flex-direction:column;align-items:stretch;text-align:left}.btn{text-align:center}.e .main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<header class="intro">
+  <h1>Yana 4 ta namuna</h1>
+  <p>1–4-namunalar <a href="namunalar.html">namunalar.html</a> da. Bular ham rasm kabi: tugmalar ishlamaydi. "Namuna Bank" o'ylab topilgan.</p>
+  <nav><a href="#n5">5. Kutubxona</a><a href="#n6">6. Varaq</a><a href="#n7">7. Mavzular</a><a href="#n8">8. Ish stoli</a></nav>
+</header>
+
+<article id="n5"><h2>5. Kutubxona</h2><p>Chapda hujjatlar ro'yxati doim ko'rinadi. Javob qaysi hujjatdan olingan bo'lsa, o'sha belgilanadi.</p>
+<div class="frame e">
+  <div class="side"><p class="brand">manba_AI</p><small>Hujjatlar</small>
+    <ul><li>Iste'mol krediti berish qoidalari</li><li>Jismoniy shaxslar uchun tariflar</li><li class="on">Debet kartadan foydalanish qoidalari</li><li>Omonat turlari va foiz stavkalari</li><li>Лимиты по дебетовым картам</li><li>Mamlakat ichidagi pul o'tkazmalari</li></ul></div>
+  <div class="main"><div class="line"><p class="box">PIN-kodni uch marta xato terdi, endi nima bo'ladi?</p><span class="btn">Javob olish</span></div>
+    <p class="ans">PIN-kod 3 marta noto'g'ri kiritilsa, karta 24 soatga bloklanadi.</p>
+    <div class="quote"><p><b>2.2</b> PIN-kod 3 marta noto'g'ri kiritilsa, karta 24 soatga bloklanadi.</p><small>Debet kartadan foydalanish qoidalari, 2026-09-10 dan kuchda</small></div></div>
+</div></article>
+
+<article id="n6"><h2>6. Varaq</h2><p>Bosma hujjat kabi oq-qora varaq. Manba kitobdagidek raqamli izoh bilan pastda turadi.</p>
+<div class="frame f"><div class="paper">
+  <p class="head">manba_AI <span>Namuna Bank</span></p>
+  <div class="q"><p>PIN-kodni uch marta xato terdi, endi nima bo'ladi?</p><span class="btn">So'rash</span></div>
+  <p class="ans">PIN-kod 3 marta noto'g'ri kiritilsa, karta 24 soatga bloklanadi.<sup> 1</sup></p>
+  <ol class="notes"><li><b>1</b><span>Debet kartadan foydalanish qoidalari, 2.2-band. 2026-09-10 dan kuchda.</span></li></ol>
+</div></div></article>
+
+<article id="n7"><h2>7. Mavzular</h2><p>Iliq va do'stona. Nima so'rashni bilmagan yangi xodim mavzudan boshlaydi. Bu savoldan oldingi holat, javob 1-namunadagidek chiqadi.</p>
+<div class="frame g"><div class="in">
+  <p class="brand">manba_AI</p><h3>Nimani bilmoqchisiz?</h3>
+  <div class="line"><p class="box">Savolingizni yozing</p><span class="btn">So'rash</span></div>
+  <ul class="topics">
+    <li class="t1"><strong>Kreditlar</strong>Qancha pul beriladi?</li>
+    <li class="t2"><strong>Kartalar</strong>PIN-kod bloklansa nima bo'ladi?</li>
+    <li class="t3"><strong>Omonatlar</strong>Jamg'arma foizi qancha?</li>
+    <li class="t4"><strong>O'tkazmalar</strong>Xato o'tkazma qaytariladimi?</li>
+    <li class="t5"><strong>Tariflar</strong>Karta ochish qancha turadi?</li>
+    <li class="t6"><strong>Shikoyatlar</strong>Necha kunda javob beriladi?</li></ul>
+</div></div></article>
+
+<article id="n8"><h2>8. Ish stoli</h2><p>Kun bo'yi ishlaydigan operator uchun: chapda bugungi savollar tarixi. Bu yerda hujjatlar zid bo'lgan holat ko'rsatilgan.</p>
+<div class="frame h">
+  <div class="side"><p class="brand">manba_AI</p><small>Shu oynadagi savollar</small>
+    <ul style="margin-top:10px"><li class="on">Bankomatdan bir kunda qancha naqd olsa bo'ladi?<small class="bad">Hujjatlar zid</small></li><li>PIN-kodni uch marta xato terdi<small class="ok">Javob topildi</small></li><li>Ipoteka krediti necha yilga beriladi?<small class="no">Hujjatda yo'q</small></li><li>Сколько стоит открыть карту?<small class="ok">Javob topildi</small></li></ul></div>
+  <div class="main"><p class="box">Bankomatdan bir kunda qancha naqd olsa bo'ladi? <span>Enter</span></p>
+    <p class="warn">Hujjatlar bir-biriga zid. Mijozga aytishdan oldin aniqlashtiring.</p>
+    <div class="two"><div><strong>10 000 000 so'm</strong>Debet kartadan foydalanish qoidalari, 3.1-band<small>2026-09-10 dan kuchda</small></div>
+    <div><strong>8 000 000 so'm</strong>Лимиты по дебетовым картам, 1.1-band<small>2026-11-20 dan kuchda</small></div></div></div>
+</div></article>
+</body>
+</html>
