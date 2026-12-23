@@ -55,11 +55,12 @@
 - [x] So'rovlar cheklovi, kunlik limit, token va narx yozuvi
 - [x] Savol Google xizmatiga ketishi haqida yozuv
 - [x] Tanlangan dizayn (5-namuna), savollar tarixi va kunlik statistika
-- [ ] Render'ga deploy, faqat testlar o'tganda; `docs/DEPLOY.md` va orqaga qaytarish
+- [x] Render'ga deploy, faqat testlar o'tganda; `docs/DEPLOY.md` va orqaga qaytarish
 - [x] Ochiq endpointlarni alohida sessiyada tekshirish (independent review)
 
 **Tayyor deb hisoblanadi:**
-- [ ] Jonli havola telefon va kompyuterda ishlaydi, `/health` versiyani qaytaradi
+- [x] Jonli havola ishlaydi: dasturchi javob va tarixni tekshirdi, `/health` versiyani qaytaradi
+- [ ] Haqiqiy telefonda ham sinaldi
 - [x] Cheklovdan oshgan so'rov rad etilishi tekshirildi
 
 ## Stage 4 — Login va rollar · 0.4.0

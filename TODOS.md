@@ -1,11 +1,12 @@
 ## Now
-Phase 4, Stage 3 (0.3.0): the page (design 5), history, daily statistics, limits and access code work locally; not deployed yet. Deadline: 2026-12-27.
-Independent review is done and its findings are fixed. Next step: deploy to Render (docs/DEPLOY.md).
+Phase 4: Stage 3 (0.3.0) is finished; the site is live at https://manba-ai.onrender.com. Deadline: 2026-12-27.
+Next step: Stage 4, login with roles. It starts with choosing a free database that keeps its data.
 
 ## Open
 - [ ] Developer: check the 10 fresh questions in eval/holdout.json
-- [ ] Stage 4: login with roles, after the live site
-- [ ] Stage 3: deploy to Render, then test the visitor limit there with forged addresses
+- [ ] Stage 4: login with roles
+- [ ] Developer: open the live site on a real phone and ask one question
+- [ ] Decide on the paid Gemini tier before submission (26-27 December)
 - [ ] Known flaw: some answers mix in words from the other language ("25 000 so'm" in Russian text)
 
 ## Phases
@@ -14,6 +15,7 @@ Independent review is done and its findings are fixed. Next step: deploy to Rend
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 3: page, history, limits, independent review and live site (0.3.0)
 - [x] Stage 2: 40-question quality test, search choice and answer language (0.2.0)
 - [x] Stage 1: question-answering core with checked citations (0.1.0)
 - [x] Phase 3: stack, architecture and stages confirmed by the developer (0.0.0)

@@ -2,7 +2,7 @@
 
 > Boshqa odam shu fayl bo'yicha loyihani noldan ishga tushira olishi kerak. Render haqidagi faktlar 2026-12-24 da rasmiy hujjatdan tekshirildi.
 
-- **Jonli havola:** https://manba-ai.onrender.com (sinovda)
+- **Jonli havola:** https://manba-ai.onrender.com
 - **Hosting:** Render, bepul reja: 512 MB xotira, 15 daqiqa so'rovsiz qolsa uxlaydi, uyg'onishi taxminan 1 daqiqa
 - **Python:** `.python-version` faylidan olinadi (3.13)
 

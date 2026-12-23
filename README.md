@@ -2,10 +2,12 @@
 
 <p align="center">
   Tashkilot hujjatlari bo'yicha savollarga javob beradigan va har javobning manbasini ko'rsatadigan AI yordamchi.<br>
-  <sub>Versiya 0.2.0 · veb · Python, FastAPI, Gemini</sub>
+  <sub>Versiya 0.3.0 · veb · Python, FastAPI, Gemini</sub>
 </p>
 
-> **Holat:** sahifa va savol-javob kompyuterda ishlaydi. Jonli sayt hali yo'q.
+<p align="center"><a href="https://manba-ai.onrender.com"><b>Jonli sayt</b></a> · <a href="#2-qism-dasturchilar-uchun">Dasturchilar uchun</a></p>
+
+> Hujjatlarni hamma ko'ra oladi, savol berish uchun kirish kodi kerak. Sayt 15 daqiqa ishlatilmasa uxlaydi, birinchi ochilishi 1 daqiqacha olishi mumkin.
 
 # 1-qism: mahsulot
 
@@ -16,6 +18,18 @@ ikki operator bir savolga ikki xil javob berishi mumkin. Oddiy AI chat esa manba
 
 manba_AI bitta umumiy hujjatlar bazasidan javob beradi, hujjat nomi va bandini ko'rsatadi. Javob hujjatda bo'lmasa,
 "topilmadi" deydi, hujjatlar bir-biriga zid bo'lsa, shuni aytadi.
+
+## Javob va uning manbasi
+
+<img src="docs/readme/javob.jpg" alt="Ikki hujjat bir-biriga zid bo'lgan savolga javob va ikkala band" width="100%">
+
+Har javob ostida hujjat nomi, bandi va asl matni turadi, "Hujjatda ko'rish" shu bandni ochadi. Rasmda ikki hujjat turli limit aytgan: tizim bittasini tanlamaydi, ikkalasini ko'rsatadi.
+
+## Telefonda
+
+<img src="docs/readme/telefon.jpg" alt="Shu javobning telefon o'lchamidagi ko'rinishi" width="300">
+
+Savol o'zbekcha yoki ruscha yoziladi. Savollar tarixi faqat shu brauzerda saqlanadi, serverga yuborilmaydi.
 
 ## Nimasi bilan farq qiladi
 
@@ -40,7 +54,7 @@ Copy-Item .env.example .env   # keyin .env ga GEMINI_API_KEY ni yozing
 ```
 
 Keyin http://localhost:8000 ni oching va savol bering. `.env` da `ACCESS_CODE` yozilgan bo'lsa, sahifa avval shu kodni so'raydi. Testlarga kalit kerak emas.
-Hujjat o'zgarsa, indeksni yangilang: `.venv\Scripts\python -m app.build_index`. Tizim qanday quriladi: [arxitektura](docs/ARCHITECTURE.md), qaysi tartibda: [bosqichlar](docs/STAGES.md).
+Hujjat o'zgarsa, indeksni yangilang: `.venv\Scripts\python -m app.build_index`. Saytga chiqarish va orqaga qaytarish: [deploy](docs/DEPLOY.md). Tizim qanday quriladi: [arxitektura](docs/ARCHITECTURE.md), qaysi tartibda: [bosqichlar](docs/STAGES.md).
 
 ## Hujjatlar
 

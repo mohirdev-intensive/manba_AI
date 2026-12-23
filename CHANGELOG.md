@@ -17,6 +17,18 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-24 — Web page and live site (0.3.0)
+Source: developer, 2026-12-24 (chose design 5, then confirmed that answers and history work on the live site)
+
+### Added
+- Live site: https://manba-ai.onrender.com. Asking a question needs an access code.
+- A page with the document list, the answer with its exact clauses, and a light/dark switch. It adapts to phones.
+- Question history, kept only in the visitor's browser, and anonymous daily statistics.
+- Limits: 10 questions a minute per visitor, 5 at the same time, and a daily budget.
+- `docs/DEPLOY.md`: how to deploy, check and roll back.
+### Fixed
+- Problems found by an independent review before launch, such as slow questions freezing the whole site.
+
 ## 2026-12-23 — Measured quality and correct answer language (0.2.0)
 
 ### Added
