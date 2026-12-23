@@ -4,6 +4,16 @@ Every decision someone could question later: a library, database, architecture,
 hosting, data format, or an approach tried and rejected. Newest first.
 Never edit an old entry: add a new one that supersedes it and say so.
 
+## 2026-12-24 — Document upload comes next, login moves to the next version
+Why: decided by the developer. The main idea is getting answers from the user's own documents (PDF, Word), so version 1 must show it; login only adds comfort to that. Uploaded files are kept apart per browser with a random secret, so no accounts are needed. Supersedes the order in "Login comes after the live site": login leaves version 1, the rules for who sees whose history stay.
+Rejected: login first (needs a lasting database and its own review, and would leave no time for uploads); both before 27 December (too much for three days).
+Revisit when: version 1 is submitted. Uploads still stay off on the live site until the paid Gemini tier is on, because the free tier uses the text to improve Google's products.
+
+## 2026-12-24 — Three-part page: documents, chat, source
+Why: decided by the developer. The source stays visible next to the answer, with the page number and the marked text, so checking takes no extra click. Colours and style stay; phones get one column. Supersedes the layout of "Page design 5" and its rejection of chat and of two panes. ASSUMPTION: it only looks like a chat, each question is still answered on its own (docs/OPEN_QUESTIONS.md 15).
+Rejected: charts and extra menus from the reference picture (the developer ruled them out).
+Revisit when: the developer picks one of the two samples in docs/design/.
+
 ## 2026-12-24 — Independent review before going public: three serious problems fixed
 Why: a fresh agent read the code without the author's conclusions and proved its findings with scripts. Fixed, each with a test, and the attacks repeated against a real server:
 (1) the daily budget could be overshot: answers are now capped at 2,000 tokens, failed calls are charged what they may have cost, at most 5 questions run at once;

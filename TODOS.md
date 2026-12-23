@@ -1,10 +1,13 @@
 ## Now
 Phase 4: Stage 3 (0.3.0) is finished; the site is live at https://manba-ai.onrender.com. Deadline: 2026-12-27.
-Next step: Stage 4, login with roles. It starts with choosing a free database that keeps its data.
+Next step: Stage 4 (0.4.0), document upload and the three-part page. The developer picks one of the two samples in docs/design/ first.
 
 ## Open
 - [ ] Developer: check the 10 fresh questions in eval/holdout.json
-- [ ] Stage 4: login with roles
+- [ ] Stage 4: document upload and the three-part page
+- [ ] Next version: login with roles
+- [ ] Developer: answer questions 15-17 in docs/OPEN_QUESTIONS.md
+- [ ] Developer: press Manual Deploy on Render, the live site still shows 0.2.0
 - [ ] Developer: open the live site on a real phone and ask one question
 - [ ] Decide on the paid Gemini tier before submission (26-27 December)
 - [ ] Known flaw: some answers mix in words from the other language ("25 000 so'm" in Russian text)

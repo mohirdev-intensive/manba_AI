@@ -124,3 +124,11 @@
 - **Tekshiruv savoli:** 6-savolga "kuting" deb navbatga qo'yish o'rniga nega darrov "band" deymiz?
 - **Javob (2026-12-24):** "Sayt ochiq qolishi uchun, chunki sayt qotib qolishi mumkin." To'g'ri: navbatda kutgan savol ham ishchini (thread) band qiladi, ishchilar tugasa sahifa ham ochilmaydi.
 - **Holat:** understood
+
+## 2026-12-24 — PDF va Word: sahifa raqami qayerdan olinadi
+- **Faza / stage:** 4 / 4-bosqich
+- **Qaror / vaziyat:** PDF manbasida sahifa raqami, Word manbasida bo'lim nomi ko'rsatiladi (dasturchi tasdig'i kutilmoqda).
+- **Nega:** PDF tayyor sahifalardan iborat. Word faylida esa matn oqimi saqlanadi, sahifalarga uni ochgan dastur bo'ladi: shrift yoki qog'oz o'lchami boshqa bo'lsa, sahifa ham boshqacha chiqadi.
+- **Muqobil:** Word'ni avval PDF ga aylantirish. Buning uchun serverga og'ir dastur kerak, bepul 512 MB xotiraga to'g'ri kelmasligi mumkin.
+- **Tekshiruv savoli:** Bir Word fayl sizda 10 sahifa, boshqa kompyuterda 11 sahifa chiqdi. Nega?
+- **Holat:** needs review

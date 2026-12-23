@@ -3,7 +3,7 @@
 > Nima va nega quramiz. Qanday quramiz: `ARCHITECTURE.md`.
 > Buyurtmachi o'ylab topilgan, uni AI o'ynaydi: `inputs/01-buyurtmachi-xati.md`. Hali tasdiqlanmagan joylar **ASSUMPTION** deb belgilangan.
 
-- **Versiya:** 0.4 · **Sana:** 2026-12-24 · **Holat:** 0.1 dasturchi tasdiqlagan (2026-12-21); 0.2 da asosiy farq qo'shildi (2026-12-22); 0.3 da texnik yo'nalish va undan kelib chiqqan cheklovlar qo'shildi (2026-12-23); 0.4 da savollar tarixi va kunlik statistika qo'shildi (2026-12-24)
+- **Versiya:** 0.5 · **Sana:** 2026-12-24 · **Holat:** 0.1 dasturchi tasdiqlagan (2026-12-21); 0.2 da asosiy farq qo'shildi (2026-12-22); 0.3 da texnik yo'nalish va undan kelib chiqqan cheklovlar qo'shildi (2026-12-23); 0.4 da savollar tarixi va kunlik statistika qo'shildi (2026-12-24); 0.5 da hujjat yuklash 1-versiyaning asosiy qismi bo'ldi, login keyingi versiyaga o'tdi, uch qismli sahifa qo'shildi (dasturchi, 2026-12-24)
 
 ## 1. Muammo
 Kerakli javob ko'pincha uzun va ko'p hujjatlar ichida bo'ladi. Uni qo'lda qidirish sekin, oddiy AI chat esa
@@ -53,16 +53,19 @@ Bular maqsad, natija emas. O'lchangan raqam past chiqsa, o'shasi yoziladi.
 | F6a | Shu 40 savol "hamma hujjatni birdan promptga berish" usulida ham sinaladi; to'g'rilik, narx va vaqt RAG bilan yonma-yon ko'rsatiladi | Should |
 | F7 | Har savolning tokeni va narxi yoziladi, kunlik limit bor | Must |
 | F8 | Promptlar alohida, versiyalangan faylda; o'zgarsa, sifat testi qayta ishlaydi | Must |
-| F9 | Hujjat yuklash: PDF, Word, matn; 5 tagacha fayl, har biri 10 MB gacha (sonlar 5-bosqichda serverda sinaladi). Faqat pullik AI rejasida yoqiladi | Should |
-| F10 | Yuklangan fayl faqat egasiga ko'rinadi va ko'pi bilan 24 soat saqlanadi; server qayta ishga tushsa, undan oldin ham o'chadi (sahifada yoziladi) | Should, F9 bilan birga |
-| F11 | Yuklashdan oldin "matn tashqi AI xizmatiga yuboriladi, maxfiy hujjat yuklamang" ogohlantirishi va rozilik belgisi | Should, F9 bilan birga |
+| F9 | Hujjat yuklash: PDF, Word, matn; 5 tagacha fayl, har biri 10 MB gacha (sonlar 4-bosqichda serverda sinaladi). Jonli saytda faqat pullik AI rejasida yoqiladi | Must |
+| F10 | Yuklangan fayl faqat egasiga ko'rinadi va ko'pi bilan 24 soat saqlanadi; server qayta ishga tushsa, undan oldin ham o'chadi (sahifada yoziladi) | Must, F9 bilan birga |
+| F11 | Yuklashdan oldin "matn tashqi AI xizmatiga yuboriladi, maxfiy hujjat yuklamang" ogohlantirishi va rozilik belgisi | Must, F9 bilan birga |
+| F16 | Uch qismli sahifa: chapda hujjatlar va ularning holati (o'qilmoqda, tayyor, xato), o'rtada chat, o'ngda manba oynasi. Telefonda bitta ustun | Must |
+| F17 | Manbada PDF uchun sahifa raqami va belgilangan matn. **ASSUMPTION:** Word va matn faylida sahifa raqami saqlanmaydi, shuning uchun bo'lim nomi ko'rsatiladi | Must, F9 bilan birga |
+| F18 | **ASSUMPTION:** foydalanuvchi hujjatlari va Namuna Bank alohida to'plam, savol faqat tanlangan to'plamga beriladi | Must, F9 bilan birga |
 | F11a | Asosiy ekranda "savolingiz Google xizmatiga yuboriladi, shaxsiy ma'lumot yozmang" yozuvi | Must |
 | F13 | Savollar tarixi: foydalanuvchining o'z savollari va javoblari, faqat uning brauzerida (dasturchi qo'shdi, 2026-12-24) | Should |
 | F14 | Kunlik statistika: bugun qaysi hujjat va band bo'yicha ko'p savol berildi, nechta savolga javob topilmadi (dasturchi qo'shdi, 2026-12-24) | Should |
-| F15 | Login: xodim o'z hisobi bilan kiradi va faqat o'z tarixini ko'radi; admin statistikani va javobi topilmagan savollarni ismsiz ko'radi (dasturchi, 2026-12-24) | Should, saytdan keyin |
+| F15 | Login: xodim o'z hisobi bilan kiradi va faqat o'z tarixini ko'radi; admin statistikani va javobi topilmagan savollarni ismsiz ko'radi (dasturchi, 2026-12-24) | Keyingi versiya |
 | F12 | Javobga foydali/foydasiz bahosi | Could |
 
-Vaqt yetmasa, avval F12, keyin F9-F11, keyin F15 keyingi versiyaga o'tadi. Yuklash asosiy g'oya bo'lgani uchun uni saqlashga harakat qilinadi.
+Login (F15) keyingi versiyada. Vaqt yetmasa, avval F12, keyin yuklashda Word (F9 ning bir qismi) qisqartiriladi. PDF yuklash qoladi: bu asosiy g'oya.
 
 ## 6. Nofunksional talablar
 - **Umumiylik:** kod, prompt va interfeysda sohaga xos so'z bo'lmaydi.
@@ -73,12 +76,12 @@ Vaqt yetmasa, avval F12, keyin F9-F11, keyin F15 keyingi versiyaga o'tadi. Yukla
 - **Muddat:** 2026-12-27 (dasturchi tasdiqlagan).
 
 ## 7. Doiradan tashqari (Out of scope)
-Skaner qilingan PDF, ochiq ro'yxatdan o'tish (hisobni admin ochadi), hujjatlarni doimiy saqlash, bank mijozi uchun chat, ovoz, CRM bilan ulash,
+Skaner qilingan PDF, login va hisoblar (keyingi versiyada, F15), hujjatlarni doimiy saqlash, bank mijozi uchun chat, ovoz, CRM bilan ulash,
 moliyaviy maslahat, haqiqiy bank hujjatlari yoki mijozlarning shaxsiy ma'lumoti.
 
 ## 8. Ekranlar / sahifalar ro'yxati
-1. **Asosiy ekran:** savol maydoni, javob va manbalar; Namuna Bank tanlangan holda turadi, yonida "O'z hujjatingni yukla".
-2. **Manba oynasi:** hujjatning asl matni, kerakli band ajratib ko'rsatilgan.
+1. **Asosiy ekran:** chapda "+ Hujjat yuklash" va hujjatlar holati, o'rtada chat, o'ngda manba oynasi. Birinchi kirganda Namuna Bank tanlangan.
+2. **Manba oynasi:** hujjatning asl matni, sahifa yoki band raqami, kerakli joy ajratib ko'rsatilgan. Telefonda javobdan ochiladi.
 3. **Yuklash oynasi:** ogohlantirish, rozilik belgisi, fayl tanlash, cheklovlar.
 
 ## 9. Texnik yo'nalish
@@ -87,7 +90,7 @@ FastAPI va bitta HTML sahifa, Gemini (embedding va javob), Render. Baza yo'q. Ba
 ## 10. Xavf va taxminlar
 | Xavf | Nima qilamiz |
 |---|---|
-| Muddat juda qisqa | Ish tartibi: savol-javob va manba → sifat testi → yuklash → deploy |
+| Muddat juda qisqa | Ish tartibi: savol-javob va manba → sifat testi → jonli sayt → yuklash → topshirish; login keyingi versiyada |
 | Namuna hujjatlar va test savollarini AI yozadi, natija sun'iy yaxshi chiqishi mumkin | To'g'ri javoblarni dasturchi tekshiradi; README da shu cheklov ochiq yoziladi |
 | Sifat faqat bank namunasida o'lchanadi | README da boshqa hujjatlarda natija boshqacha bo'lishi mumkinligi yoziladi |
 | O'zbekcha matnda qidiruv sifati past bo'lishi mumkin | Uch xil qidiruv 40 savolda solishtiriladi (2-bosqich) |

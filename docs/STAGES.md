@@ -8,11 +8,11 @@
 | 1. Savol-javob yadrosi | 0.1.0 | 23–24-dekabr | F1–F5, F8 |
 | 2. Sifat testi | 0.2.0 | 25-dekabr | F6, F6a |
 | 3. Sahifa va jonli sayt | 0.3.0 | 26-dekabr | F2, F5, F7 |
-| 4. Login va rollar | 0.4.0 | 26–27-dekabr | F15 |
-| 5. Hujjat yuklash | 0.5.0 | pullik reja yoqilgach | F9–F11 |
-| 6. Topshirish | 1.0.0 | 27-dekabr | — |
+| 4. Hujjat yuklash va uch qismli sahifa | 0.4.0 | 24–26-dekabr | F9–F11, F16–F18 |
+| 5. Topshirish | 1.0.0 | 27-dekabr | — |
+| 6. Login va rollar | 1.1.0 | keyingi versiya | F15 |
 
-**Vaqt yetmasa** shu tartibda qisqartiramiz: F12 → 5-bosqich → 4-bosqich → F6a. Birinchi uch bosqich qisqartirilmaydi.
+**Vaqt yetmasa** shu tartibda qisqartiramiz: F12 → Word fayllar (faqat PDF qoladi). 26-dekabr kechgacha 4-bosqich tayyor bo'lmasa, 0.3.0 topshiriladi.
 
 ## Stage 1 — Savol-javob yadrosi · 0.1.0
 **Maqsad:** serverga savol berilsa, Namuna Bank hujjatlaridan bandi bilan javob qaytadi. Sahifa hali yo'q.
@@ -63,8 +63,38 @@
 - [ ] Haqiqiy telefonda ham sinaldi
 - [x] Cheklovdan oshgan so'rov rad etilishi tekshirildi
 
-## Stage 4 — Login va rollar · 0.4.0
-**Boshlash sharti:** jonli sayt (0.3.0) ishlayapti.
+## Stage 4 — Hujjat yuklash va uch qismli sahifa · 0.4.0
+**Maqsad:** odam o'z PDF yoki Word hujjatini yuklab, undan sahifasi yoki bo'limi ko'rsatilgan javob oladi.
+**Cheklov:** pullik Gemini rejasi yoqilguncha yuklash faqat kompyuterda, o'ylab topilgan fayllar bilan sinaladi. Jonli saytda tugma o'chiq turadi.
+
+**Vazifalar:**
+- [ ] Dizayn: `docs/design` da 2 ta namuna, dasturchi bittasini tanlaydi (24-dekabr)
+- [ ] Uch qismli sahifa, avval Namuna Bank hujjatlari bilan (24-dekabr)
+- [ ] PDF, Word va matndan sahifa yoki bo'lim bilan matn olish; tur, son, hajm va "matn topilmadi" tekshiruvi (25-dekabr)
+- [ ] Bo'laklash, embedding, har brauzer uchun alohida saqlash, 24 soatda va qo'lda o'chirish (25-dekabr)
+- [ ] Yuklash oynasi: ogohlantirish, rozilik belgisi, hujjat holati (25–26-dekabr)
+- [ ] Bepul server xotirasida (512 MB) katta fayl bilan sinash; 40 savolni qayta o'lchash (26-dekabr)
+- [ ] Yuklash kodini alohida sessiyada tekshirish (independent review) (26-dekabr)
+- [ ] Dasturchi: pullik reja bo'yicha qaror (26-dekabrgacha)
+
+**Tayyor deb hisoblanadi:**
+- [ ] O'ylab topilgan PDF va Word fayliga savol berilsa, javob to'g'ri sahifa yoki bo'limni ko'rsatadi
+- [ ] Bir brauzer hujjati boshqasiga ko'rinmasligini test tekshiradi
+- [ ] Rozilik belgisisiz yuklab bo'lmaydi, buni server ham tekshiradi
+- [ ] Pullik reja o'chiq bo'lsa, jonli sayt faylni qabul qilmaydi
+
+## Stage 5 — Topshirish · 1.0.0
+**Vazifalar:**
+- [ ] README: skrinshotlar, jonli havola, test natijalari va cheklovlar
+- [ ] Dasturchi `PORTFOLIO.md` ni o'z so'zi bilan yozadi (Faza 6)
+- [ ] `ai-log/PROGRESS.md`, `ai-log/COSTS.md`
+- [ ] `SUBMISSION.md` ro'yxati bo'yicha tekshiruv
+
+**Tayyor deb hisoblanadi:**
+- [ ] `SUBMISSION.md` dagi hamma band belgilangan
+
+## Stage 6 — Login va rollar · 1.1.0 (keyingi versiya)
+**Boshlash sharti:** 1.0.0 topshirildi.
 
 **Vazifalar:**
 - [ ] Doimiy bepul baza tanlash (tadqiqot va solishtirish)
@@ -74,25 +104,3 @@
 
 **Tayyor deb hisoblanadi:**
 - [ ] Bir xodim boshqasining tarixini ko'ra olmasligini test tekshiradi
-
-## Stage 5 — Hujjat yuklash · 0.5.0
-**Boshlash sharti:** pullik Gemini rejasi va xarajat chegarasi yoqilgan. Aks holda bosqich keyingi versiyaga o'tadi.
-
-**Vazifalar:**
-- [ ] Chap ro'yxatda "Hujjat qo'shish" tugmasi; ogohlantirish va rozilik belgisi
-- [ ] PDF, Word va matn; tur, son va hajm tekshiruvi
-- [ ] Sessiya bo'yicha ajratish, 24 soatda o'chirish
-
-**Tayyor deb hisoblanadi:**
-- [ ] Bir sessiya hujjati boshqasiga ko'rinmasligini test tekshiradi
-- [ ] Rozilik belgisisiz yuklab bo'lmaydi
-
-## Stage 6 — Topshirish · 1.0.0
-**Vazifalar:**
-- [ ] README: skrinshotlar, jonli havola, test natijalari va cheklovlar
-- [ ] Dasturchi `PORTFOLIO.md` ni o'z so'zi bilan yozadi (Faza 6)
-- [ ] `ai-log/PROGRESS.md`, `ai-log/COSTS.md`
-- [ ] `SUBMISSION.md` ro'yxati bo'yicha tekshiruv
-
-**Tayyor deb hisoblanadi:**
-- [ ] `SUBMISSION.md` dagi hamma band belgilangan
