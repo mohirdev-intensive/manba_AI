@@ -17,3 +17,4 @@ that prevents it next time. Newest first.
 - 2026-12-24 — Render sets FORWARDED_ALLOW_IPS=*, so uvicorn believes an X-Forwarded-For address the visitor typed, which defeats the per-visitor limit → Rule: start with `--no-proxy-headers` and test the limit on the live site with forged addresses.
 - 2026-12-24 — Cutting retries from 3 to 2 made 2 of 40 questions fail when Google briefly returned 503 → Rule: retry quick failures, never repeat a timeout, and re-run the quality test after changing the client.
 - 2026-12-24 — The developer chose sample B, but the page was built without its upload button and tabs → Rule: a chosen sample is a promise; if a part has to wait, ask before building, not after.
+- 2026-12-24 — A limit was checked only after the whole file was read, so refusing a huge file was itself the attack → Rule: stop at the limit while reading, and test how long a refusal takes.

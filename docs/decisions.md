@@ -4,6 +4,13 @@ Every decision someone could question later: a library, database, architecture,
 hosting, data format, or an approach tried and rejected. Newest first.
 Never edit an old entry: add a new one that supersedes it and say so.
 
+## 2026-12-24 — Upload limits are applied before the work, not after it (independent review)
+Why: a fresh reviewer found no way to see another visitor's document, but one small file could stop the site. A 37 KB Word file with a huge heading would have spent $1.20 against the $0.30 daily budget, a 10 MB text file kept the server busy for 44 seconds, and ten unfinished uploads held 100 MB.
+Changed: the reader stops at 81,000 characters (about 30 pages), a heading is cut to 200 characters, one file is received and read at a time, a visitor may upload 30 files a day, and the cookie is set before the first upload. The same attacks were repeated after the fix: every oversized file is refused in under 2 seconds, and ten unfinished uploads take 13 MB. Word text that was silently lost (tracked insertions, form fields, headings with nothing under them) is now read, and text files show line ranges.
+Still open: the memory limit works only on Linux and has not run there yet; the reader is not a full sandbox; one long upload can use up the free tier's 100 texts a minute; people on several networks together could still fill the shared memory for a day.
+Rejected: a queue on the server for many files at once (512 MB is too small for it).
+Revisit when: the paid tier is on, or the server gets more memory.
+
 ## 2026-12-24 — Uploaded files are read in a separate process and kept only in memory
 Why: a PDF or Word file from a stranger can be broken or hostile. The reader is a second Python process with a time limit, a memory limit (on the server's Linux) and no access to the API key, so a bad file cannot stop the site. The original file is thrown away; its text and vectors live in memory for at most 24 hours. The owner is known by a random secret in a cookie that scripts cannot read.
 Limits: 5 files, 10 MB each, about 30 pages each, because the free Gemini tier embeds 100 texts a minute. Private documents never enter the public statistics.

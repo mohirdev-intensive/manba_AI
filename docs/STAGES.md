@@ -73,8 +73,9 @@
 - [x] PDF, Word va matndan sahifa yoki bo'lim bilan matn olish; tur, son, hajm va "matn topilmadi" tekshiruvi (25-dekabr)
 - [x] Bo'laklash, embedding, har brauzer uchun alohida saqlash, 24 soatda va qo'lda o'chirish (25-dekabr)
 - [x] Yuklash oynasi: ogohlantirish, rozilik belgisi, hujjat holati (25–26-dekabr)
+- [x] Katta fayllar bilan kompyuterda xotira va vaqtni o'lchash (Linux serverda hali emas)
 - [ ] Bepul server xotirasida (512 MB) katta fayl bilan sinash; 40 savolni qayta o'lchash (26-dekabr)
-- [ ] Yuklash kodini alohida sessiyada tekshirish (independent review) (26-dekabr)
+- [x] Yuklash kodini mustaqil tekshirish (independent review), topilmalar tuzatildi
 - [ ] Dasturchi: pullik reja bo'yicha qaror (26-dekabrgacha)
 
 **Tayyor deb hisoblanadi:**

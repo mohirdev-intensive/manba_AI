@@ -140,3 +140,11 @@
 - **Muqobil:** Faylni to'g'ridan-to'g'ri serverda o'qish. Kod qisqaroq, lekin bitta yomon fayl hammaga saytni to'xtatadi.
 - **Tekshiruv savoli:** Fayl nomi "shartnoma.pdf" bo'lsa, uning haqiqatan PDF ekaniga ishonsa bo'ladimi? Nega?
 - **Holat:** needs review
+
+## 2026-12-24 — Mustaqil tekshiruv va "rad etish ham bepul emas"
+- **Faza / stage:** 4 / 4-bosqich
+- **Qaror / vaziyat:** Yuklash kodini uni yozmagan yangi agent tekshirdi. U 3 ta jiddiy muammo topdi, garchi hamma test o'tgan bo'lsa ham.
+- **Nega:** Testni kod muallifi yozadi, shuning uchun u o'ylamagan holat testda ham yo'q. Masalan, juda uzun fayl to'g'ri rad etilardi, lekin rad etishning o'zi 44 soniya olardi.
+- **Muqobil:** Faqat o'z testlarimizga ishonish. Tezroq, lekin bu muammolar jonli saytda chiqardi.
+- **Tekshiruv savoli:** Hamma test o'tsa, kod xavfsiz degani bo'ladimi? Nega?
+- **Holat:** needs review
