@@ -9,52 +9,87 @@
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <header class="top">
-    <p class="brand">manba_AI</p>
-    <p class="collection"><strong id="collection-name"></strong> <span id="collection-note"></span></p>
-  </header>
+  <aside class="side">
+    <div class="collection">
+      <p id="collection-name"></p>
+      <p id="collection-note"></p>
+    </div>
+    <button id="documents-toggle" class="toggle" type="button" aria-expanded="false" aria-controls="documents">Hujjatlar</button>
+    <h2 id="documents-title">Hujjatlar</h2>
+    <ul id="documents" aria-labelledby="documents-title"></ul>
+    <a class="to-history" href="#tarix">Savollar tarixi</a>
+  </aside>
 
   <main>
-    <h1>Savol bering, javobni bandi bilan oling</h1>
+    <div id="ask-view">
+      <h1 class="brand"><img src="/static/icon.svg" alt="" width="32" height="32"> manba_AI</h1>
 
-    <form id="access-form" class="access" hidden>
-      <label for="access-code">Kirish kodi</label>
-      <div class="row">
-        <input id="access-code" type="password" autocomplete="off" required>
-        <button type="submit">Kirish</button>
-      </div>
-      <p class="hint">Sayt hozircha faqat taklif qilinganlar uchun ochiq.</p>
-      <p id="access-error" class="error" role="alert"></p>
-    </form>
+      <form id="access-form" class="access" hidden>
+        <label for="access-code">Kirish kodi</label>
+        <div class="row">
+          <input id="access-code" type="password" autocomplete="off" required>
+          <button type="submit">Kirish</button>
+        </div>
+        <p class="hint">Sayt hozircha faqat taklif qilinganlar uchun ochiq.</p>
+        <p id="access-error" class="error" role="alert"></p>
+      </form>
 
-    <form id="ask-form" hidden>
-      <label for="question">Savolingiz, o'zbekcha yoki ruscha</label>
-      <textarea id="question" rows="3" minlength="3" maxlength="500" required
-        aria-describedby="privacy"></textarea>
-      <div class="row">
-        <button id="ask-button" type="submit">Javob olish</button>
+      <form id="ask-form" hidden>
+        <label for="question">Savolingizni shu yerga yozing, o'zbekcha yoki ruscha</label>
+        <div class="row">
+          <textarea id="question" rows="2" minlength="3" maxlength="500" required
+            aria-describedby="privacy"></textarea>
+          <button id="ask-button" type="submit">Javob olish</button>
+        </div>
         <p id="privacy" class="hint">Savol Google xizmatiga yuboriladi va uni odamlar o'qishi mumkin. Shaxsiy ma'lumot yozmang.</p>
-      </div>
-      <div class="examples">
+      </form>
+
+      <section id="result" aria-live="polite" hidden>
+        <p id="asked" class="asked"></p>
+        <p id="status" class="status"></p>
+        <p id="answer" class="answer"></p>
+        <div id="sources-block">
+          <h2 id="sources-title"></h2>
+          <ol id="sources" class="clauses"></ol>
+        </div>
+      </section>
+
+      <section id="examples-block" hidden>
         <h2>Namuna savollar</h2>
-        <ul id="examples"></ul>
-      </div>
-    </form>
+        <ul id="examples" class="links"></ul>
+      </section>
+    </div>
 
-    <section id="result" aria-live="polite" hidden>
-      <p id="asked" class="asked"></p>
-      <p id="status" class="status"></p>
-      <p id="answer" class="answer"></p>
-      <div id="sources-block">
-        <h2 id="sources-title"></h2>
-        <ol id="sources" class="clauses"></ol>
-      </div>
-    </section>
+    <div id="history-view" hidden>
+      <a class="back" href="#">Savol berishga qaytish</a>
+      <h1 id="history-heading" tabindex="-1">Savollar tarixi</h1>
 
-    <details class="documents">
-      <summary>Hujjatlar ro'yxati (<span id="documents-count"></span>)</summary>
-      <ul id="documents"></ul>
-    </details>
+      <section>
+        <h2>Bugungi statistika</h2>
+        <p class="hint">Saytdagi hamma savollar bo'yicha. Savol matni saqlanmaydi, faqat bandlar sanaladi. Server qayta ishga tushsa, hisob noldan boshlanadi.</p>
+        <p id="stats-total" class="total"></p>
+        <div id="stats-tops" class="tops" hidden>
+          <div>
+            <h3>Eng ko'p so'ralgan mavzular</h3>
+            <ol id="stats-documents" class="ranking"></ol>
+          </div>
+          <div>
+            <h3>Eng ko'p so'ralgan bandlar</h3>
+            <ol id="stats-clauses" class="ranking"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>Sizning savollaringiz</h2>
+          <button id="history-clear" type="button" class="quiet">Tarixni o'chirish</button>
+        </div>
+        <p class="hint">Faqat shu brauzerda saqlanadi, boshqalar ko'rmaydi.</p>
+        <p id="history-empty">Hali savol bermagansiz.</p>
+        <ul id="history" class="history"></ul>
+      </section>
+    </div>
   </main>
 
   <dialog id="document" aria-labelledby="document-title">

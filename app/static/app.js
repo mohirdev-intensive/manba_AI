@@ -1,6 +1,8 @@
 // All text from the server goes in through textContent, so a document can never add HTML.
 const $ = (id) => document.getElementById(id);
 const CODE_KEY = "manba-access-code";
+const HISTORY_KEY = "manba-history";
+const HISTORY_LIMIT = 100;
 const STATUS = {
   answered: "Javob topildi",
   conflict: "Hujjatlar bir-biriga zid",
@@ -19,6 +21,10 @@ function element(tag, className, text) {
 
 // Keeps "10 000 000" on one line.
 const keepSums = (text) => text.replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0");
+
+// Titles come in capitals, which are hard to read in a list.
+const readable = (title) =>
+  title === title.toUpperCase() ? title[0] + title.slice(1).toLowerCase() : title;
 
 function button(text, onClick, className) {
   const node = element("button", className, text);
@@ -60,9 +66,15 @@ function askForCode(message = "") {
   sessionStorage.removeItem(CODE_KEY);
   accessCode = "";
   $("ask-form").hidden = true;
+  $("examples-block").hidden = true;
   $("access-form").hidden = false;
   $("access-error").textContent = message;
   $("access-code").focus();
+}
+
+function showAskForm() {
+  $("ask-form").hidden = false;
+  $("examples-block").hidden = false;
 }
 
 function clause({ clause: number, text }, tag = "div") {
@@ -73,7 +85,15 @@ function clause({ clause: number, text }, tag = "div") {
   return { row, content };
 }
 
-function showResult(question, status, answer, sources = []) {
+function markCited(sources) {
+  const cited = new Set(sources.map((source) => source.document_id));
+  for (const item of $("documents").querySelectorAll("button")) {
+    item.classList.toggle("cited", cited.has(item.dataset.id));
+  }
+  $("documents").querySelector(".cited")?.scrollIntoView({ block: "nearest" });
+}
+
+function showResult({ question, status, answer, sources = [] }) {
   $("asked").textContent = question;
   $("status").textContent = STATUS[status];
   $("status").className = `status ${status}`;
@@ -84,13 +104,14 @@ function showResult(question, status, answer, sources = []) {
     ...sources.map((source) => {
       const { row, content } = clause(source, "li");
       content.append(
-        element("p", "from", `${source.document}, ${source.effective_date} dan kuchda`),
+        element("p", "from", `${readable(source.document)}, ${source.effective_date} dan kuchda`),
         button("Hujjatda ko'rish", () => openDocument(source.document_id, source.clause), "open"),
       );
       return row;
     }),
   );
   $("result").hidden = false;
+  markCited(sources);
 }
 
 async function ask(question) {
@@ -100,15 +121,104 @@ async function ask(question) {
   submit.textContent = "Qidirilmoqda…";
   try {
     const { status, answer, sources } = await post("/api/ask", { question });
-    showResult(question, status, answer, sources);
+    const entry = { question, status, answer, sources, time: Date.now() };
+    saveHistory([entry, ...loadHistory()].slice(0, HISTORY_LIMIT));
+    showResult(entry);
   } catch (error) {
     if (error.status === 401) return askForCode(error.message);
-    showResult(question, "failed", error.message);
+    showResult({ question, status: "failed", answer: error.message });
   } finally {
     submit.disabled = false;
     submit.textContent = "Javob olish";
   }
-  $("result").scrollIntoView({ block: "start" });
+  $("result").scrollIntoView({ block: "nearest" });
+}
+
+// History stays in this browser. A private window may refuse storage: the page still works.
+function loadHistory() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(HISTORY_KEY));
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveHistory(entries) {
+  try {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(entries));
+  } catch {
+    // Nothing to do: the answer is already on the screen.
+  }
+}
+
+function formatTime(milliseconds) {
+  const time = new Date(milliseconds);
+  const two = (number) => String(number).padStart(2, "0");
+  const clock = `${two(time.getHours())}:${two(time.getMinutes())}`;
+  if (time.toDateString() === new Date().toDateString()) return `Bugun, ${clock}`;
+  return `${two(time.getDate())}.${two(time.getMonth() + 1)}.${time.getFullYear()}, ${clock}`;
+}
+
+function showHistory() {
+  const entries = loadHistory();
+  $("history-empty").hidden = entries.length > 0;
+  $("history-clear").hidden = entries.length === 0;
+  $("history").replaceChildren(
+    ...entries.map((entry) => {
+      const item = button("", () => {
+        $("question").value = entry.question;
+        showResult(entry);
+        location.hash = "";
+      });
+      item.append(
+        element("span", "", entry.question),
+        element("time", "", formatTime(entry.time)),
+        element("span", `status ${entry.status}`, STATUS[entry.status]),
+      );
+      return listItem(item);
+    }),
+  );
+}
+
+function rankingItem(text, count, onClick) {
+  const item = listItem(button(text, onClick));
+  item.append(element("strong", "", `${count} ta`));
+  return item;
+}
+
+async function showStats() {
+  try {
+    const { total, statuses, documents, clauses } = await request("/api/stats");
+    const count = (status) => statuses[status] ?? 0;
+    $("stats-total").textContent = total
+      ? `Jami ${total} ta savol: ${count("answered")} tasiga javob topildi, ${count("conflict")} tasida hujjatlar zid, ${count("not_found")} tasi hujjatlarda yo'q.`
+      : "Bugun hali savol berilmagan.";
+    $("stats-tops").hidden = documents.length === 0;
+    $("stats-documents").replaceChildren(
+      ...documents.map((d) => rankingItem(readable(d.title), d.count, () => openDocument(d.id))),
+    );
+    $("stats-clauses").replaceChildren(
+      ...clauses.map((c) =>
+        rankingItem(`${c.clause}. ${keepSums(c.text)}`, c.count, () => openDocument(c.document_id, c.clause)),
+      ),
+    );
+  } catch (error) {
+    $("stats-tops").hidden = true;
+    $("stats-total").textContent = error.message;
+  }
+}
+
+function showView() {
+  const history = location.hash === "#tarix";
+  $("ask-view").hidden = history;
+  $("history-view").hidden = !history;
+  document.querySelector(".to-history").setAttribute("aria-current", history ? "page" : "false");
+  scrollTo(0, 0);
+  if (!history) return;
+  showHistory();
+  showStats();
+  $("history-heading").focus();
 }
 
 async function openDocument(id, citedClause) {
@@ -119,7 +229,7 @@ async function openDocument(id, citedClause) {
   $("document").showModal();
   try {
     const { title, effective_date, clauses } = await request(`/api/documents/${encodeURIComponent(id)}`);
-    $("document-title").textContent = title;
+    $("document-title").textContent = readable(title);
     $("document-date").textContent = `${effective_date} dan kuchda`;
     let section;
     let cited;
@@ -149,7 +259,7 @@ $("access-form").addEventListener("submit", async (event) => {
     await post("/api/access");
     sessionStorage.setItem(CODE_KEY, accessCode);
     $("access-form").hidden = true;
-    $("ask-form").hidden = false;
+    showAskForm();
     $("question").focus();
   } catch (error) {
     $("access-error").textContent = error.message;
@@ -173,6 +283,19 @@ $("document").addEventListener("click", (event) => {
   if (event.target === $("document")) $("document").close();
 });
 
+$("documents-toggle").addEventListener("click", () => {
+  const expanded = $("documents").classList.toggle("expanded");
+  $("documents-toggle").setAttribute("aria-expanded", expanded);
+});
+
+$("history-clear").addEventListener("click", () => {
+  if (!confirm("Shu brauzerdagi savollar tarixi o'chirilsinmi?")) return;
+  localStorage.removeItem(HISTORY_KEY);
+  showHistory();
+});
+
+addEventListener("hashchange", showView);
+
 try {
   const info = await request("/api/collection");
   $("collection-name").textContent = info.name;
@@ -187,12 +310,17 @@ try {
       ),
     ),
   );
-  $("documents-count").textContent = info.documents.length;
+  $("documents-title").textContent = $("documents-toggle").textContent = `Hujjatlar (${info.documents.length})`;
   $("documents").append(
-    ...info.documents.map(({ id, title }) => listItem(button(title, () => openDocument(id)))),
+    ...info.documents.map(({ id, title }) => {
+      const item = button(readable(title), () => openDocument(id));
+      item.dataset.id = id;
+      return listItem(item);
+    }),
   );
   if (info.code_required && !accessCode) askForCode();
-  else $("ask-form").hidden = false;
+  else showAskForm();
 } catch (error) {
-  showResult("", "failed", error.message);
+  showResult({ question: "", status: "failed", answer: error.message });
 }
+showView();
