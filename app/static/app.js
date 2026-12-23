@@ -8,6 +8,7 @@ const STATUS = {
   conflict: "Hujjatlar bir-biriga zid",
   not_found: "Hujjatlarda javob yo'q",
   failed: "Javob olinmadi",
+  waiting: "Qidirilmoqda…",
 };
 
 let accessCode = sessionStorage.getItem(CODE_KEY) ?? "";
@@ -74,15 +75,13 @@ function askForCode(message = "") {
 
 function showAskForm() {
   $("ask-form").hidden = false;
-  $("examples-block").hidden = false;
+  $("examples-block").hidden = $("turns").children.length > 0;
 }
 
-function clause({ clause: number, text }, tag = "div") {
-  const row = element(tag, "clause");
-  const content = element("div");
-  content.append(element("p", "text", keepSums(text)));
-  row.append(element("span", "number", number), content);
-  return { row, content };
+function clause({ clause: number, text }) {
+  const row = element("div", "clause");
+  row.append(element("span", "number", number), element("p", "", keepSums(text)));
+  return row;
 }
 
 function markCited(sources) {
@@ -93,45 +92,114 @@ function markCited(sources) {
   $("documents").querySelector(".cited")?.scrollIntoView({ block: "nearest" });
 }
 
-function showResult({ question, status, answer, sources = [] }) {
-  $("asked").textContent = question;
-  $("status").textContent = STATUS[status];
-  $("status").className = `status ${status}`;
-  $("answer").textContent = keepSums(answer);
-  $("sources-block").hidden = sources.length === 0;
-  $("sources-title").textContent = status === "conflict" ? "Zid bandlar" : "Manba";
-  $("sources").replaceChildren(
-    ...sources.map((source) => {
-      const { row, content } = clause(source, "li");
-      content.append(
-        element("p", "from", `${readable(source.document)}, ${source.effective_date} dan kuchda`),
-        button("Hujjatda ko'rish", () => openDocument(source.document_id, source.clause), "open"),
+const loadDocument = (id) => request(`/api/documents/${encodeURIComponent(id)}`);
+
+function sourceItem(source) {
+  const box = element("article", "item");
+  const quote = element("blockquote");
+  const cited = element("p");
+  cited.append(element("mark", "", keepSums(source.text)));
+  quote.append(cited);
+
+  const around = button("Atrofidagi matnni ko'rsatish", async () => {
+    if (quote.children.length > 1) {
+      quote.replaceChildren(cited);
+      around.textContent = "Atrofidagi matnni ko'rsatish";
+      return;
+    }
+    around.disabled = true;
+    try {
+      const { clauses } = await loadDocument(source.document_id);
+      const place = clauses.findIndex((item) => item.clause === source.clause);
+      const neighbour = (item) =>
+        item ? [element("p", "", `${item.clause}. ${keepSums(item.text)}`)] : [];
+      quote.replaceChildren(
+        ...neighbour(clauses[place - 1]), cited, ...neighbour(clauses[place + 1]),
       );
-      return row;
-    }),
+      around.textContent = "Faqat kerakli joyni ko'rsatish";
+    } catch (error) {
+      around.textContent = error.message;
+    } finally {
+      around.disabled = false;
+    }
+  }, "open");
+
+  box.append(
+    element("h3", "", readable(source.document)),
+    element("p", "place", `${source.clause}-band, ${source.effective_date} dan kuchda`),
+    quote,
+    around,
   );
-  $("result").hidden = false;
+  return box;
+}
+
+// Fills the right pane and marks the documents of one answer.
+function showSources({ question, status, sources = [] }, turn) {
+  $("sources-title").textContent = status === "conflict" ? "Zid manbalar" : "Manbalar";
+  $("sources-for").textContent = sources.length ? question : "Bu savolda ko'rsatadigan manba yo'q.";
+  $("sources").replaceChildren(...sources.map(sourceItem));
+  $("source-pane").scrollTop = 0;
+  for (const other of document.querySelectorAll(".show")) {
+    other.setAttribute("aria-pressed", turn.contains(other));
+  }
   markCited(sources);
+}
+
+function drawTurn(turn, entry) {
+  const { question, status, answer = "", sources = [] } = entry;
+  const box = element("div", "answer-box");
+  box.append(element("p", `status ${status}`, STATUS[status]));
+  if (answer) box.append(element("p", "answer", keepSums(answer)));
+  turn.replaceChildren(element("p", "asked", question), box);
+  if (sources.length) {
+    const label = `Manbalar: ${sources.length} ta`;
+    box.append(button(label, () => showSources(entry, turn), "show"));
+    // Phones have no right pane: the same sources open under the answer.
+    const inline = element("details", "inline");
+    inline.append(element("summary", "", label), ...sources.map(sourceItem));
+    turn.append(inline);
+  }
+  if (entry.time) turn.dataset.time = entry.time;
+  if (status !== "waiting") showSources(entry, turn);
+  turn.scrollIntoView({ block: "start" });
+}
+
+function addTurn(entry) {
+  // A question opened from the history may already be in the chat: show it there.
+  const shown = entry.time && $("turns").querySelector(`[data-time="${Number(entry.time)}"]`);
+  if (shown) {
+    drawTurn(shown, entry);
+    return shown;
+  }
+  const turn = element("section", "turn");
+  $("examples-block").hidden = true;
+  $("turns").append(turn);
+  drawTurn(turn, entry);
+  return turn;
 }
 
 async function ask(question) {
   const submit = $("ask-button");
   if (submit.disabled) return;
   submit.disabled = true;
-  submit.textContent = "Qidirilmoqda…";
+  $("question").value = "";
+  const turn = addTurn({ question, status: "waiting" });
   try {
     const { status, answer, sources } = await post("/api/ask", { question });
     const entry = { question, status, answer, sources, time: Date.now() };
     saveHistory([entry, ...loadHistory()].slice(0, HISTORY_LIMIT));
-    showResult(entry);
+    drawTurn(turn, entry);
   } catch (error) {
-    if (error.status === 401) return askForCode(error.message);
-    showResult({ question, status: "failed", answer: error.message });
+    if (!$("question").value) $("question").value = question; // ready to send again
+    if (error.status === 401) {
+      turn.remove();
+      askForCode(error.message);
+    } else {
+      drawTurn(turn, { question, status: "failed", answer: error.message });
+    }
   } finally {
     submit.disabled = false;
-    submit.textContent = "Javob olish";
   }
-  $("result").scrollIntoView({ block: "nearest" });
 }
 
 // History stays in this browser. A private window may refuse storage: the page still works.
@@ -167,9 +235,9 @@ function showHistory() {
   $("history").replaceChildren(
     ...entries.map((entry) => {
       const item = button("", () => {
-        $("question").value = entry.question;
-        showResult(entry);
         location.hash = "";
+        showView(); // now, so that the answer can be scrolled to
+        addTurn(entry);
       });
       item.append(
         element("span", "", entry.question),
@@ -213,9 +281,10 @@ function showView() {
   const history = location.hash === "#tarix";
   $("ask-view").hidden = history;
   $("history-view").hidden = !history;
+  document.body.classList.toggle("history-open", history);
   document.querySelector(".to-history").setAttribute("aria-current", history ? "page" : "false");
-  scrollTo(0, 0);
   if (!history) return;
+  scrollTo(0, 0);
   showHistory();
   showStats();
   $("history-heading").focus();
@@ -228,7 +297,7 @@ async function openDocument(id, citedClause) {
   body.replaceChildren();
   $("document").showModal();
   try {
-    const { title, effective_date, clauses } = await request(`/api/documents/${encodeURIComponent(id)}`);
+    const { title, effective_date, clauses } = await loadDocument(id);
     $("document-title").textContent = readable(title);
     $("document-date").textContent = `${effective_date} dan kuchda`;
     let section;
@@ -238,7 +307,7 @@ async function openDocument(id, citedClause) {
         section = item.section;
         body.append(element("h3", "", section));
       }
-      const { row } = clause(item);
+      const row = clause(item);
       if (item.clause === citedClause) {
         row.classList.add("cited");
         cited = row;
@@ -316,15 +385,12 @@ addEventListener("hashchange", showView);
 
 try {
   const info = await request("/api/collection");
-  $("collection-name").textContent = info.name;
+  $("collection-name").textContent = `${info.name}.`;
   $("collection-note").textContent = info.note;
   $("examples").append(
     ...info.examples.map((question) =>
       listItem(
-        button(question, () => {
-          $("question").value = question;
-          ask(question);
-        }),
+        button(question, () => ask(question)),
       ),
     ),
   );
@@ -339,6 +405,6 @@ try {
   if (info.code_required && !accessCode) askForCode();
   else showAskForm();
 } catch (error) {
-  showResult({ question: "", status: "failed", answer: error.message });
+  addTurn({ question: "", status: "failed", answer: error.message });
 }
 showView();

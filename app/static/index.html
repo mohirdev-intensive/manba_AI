@@ -11,10 +11,7 @@
 </head>
 <body>
   <aside class="side">
-    <div class="collection">
-      <p id="collection-name"></p>
-      <p id="collection-note"></p>
-    </div>
+    <h1 class="brand"><img src="/static/icon.svg" alt="" width="30" height="30"> manba_AI</h1>
     <button id="documents-toggle" class="toggle" type="button" aria-expanded="false" aria-controls="documents">Hujjatlar</button>
     <h2 id="documents-title">Hujjatlar</h2>
     <ul id="documents" aria-labelledby="documents-title"></ul>
@@ -22,49 +19,43 @@
   </aside>
 
   <main>
-    <button id="theme" class="theme" type="button">
-      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
-      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
-    </button>
+    <div class="head">
+      <p class="hint"><strong id="collection-name"></strong> <span id="collection-note"></span></p>
+      <button id="theme" class="theme" type="button">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+      </button>
+    </div>
+
     <div id="ask-view">
-      <h1 class="brand"><img src="/static/icon.svg" alt="" width="32" height="32"> manba_AI</h1>
+      <div id="chat" class="chat">
+        <form id="access-form" class="access" hidden>
+          <label for="access-code">Kirish kodi</label>
+          <div class="row">
+            <input id="access-code" type="password" autocomplete="off" required>
+            <button type="submit">Kirish</button>
+          </div>
+          <p class="hint">Sayt hozircha faqat taklif qilinganlar uchun ochiq.</p>
+          <p id="access-error" class="error" role="alert"></p>
+        </form>
 
-      <form id="access-form" class="access" hidden>
-        <label for="access-code">Kirish kodi</label>
-        <div class="row">
-          <input id="access-code" type="password" autocomplete="off" required>
-          <button type="submit">Kirish</button>
-        </div>
-        <p class="hint">Sayt hozircha faqat taklif qilinganlar uchun ochiq.</p>
-        <p id="access-error" class="error" role="alert"></p>
-      </form>
+        <section id="examples-block" hidden>
+          <h2>Namuna savollar</h2>
+          <ul id="examples" class="links"></ul>
+        </section>
 
-      <form id="ask-form" hidden>
-        <label for="question">Savolingizni shu yerga yozing, o'zbekcha yoki ruscha</label>
+        <div id="turns" aria-live="polite"></div>
+      </div>
+
+      <form id="ask-form" class="ask" hidden>
+        <label for="question">Savolingizni yozing, o'zbekcha yoki ruscha</label>
         <div class="row">
-          <textarea id="question" rows="2" minlength="3" maxlength="500" required
+          <textarea id="question" rows="1" minlength="3" maxlength="500" required
             aria-describedby="privacy"></textarea>
-          <button id="ask-button" type="submit">Javob olish</button>
+          <button id="ask-button" type="submit">Yuborish</button>
         </div>
-        <p id="privacy" class="hint">Savol Google xizmatiga yuboriladi va uni odamlar o'qishi mumkin. Shaxsiy ma'lumot yozmang.</p>
+        <p id="privacy" class="hint">Har savol alohida tushuniladi. Savol Google xizmatiga yuboriladi va uni odamlar o'qishi mumkin: shaxsiy ma'lumot yozmang.</p>
       </form>
-
-      <section id="result" aria-live="polite" hidden>
-        <p id="asked" class="asked"></p>
-        <div class="answer-box">
-          <p id="status" class="status"></p>
-          <p id="answer" class="answer"></p>
-        </div>
-        <div id="sources-block">
-          <h2 id="sources-title"></h2>
-          <ol id="sources" class="clauses"></ol>
-        </div>
-      </section>
-
-      <section id="examples-block" hidden>
-        <h2>Namuna savollar</h2>
-        <ul id="examples" class="links"></ul>
-      </section>
     </div>
 
     <div id="history-view" hidden>
@@ -98,6 +89,12 @@
       </section>
     </div>
   </main>
+
+  <aside id="source-pane" class="source" aria-labelledby="sources-title">
+    <h2 id="sources-title">Manbalar</h2>
+    <p id="sources-for" class="hint">Javob olingan hujjat matni shu yerda ko'rinadi.</p>
+    <div id="sources"></div>
+  </aside>
 
   <dialog id="document" aria-labelledby="document-title">
     <div class="dialog-head">
