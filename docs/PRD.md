@@ -1,9 +1,9 @@
 # PRD — manba_AI
 
-> Nima va nega quramiz. Texnik stack Faza 3 da yoziladi.
+> Nima va nega quramiz. Qanday quramiz: `ARCHITECTURE.md`.
 > Buyurtmachi o'ylab topilgan, uni AI o'ynaydi: `inputs/01-buyurtmachi-xati.md`. Hali tasdiqlanmagan joylar **ASSUMPTION** deb belgilangan.
 
-- **Versiya:** 0.2 · **Sana:** 2026-12-22 · **Holat:** 0.1 dasturchi tasdiqlagan (2026-12-21); 0.2 da asosiy farq qo'shildi (dasturchi qarori, 2026-12-22)
+- **Versiya:** 0.3 · **Sana:** 2026-12-23 · **Holat:** 0.1 dasturchi tasdiqlagan (2026-12-21); 0.2 da asosiy farq qo'shildi (2026-12-22); 0.3 da texnik yo'nalish va undan kelib chiqqan cheklovlar qo'shildi (2026-12-23)
 
 ## 1. Muammo
 Kerakli javob ko'pincha uzun va ko'p hujjatlar ichida bo'ladi. Uni qo'lda qidirish sekin, oddiy AI chat esa
@@ -53,9 +53,10 @@ Bular maqsad, natija emas. O'lchangan raqam past chiqsa, o'shasi yoziladi.
 | F6a | Shu 40 savol "hamma hujjatni birdan promptga berish" usulida ham sinaladi; to'g'rilik, narx va vaqt RAG bilan yonma-yon ko'rsatiladi | Should |
 | F7 | Har savolning tokeni va narxi yoziladi, kunlik limit bor | Must |
 | F8 | Promptlar alohida, versiyalangan faylda; o'zgarsa, sifat testi qayta ishlaydi | Must |
-| F9 | Hujjat yuklash: PDF, Word, matn; 5 tagacha fayl, har biri 10 MB gacha (sonlar ASSUMPTION, Faza 2 da tekshiriladi) | Should |
-| F10 | Yuklangan fayl faqat egasiga ko'rinadi va 24 soatdan keyin o'chadi (muddat ASSUMPTION) | Should, F9 bilan birga |
+| F9 | Hujjat yuklash: PDF, Word, matn; 5 tagacha fayl, har biri 10 MB gacha (sonlar 4-bosqichda serverda sinaladi). Faqat pullik AI rejasida yoqiladi | Should |
+| F10 | Yuklangan fayl faqat egasiga ko'rinadi va ko'pi bilan 24 soat saqlanadi; server qayta ishga tushsa, undan oldin ham o'chadi (sahifada yoziladi) | Should, F9 bilan birga |
 | F11 | Yuklashdan oldin "matn tashqi AI xizmatiga yuboriladi, maxfiy hujjat yuklamang" ogohlantirishi va rozilik belgisi | Should, F9 bilan birga |
+| F11a | Asosiy ekranda "savolingiz Google xizmatiga yuboriladi, shaxsiy ma'lumot yozmang" yozuvi | Must |
 | F12 | Javobga foydali/foydasiz bahosi | Could |
 
 Vaqt yetmasa, avval F12, keyin F9-F11 keyingi versiyaga o'tadi. Yuklash asosiy g'oya bo'lgani uchun uni saqlashga harakat qilinadi.
@@ -64,9 +65,9 @@ Vaqt yetmasa, avval F12, keyin F9-F11 keyingi versiyaga o'tadi. Yuklash asosiy g
 - **Umumiylik:** kod, prompt va interfeysda sohaga xos so'z bo'lmaydi.
 - **Xavfsizlik:** hujjat ichidagi matn buyruq emas, ma'lumot; ochiq sahifada so'rovlar soni cheklanadi; kalitlar kodda turmaydi.
 - **Byudjet:** iloji boricha bepul; pullik xizmat faqat dasturchi roziligi bilan.
-- **Qurilma:** telefon va kompyuterda ishlaydi (ASSUMPTION).
-- **Interfeys tili:** o'zbekcha (ASSUMPTION).
-- **Muddat:** taxminan 2026-12-27, aniq sana tasdiqlanmagan.
+- **Qurilma:** telefon va kompyuterda ishlaydi.
+- **Interfeys tili:** o'zbekcha.
+- **Muddat:** 2026-12-27 (dasturchi tasdiqlagan).
 
 ## 7. Doiradan tashqari (Out of scope)
 Skaner qilingan PDF, akkauntlar va rollar, hujjatlarni doimiy saqlash, bank mijozi uchun chat, ovoz, CRM bilan ulash,
@@ -77,8 +78,8 @@ moliyaviy maslahat, haqiqiy bank hujjatlari yoki mijozlarning shaxsiy ma'lumoti.
 2. **Manba oynasi:** hujjatning asl matni, kerakli band ajratib ko'rsatilgan.
 3. **Yuklash oynasi:** ogohlantirish, rozilik belgisi, fayl tanlash, cheklovlar.
 
-## 9. Texnik yo'nalish (Faza 3 da to'ldiriladi)
-Intensiv mavzusi LLM API va embedding ishlatishni talab qiladi. Qolgani: `ARCHITECTURE.md`, `decisions.md`.
+## 9. Texnik yo'nalish
+FastAPI va bitta HTML sahifa, Gemini (embedding va javob), Render. Baza yo'q. Batafsil: `ARCHITECTURE.md`, ish tartibi: `STAGES.md`, sabablari: `decisions.md`.
 
 ## 10. Xavf va taxminlar
 | Xavf | Nima qilamiz |
@@ -86,5 +87,5 @@ Intensiv mavzusi LLM API va embedding ishlatishni talab qiladi. Qolgani: `ARCHIT
 | Muddat juda qisqa | Ish tartibi: savol-javob va manba → sifat testi → yuklash → deploy |
 | Namuna hujjatlar va test savollarini AI yozadi, natija sun'iy yaxshi chiqishi mumkin | To'g'ri javoblarni dasturchi tekshiradi; README da shu cheklov ochiq yoziladi |
 | Sifat faqat bank namunasida o'lchanadi | README da boshqa hujjatlarda natija boshqacha bo'lishi mumkinligi yoziladi |
-| O'zbekcha matnda qidiruv sifati past bo'lishi mumkin | Faza 2 da tekshiriladi |
+| O'zbekcha matnda qidiruv sifati past bo'lishi mumkin | Uch xil qidiruv 40 savolda solishtiriladi (2-bosqich) |
 | Ochiq sayt xarajatni oshirib yuborishi mumkin | Kunlik limit va so'rovlar cheklovi |

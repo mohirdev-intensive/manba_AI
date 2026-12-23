@@ -47,3 +47,20 @@
 - **Muqobil:** Bir kishi va bir necha hujjat uchun tayyor vosita arzonroq va tezroq.
 - **Tekshiruv savoli:** Qanday holatda mijozga "o'zimiz qurmaylik, NotebookLM oling" deb aytasiz?
 - **Holat:** needs review
+
+## 2026-12-23 — Qachon vektor baza kerak emas
+- **Faza / stage:** 3
+- **Qaror / vaziyat:** Vektorlar bazada emas, indeks faylida va server xotirasida turadi.
+- **Nega:** 20 ga yaqin hujjat bir necha yuz bo'lak beradi, hammasini solishtirish juda tez. Bepul bazalar bir hafta ishlatilmasa to'xtaydi va portfolio sayti ishlamay qoladi.
+- **Muqobil:** pgvector yoki Qdrant: hujjat juda ko'p, doimiy saqlanadigan yoki server bir nechta bo'lsa.
+- **Tekshiruv savoli:** Foydalanuvchi hujjatlari bir yil saqlanishi kerak bo'lsa, bu qarorimiz nega ishlamay qoladi?
+- **Holat:** needs review
+
+## 2026-12-23 — Manbani modelga ishonmay, serverda tekshirish
+- **Faza / stage:** 3
+- **Qaror / vaziyat:** Model band `id` sini qaytaradi, server bu band haqiqatan topilganlar ichida borligini tekshiradi.
+- **Nega:** LLM ishonchli ko'rinadigan, lekin mavjud bo'lmagan manbani yozishi mumkin. Kod bunday `id` ni o'tkazmaydi.
+- **Muqobil:** Promptda "manbani o'ylab topma" deyish. Yordam beradi, lekin kafolat emas.
+- **Tekshiruv savoli:** Manba haqiqiy bo'lsa, javob ham albatta to'g'rimi?
+- **Javob (2026-12-23):** "Har doim ham emas: model noto'g'ri tushungan yoki manba eskirgan bo'lishi mumkin." To'g'ri. Qo'shimcha: qidiruv kerakli bandni topmay, o'xshashini topgan bo'lishi ham mumkin. Shuning uchun band topilishi va javob to'g'riligi alohida o'lchanadi.
+- **Holat:** understood

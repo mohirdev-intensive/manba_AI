@@ -131,6 +131,20 @@ Render'da fayllarning qayta ishga tushganda o'chishi bu yerda kamchilik emas, ch
 **R9. Narxni sanash:** API har javob bilan ishlatilgan token sonini qaytaradi. Uni narxga ko'paytirib yozamiz va kunlik
 yig'indini limit bilan solishtiramiz (fikr; Faza 3 da aniq usul tanlanadi).
 
+### Qayta tekshiruv: Gemini (2026-12-23)
+Faza 3 da dasturchi Gemini'ni tanladi, shuning uchun raqamlar rasmiy sahifadan qayta olindi.
+| Model | Bepul reja | Pullik narx, 1M token | Manba |
+|---|---|---|---|
+| `gemini-3.5-flash-lite` | Bor | Kirish $0,30, chiqish $2,50 | [Pricing](https://aistudio.google.com/docs/pricing) |
+| `gemini-3.1-flash-lite` | Bor | Kirish $0,25, chiqish $1,50 | shu |
+| `gemini-3.8-flash` | Bor | Kirish $0,75, chiqish $3,75; 2027-01-01 dan ikki baravar | shu |
+| `gemini-embedding-2` | 2026-12-21 da bor deb yozilgan; bu safar qayta tasdiqlanmadi | 2026-12-21 da $0,20; qayta tasdiqlanmadi | [Embeddings](https://aistudio.google.com/docs/embeddings) |
+
+- Embedding: 8 192 tokengacha matn, o'lcham 128 dan 3072 gacha. Vazifa turi alohida parametr emas, matn boshiga yoziladi. "100 dan ortiq til", lekin o'zbekcha nomma-nom aytilmagan.
+- Bepul limitlar bu modellar uchun hujjatda e'lon qilinmagan, AI Studio'da ko'rinadi ([rate limits](https://aistudio.google.com/docs/rate-limits)). Dasturchi 1-bosqichda qaraydi.
+- Bepul rejada ma'lumot mahsulotni yaxshilashga ishlatiladi, pullikda yo'q (tasdiqlandi).
+- **Bitta savol narxi (hisob):** 3 000 × $0,30 / 1M + 300 × $2,50 / 1M ≈ **$0,00165**. $1 ga taxminan 600 savol. Bu Haiku 5.5 dan (~$0,00045) qimmatroq; Gemini bepul boshlash va bitta kalit uchun tanlandi.
+
 ## 5. Tavsiya (fikr)
 1. **Stack: A variant** (FastAPI + bitta sahifa, Render). Sabablari: so'rovlarni cheklash va kunlik limit loyiha
    qoidasi, ularni API'da to'g'ri qilish oson; backend esa sizning o'rganish imkoniyatingiz. Vaqt juda qisilsa, **B** (Streamlit) zaxira.
@@ -140,7 +154,7 @@ yig'indini limit bilan solishtiramiz (fikr; Faza 3 da aniq usul tanlanadi).
 5. **Maxfiylik:** foydalanuvchi hujjatini bepul Gemini rejasiga yubormaymiz, chunki u yerda ma'lumot mahsulotni yaxshilashga ishlatiladi. Bu PRD dagi ogohlantirishga ham ta'sir qiladi.
 6. **PDF uchun pypdf**, murakkab fayllar keyingi versiyada.
 
-Tanlovni Faza 3 da siz qilasiz.
+**Dasturchi tanlovi (2026-12-23):** A variant va Gemini. 3- va 4-banddagi ikki provayderni solishtirish g'oyasi o'rniga uch xil qidiruv solishtiriladi (`decisions.md`).
 
 ## Manbalar
 Hammasi 2026-12-21 da tekshirildi.

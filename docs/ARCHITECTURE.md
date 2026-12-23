@@ -1,31 +1,82 @@
 # Arxitektura
 
-> Faza 3 da to'ldiriladi (`RESEARCH.md` asosida). Har bir muhim tanlov `decisions.md` ga yoziladi.
+> Faza 3, dasturchi 2026-12-23 da tasdiqladi. Bu reja: kod hali yozilmagan. Tanlovlar sababi `decisions.md` da, faktlar `RESEARCH.md` da.
+> Sonlar (**ASSUMPTION**) testda yoki deployda tekshiriladi.
 
 ## 1. Umumiy ko'rinish
 ```mermaid
 flowchart LR
-  User[Foydalanuvchi] --> FE[Frontend]
-  FE --> BE[Backend / API]
-  BE --> DB[(Database)]
+  subgraph Oldindan["Oldindan, bir marta"]
+    Docs[Namuna Bank hujjatlari] --> Chunk[Bandlarga bo'lish] --> EmbD[Embedding] --> Index[(Indeks fayli)]
+  end
+  User[Foydalanuvchi] --> Page[HTML sahifa] --> API[FastAPI]
+  API --> Limit[So'rov va xarajat cheklovi] --> Search[Qidiruv: embedding + kalit so'z]
+  Index --> Search
+  Upload[(Yuklangan hujjatlar, xotirada)] --> Search
+  Search --> LLM[Gemini: javob yozish] --> Check[Manbani tekshirish] --> Page
 ```
 
 ## 2. Stack
-| Qatlam | Texnologiya | Qaror (decisions.md) |
+| Qatlam | Texnologiya | Nega |
 |---|---|---|
-| Frontend | | |
-| Backend | | |
-| Database | | |
-| Hosting | | |
-| Auth | | |
+| Frontend | Bitta HTML sahifa, CSS va JavaScript | Build bosqichi yo'q, FastAPI o'zi tarqatadi |
+| Backend | Python, FastAPI | Cheklovlar serverda turadi; dasturchi backendni o'rganadi |
+| LLM | `gemini-3.5-flash-lite` (sozlamada almashtiriladi) | Bepul rejasi bor, pullikda arzon |
+| Embedding | `gemini-embedding-2`, 768 o'lcham | Shu kalit bilan ishlaydi |
+| Saqlash | Indeks fayli va server xotirasi | Hujjatlar kam, yuklanganlar vaqtincha; baza kerak emas |
+| Hosting | Render, bepul reja | Python server uchun mos, git orqali deploy |
+| Auth | Yo'q | 1-versiya doirasidan tashqari; yuklangan fayl tasodifiy sessiya kaliti bilan ajratiladi |
+| Test | pytest, GitHub Actions | Test o'tmasa deploy bo'lmaydi |
 
 ## 3. Ma'lumotlar modeli
-<Asosiy jadvallar/entitylar va ular orasidagi bog'lanish.>
+- **Hujjat:** `id`, nomi, tili, kuchga kirgan sanasi, egasi (`namuna` yoki sessiya kaliti).
+- **Bo'lak (chunk):** `id`, `hujjat_id`, band raqami yoki sahifa, sarlavha, matn, embedding.
+- **Sessiya:** tasodifiy kalit (cookie), yuklangan hujjatlari, tugash vaqti.
+- **So'rov yozuvi:** vaqt, model, prompt versiyasi, tokenlar, narx, davomiyligi, holati. **Savol matni yozilmaydi**, chunki unda shaxsiy ma'lumot bo'lishi mumkin.
 
-## 4. Asosiy oqimlar (flows)
-<Masalan: ro'yxatdan o'tish, mahsulot qidirish, admin kontent qo'shishi.>
+## 4. Asosiy oqimlar
 
-## 5. Xavfsizlik
-<Auth, rollar, maxfiy ma'lumotlar, .env.>
+### Savol-javob
+1. Server savol uzunligini, so'rovlar sonini va kunlik xarajatni tekshiradi.
+2. Savol embeddingga aylantiriladi. Embedding va kalit so'z (BM25) qidiruvi natijalari birlashtiriladi, eng yaxshi 5 ta band olinadi.
+3. Model savol va shu bandlarni oladi, belgilangan shaklda qaytaradi: holat (`javob`, `topilmadi`, `zid`), matn va band `id` lari.
+4. **Server qaytgan `id` larni tekshiradi:** topilgan bandlar ichida yo'q manba ko'rsatilmaydi. Haqiqiy manba qolmasa, javob o'rniga "topilmadi" chiqadi.
+5. Sahifa javobni va manbalarni ko'rsatadi; manba bosilsa, bandning asl matni ochiladi.
 
-## 6. Papkalar tuzilmasi
+Tekshiruv manba haqiqatan mavjudligini kafolatlaydi, lekin javob unga to'liq mosligini emas. Moslik 40 savolli testda o'lchanadi.
+
+### Hujjat yuklash (faqat pullik Gemini rejasida yoqiladi)
+1. Foydalanuvchi ogohlantirishni o'qib, rozilik beradi.
+2. Server turi, soni (5 tagacha) va hajmini (10 MB gacha) tekshiradi, matnni oladi (`pypdf`, `python-docx`). Asl fayl saqlanmaydi.
+3. Matn band, topilmasa sarlavha va xatboshi bo'yicha bo'linadi; embeddinglar xotirada turadi.
+4. 24 soatdan keyin o'chadi. Bepul Render uxlasa yoki qayta ishga tushsa, **undan oldin ham o'chadi**: sahifada shu yoziladi.
+
+### Sifat testi
+`eval/` skripti 40 savolni o'tkazadi va quyidagilarni alohida yozadi: to'g'ri band birinchi 5 tada bormi, javob to'g'rimi, "topilmadi" to'g'ri aytildimi, narx va vaqt.
+Qidiruvning uch turi (embedding, kalit so'z, ikkalasi) va "hamma hujjatni promptga berish" usuli solishtiriladi.
+
+## 5. Xavfsizlik va xarajat
+- `GEMINI_API_KEY` faqat serverda, `.env` yoki Render sozlamasida. Brauzerga chiqmaydi.
+- Hujjat matni promptda alohida ajratiladi va "bu ma'lumot, buyruq emas" deb belgilanadi. Test to'plamida buyruq yashirilgan hujjat ham bo'ladi.
+- Sahifa javob va hujjat matnini HTML sifatida emas, oddiy matn sifatida chiqaradi (XSS dan himoya).
+- Cheklov: bir IP dan daqiqasiga 10 ta savol, savol 500 belgigacha (ASSUMPTION).
+- Kunlik limit: $1 (ASSUMPTION). Limit tugasa, model chaqirilmaydi va foydalanuvchiga xabar chiqadi.
+- **Zaif joy:** hisoblagich xotirada, server qayta ishga tushsa nolga qaytadi. Bepul rejada pul yechilmaydi. Pullik rejani yoqishdan oldin Google tomonidagi xarajat chegarasi yoki doimiy hisoblagich kerak (`OPEN_QUESTIONS.md`, 13).
+- Bepul rejada savollar ham Google mahsulotini yaxshilashga ishlatiladi. Sahifada "savolingiz Google xizmatiga yuboriladi, shaxsiy ma'lumot yozmang" deb yoziladi.
+
+## 6. Papkalar tuzilmasi (reja)
+```text
+app/
+  main.py          # FastAPI: sahifa, /api/ask, /api/upload, /health
+  chunking.py      # hujjatni bandlarga bo'lish
+  search.py        # embedding + BM25 qidiruv
+  llm.py           # Gemini bilan ishlash; boshqa xizmatga almashtirish shu yerda
+  answer.py        # oqim va manbani tekshirish
+  limits.py        # so'rov va xarajat cheklovi
+  static/          # HTML, CSS, JavaScript
+prompts/           # versiyalangan promptlar
+documents/namuna-bank/   # o'ylab topilgan namuna hujjatlar
+index/             # tayyor indeks; server ishga tushganda qayta hisoblanmaydi
+eval/              # 40 savol, skript, natijalar
+tests/             # pytest
+```

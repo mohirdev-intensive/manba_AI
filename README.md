@@ -1,12 +1,38 @@
-# manba_AI
+<h1 align="center">manba_AI</h1>
 
-Hujjatlardan savol-javob qiladigan AI yordamchi (RAG). Asosiy g'oya: har javob qaysi manbadan olinganini ko'rsatadi.
+<p align="center">
+  Tashkilot hujjatlari bo'yicha savollarga javob beradigan va har javobning manbasini ko'rsatadigan AI yordamchi.<br>
+  <sub>Versiya 0.0.0 · veb · Python, FastAPI, Gemini</sub>
+</p>
 
-**Holat:** 1-faza, brainstorm. Hali kod yo'q. Qaysi soha va qaysi hujjatlar bilan boshlanishi shu fazada hal qilinadi.
+> **Holat:** rejalashtirish. Kod va jonli sayt hali yo'q. Quyida nima qurilayotgani yozilgan.
 
-- Hozir qayerdamiz: [TODOS.md](TODOS.md)
-- Talablar: [docs/PRD.md](docs/PRD.md)
-- Ish jarayoni va mentor buyruqlari: [guide/README.md](guide/README.md)
-- AI uchun qoidalar: [AGENTS.md](AGENTS.md)
+# 1-qism: mahsulot
 
-<sub>[Mohirdev end-to-end shabloni](https://github.com/mohirdev-intensive/ai-era-junior-template) asosida.</sub>
+## Muammo
+
+Kerakli qoida ko'pincha o'nlab hujjat ichida bo'ladi. Mijoz liniyada kutib turganda yangi operator uni qo'lda qidiradi,
+ikki operator bir savolga ikki xil javob berishi mumkin. Oddiy AI chat esa manbasiz javob beradi yoki o'ylab topadi.
+
+manba_AI bitta umumiy hujjatlar bazasidan javob beradi, hujjat nomi va bandini ko'rsatadi. Javob hujjatda bo'lmasa,
+"topilmadi" deydi, hujjatlar bir-biriga zid bo'lsa, shuni aytadi.
+
+## Nimasi bilan farq qiladi
+
+Bir kishi va bir necha hujjat uchun ChatGPT yoki NotebookLM yetadi: buni o'zimiz [sinab ko'rdik](docs/RESEARCH.md).
+Bu loyiha tashkilot uchun: umumiy baza, 40 savolda o'lchanadigan sifat, nazorat qilinadigan narx.
+Test hali o'tkazilmagan, natijalar o'lchangach shu yerga yoziladi.
+
+## Namuna
+
+"Namuna Bank" va buyurtmachi **o'ylab topilgan**, faqat test va namoyish uchun. Haqiqiy bank hujjatlari ishlatilmaydi.
+
+# 2-qism: dasturchilar uchun
+
+Hozircha ishga tushiradigan kod yo'q. Tizim qanday quriladi: [arxitektura](docs/ARCHITECTURE.md), qaysi tartibda: [bosqichlar](docs/STAGES.md).
+
+## Hujjatlar
+
+[PRD](docs/PRD.md) · [Tadqiqot](docs/RESEARCH.md) · [Arxitektura](docs/ARCHITECTURE.md) · [Bosqichlar](docs/STAGES.md) · [Qarorlar](docs/decisions.md) · [Hozirgi holat](TODOS.md) · [O'zgarishlar](CHANGELOG.md)
+
+<sub>[Mohirdev end-to-end shabloni](https://github.com/mohirdev-intensive/ai-era-junior-template) asosida, [guide/README.md](guide/README.md) ga qarang.</sub>

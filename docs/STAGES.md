@@ -1,14 +1,82 @@
 # Rivojlanish bosqichlari (Stages)
 
-> Faza 3 da tuziladi. Har bosqich 1–3 kunlik ish. Har bosqich oxirida: VERSION + CHANGELOG + `docs_check.py` + git tag.
+> Faza 3, dasturchi 2026-12-23 da tasdiqladi. Muddat 2026-12-27, shuning uchun bosqichlar yarim kundan bir kungacha.
+> Har bosqich oxirida: testlar o'tadi, VERSION + CHANGELOG, `docs_check.py`, git tag.
 
-## Stage 1 — <nomi> · 0.1.0
-**Maqsad:**
+| Bosqich | Versiya | Kun | PRD |
+|---|---|---|---|
+| 1. Savol-javob yadrosi | 0.1.0 | 23–24-dekabr | F1–F5, F8 |
+| 2. Sifat testi | 0.2.0 | 25-dekabr | F6, F6a |
+| 3. Sahifa va jonli sayt | 0.3.0 | 26-dekabr | F2, F5, F7 |
+| 4. Hujjat yuklash | 0.4.0 | 26–27-dekabr | F9–F11 |
+| 5. Topshirish | 1.0.0 | 27-dekabr | — |
+
+**Vaqt yetmasa** shu tartibda qisqartiramiz: F12 → 4-bosqich → F6a. Birinchi uch bosqich qisqartirilmaydi.
+
+## Stage 1 — Savol-javob yadrosi · 0.1.0
+**Maqsad:** serverga savol berilsa, Namuna Bank hujjatlaridan bandi bilan javob qaytadi. Sahifa hali yo'q.
+
 **Vazifalar:**
-- [ ]
-**Tayyor deb hisoblanadi (Definition of Done):**
-- [ ] ishlaydi va tekshirildi
-- [ ] testlar bor
-- [ ] VERSION = 0.1.0, CHANGELOG yozildi, `git tag -a v0.1.0`
+- [ ] Dasturchi: Gemini API kalitini oladi va `.env` ga yozadi (chatga yubormaydi), bepul limitni AI Studio'da ko'radi
+- [ ] Loyiha skeleti: FastAPI, `/health`, `.env.example`, pytest, GitHub Actions
+- [ ] 15–20 ta Namuna Bank hujjati: o'zbekcha, bir qismi ruscha, ataylab qo'yilgan zidliklar bilan
+- [ ] Bandlarga bo'lish va uning testlari
+- [ ] Embedding va indeks fayli
+- [ ] Qidiruv: embedding va BM25
+- [ ] Prompt fayli, Gemini chaqiruvi, manbani tekshirish
+- [ ] `POST /api/ask`: `javob`, `topilmadi`, `zid` holatlari
 
-## Stage 2 — <nomi> · 0.2.0
+**Tayyor deb hisoblanadi:**
+- [ ] 5 ta qo'lda berilgan savolga (oddiy, ruscha, javobi yo'q, zid) kutilgan holat qaytadi
+- [ ] Topilmagan band `id` si javobga o'tmasligini test tekshiradi
+- [ ] Testlar kalitsiz ham o'tadi (Gemini o'rniga soxta javob)
+
+## Stage 2 — Sifat testi · 0.2.0
+**Maqsad:** sifatni raqam bilan bilish. Sozlash faqat test tayyor bo'lgandan keyin boshlanadi.
+
+**Vazifalar:**
+- [ ] AI 40 savol yozadi: oddiy, ruscha, javobi yo'q, zid va yashirin buyruqli
+- [ ] Dasturchi to'g'ri javob va bandlarni tekshiradi (1–2 soat ajrating)
+- [ ] Skript: band topilishi va javob to'g'riligi alohida
+- [ ] Uch qidiruv turini solishtirish
+- [ ] "Hamma hujjatni promptga berish" usuli bilan solishtirish (F6a)
+
+**Tayyor deb hisoblanadi:**
+- [ ] Natijalar jadvali `eval/` da, sana, model va prompt versiyasi bilan
+- [ ] Maqsad 90% va 85%; past chiqsa, haqiqiy raqam va sababi yoziladi
+
+## Stage 3 — Sahifa va jonli sayt · 0.3.0
+**Maqsad:** istalgan odam havolani ochib, savol bera oladi.
+
+**Vazifalar:**
+- [ ] Asosiy ekran, namuna savollar, manba oynasi; telefonda ham ishlaydi
+- [ ] So'rovlar cheklovi, kunlik limit, token va narx yozuvi
+- [ ] Savol Google xizmatiga ketishi haqida yozuv
+- [ ] Render'ga deploy, faqat testlar o'tganda; `docs/DEPLOY.md` va orqaga qaytarish
+- [ ] Ochiq endpointlarni alohida sessiyada tekshirish (independent review)
+
+**Tayyor deb hisoblanadi:**
+- [ ] Jonli havola telefon va kompyuterda ishlaydi, `/health` versiyani qaytaradi
+- [ ] Cheklovdan oshgan so'rov rad etilishi tekshirildi
+
+## Stage 4 — Hujjat yuklash · 0.4.0
+**Boshlash sharti:** pullik Gemini rejasi va xarajat chegarasi yoqilgan. Aks holda bosqich keyingi versiyaga o'tadi.
+
+**Vazifalar:**
+- [ ] Ogohlantirish va rozilik belgisi
+- [ ] PDF, Word va matn; tur, son va hajm tekshiruvi
+- [ ] Sessiya bo'yicha ajratish, 24 soatda o'chirish
+
+**Tayyor deb hisoblanadi:**
+- [ ] Bir sessiya hujjati boshqasiga ko'rinmasligini test tekshiradi
+- [ ] Rozilik belgisisiz yuklab bo'lmaydi
+
+## Stage 5 — Topshirish · 1.0.0
+**Vazifalar:**
+- [ ] README: skrinshotlar, jonli havola, test natijalari va cheklovlar
+- [ ] Dasturchi `PORTFOLIO.md` ni o'z so'zi bilan yozadi (Faza 6)
+- [ ] `ai-log/PROGRESS.md`, `ai-log/COSTS.md`
+- [ ] `SUBMISSION.md` ro'yxati bo'yicha tekshiruv
+
+**Tayyor deb hisoblanadi:**
+- [ ] `SUBMISSION.md` dagi hamma band belgilangan

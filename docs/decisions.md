@@ -4,6 +4,36 @@ Every decision someone could question later: a library, database, architecture,
 hosting, data format, or an approach tried and rejected. Newest first.
 Never edit an old entry: add a new one that supersedes it and say so.
 
+## 2026-12-23 — Gemini stays after comparing it with Claude + Voyage
+Why: the developer asked about Claude, saw the comparison and kept Gemini: one key and a free start. Claude has no embedding model, so it needs a second service.
+Rejected: Claude Haiku 5.5 with Voyage embeddings (about $0.0005 per question against $0.0017 on paid Gemini, but payment from day one and two keys).
+Revisit when: same conditions as the Gemini entry below.
+
+## 2026-12-23 — FastAPI with one HTML page, hosted on Render's free plan
+Why: rate limits and the daily budget belong on a server, the developer wants to learn the backend, and one Python service fits the four days left. The developer chose it from three options.
+Rejected: Streamlit (faster, but per-visitor limits and design are harder; stays the fallback); Next.js + Supabase (a second language and a database, too much before 2026-12-27).
+Revisit when: Stage 1 is not finished by the end of 2026-12-24, or the free plan's sleep (15 minutes idle) hurts the demo.
+
+## 2026-12-23 — Gemini for both embedding and answers: free tier first, paid tier before uploads
+Why: one key covers both jobs. On the free tier Google uses the data to improve its products, on the paid tier it does not (checked 2026-12-23). So the free tier only sees fictional Namuna Bank documents and visitors' questions, with a notice on the page; uploads stay off until the paid tier is on. The developer chose it.
+Rejected: Claude Haiku + OpenAI embeddings (cheaper per question, but two keys and payment from day one); free tier only (uploads could never be enabled).
+Revisit when: Uzbek answers miss the 85% target, or the free limits are too low for the 40-question test. Supersedes the RESEARCH.md idea of comparing two embedding providers: we compare embedding, keyword and hybrid search instead.
+
+## 2026-12-23 — No database: a prebuilt index file and server memory
+Why: about 20 sample documents and at most 5 temporary files per visitor fit in memory; free Supabase and Qdrant pause after a week without use, which would break a portfolio demo.
+Rejected: pgvector, Qdrant.
+Revisit when: documents must be stored permanently, there is more than one server, or the index stops fitting in memory.
+
+## 2026-12-23 — The server checks every citation the model returns
+Why: a model can invent a source. It must return passage ids, and the server drops any id that was not retrieved; with no valid source left the user sees "not found". This proves the source exists, not that the answer matches it, so correctness is still measured by the 40-question test.
+Rejected: showing the source text the model writes itself.
+Revisit when: the test shows correct answers being rejected by this check.
+
+## 2026-12-23 — App-injected system text was removed from the raw log
+Why: the developer asked for it. The hook had saved the app's own instructions and a local folder path in the 17:07:28 entry of `ai-log/raw/2026-12-22.md`. Only that block was replaced by a visible note; the developer's prompts are unchanged. Another one-time exception to "never edit the raw log".
+Rejected: committing it as is; deleting the whole entry.
+Revisit when: it happens again; then fix the hook to skip such blocks.
+
 ## 2026-12-22 — Run the 40-question test against a whole-documents-in-prompt baseline too
 Why: the Namuna Bank set is small (15-20 documents) and may fit in one prompt, so RAG has to prove it beats the simple method on correctness, cost per question or time. The developer agreed. Results go side by side in the test report and README, whatever they show.
 Rejected: testing RAG alone (no evidence it is needed); comparing only with ChatGPT/NotebookLM by hand (not repeatable).
