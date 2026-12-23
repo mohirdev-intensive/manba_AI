@@ -26,6 +26,7 @@ SECURITY_HEADERS = {
     "base-uri 'none'; form-action 'self'",
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "no-referrer",
+    "Cache-Control": "no-cache",  # after a deploy, visitors get the new page at once
 }
 
 app = FastAPI(title="manba_AI", version=VERSION, docs_url=None, redoc_url=None, openapi_url=None)
