@@ -2,10 +2,12 @@
 import hmac
 import json
 import logging
+import threading
 from functools import lru_cache
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, StringConstraints
@@ -13,7 +15,7 @@ from pydantic import BaseModel, StringConstraints
 from app.answer import Model, Status, answer_question
 from app.chunking import load_folder
 from app.config import COLLECTION, DOCUMENTS, INDEX, PROMPT, STATIC, VERSION, Settings
-from app.limits import DailyBudget, RateLimiter
+from app.limits import DailyBudget, RateLimiter, client_key
 from app.llm import Gemini, LLMError
 from app.search import load_index
 from app.stats import DailyStats
@@ -21,7 +23,9 @@ from app.stats import DailyStats
 logger = logging.getLogger("uvicorn.error")
 
 MAX_BODY_BYTES = 10_000
-FAILED_CALL_USD = 0.0005  # a failed call may still be billed; the average cost of a question
+# Questions wait for the provider in worker threads that all pages share. The cap keeps the site
+# alive when the provider is slow, and keeps the daily budget from being overshot by many at once.
+MAX_QUESTIONS_AT_ONCE = 5
 SECURITY_HEADERS = {
     "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; "
     "base-uri 'none'; form-action 'self'",
@@ -40,6 +44,7 @@ per_client = RateLimiter(10)
 everyone = RateLimiter(60)  # stays under the provider's limit of 100 embeddings per minute
 budget = DailyBudget(settings.daily_budget_usd)
 stats = DailyStats()
+asking = threading.BoundedSemaphore(MAX_QUESTIONS_AT_ONCE)
 
 
 class AskRequest(BaseModel):
@@ -66,11 +71,18 @@ class AskResponse(BaseModel):
 async def protect(request: Request, call_next):
     if request.method == "POST":
         length = request.headers.get("content-length", "")
-        if not length.isdigit() or int(length) > MAX_BODY_BYTES:
+        chunked = "transfer-encoding" in request.headers  # would make Content-Length a lie
+        if chunked or not length.isdigit() or int(length) > MAX_BODY_BYTES:
             return JSONResponse({"detail": "So'rov juda katta."}, 413)
     response = await call_next(request)
     response.headers.update(SECURITY_HEADERS)
     return response
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_request(request: Request, error: RequestValidationError) -> JSONResponse:
+    """Never repeats the input: it may be private, or impossible to encode."""
+    return JSONResponse({"detail": "Savol 3 tadan 500 tagacha belgidan iborat bo'lsin."}, 422)
 
 
 @lru_cache
@@ -88,8 +100,8 @@ def model_or_503() -> Model:
 
 def client_ip(request: Request) -> str:
     if settings.client_ip_header:
-        return request.headers.get(settings.client_ip_header, "unknown")
-    return request.client.host if request.client else "unknown"
+        return client_key(request.headers.get(settings.client_ip_header, ""))
+    return client_key(request.client.host if request.client else "")
 
 
 def allowed(request: Request, x_access_code: Annotated[str, Header()] = "") -> None:
@@ -108,7 +120,7 @@ def page() -> FileResponse:
 
 
 @app.get("/health")
-def health() -> dict[str, str]:
+async def health() -> dict[str, str]:
     """Shows that the server is up and which version is deployed."""
     return {"status": "ok", "version": VERSION}
 
@@ -153,12 +165,16 @@ def ask(request: AskRequest, model: Annotated[Model, Depends(model_or_503)]) -> 
         raise HTTPException(503, "Bugungi savollar limiti tugadi. Ertaga qayta urinib ko'ring.")
     if not everyone.allow("all"):
         raise HTTPException(429, "Hozir savollar ko'p. Bir daqiqadan keyin urinib ko'ring.")
+    if not asking.acquire(blocking=False):
+        raise HTTPException(503, "Hozir savollar ko'p. Bir necha soniyadan keyin urinib ko'ring.")
     try:
         result = answer_question(request.question, index, model, instructions)
     except LLMError as error:
-        budget.spend(FAILED_CALL_USD)
+        budget.spend(error.cost)
         logger.error("%s", error)
         raise HTTPException(503, "Javob olib bo'lmadi. Birozdan keyin qayta urinib ko'ring.") from error
+    finally:
+        asking.release()
     budget.spend(result.usage.cost)
     stats.record(result.status, result.sources)
     # The question itself is not logged: it may contain personal data.

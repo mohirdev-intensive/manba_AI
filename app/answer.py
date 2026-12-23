@@ -85,10 +85,11 @@ def _checked(
     question: str, reply: dict, retrieved: list[Passage]
 ) -> tuple[Status, str, list[Passage]]:
     """Trust nothing the model cites until it matches a passage we really found."""
-    cited = reply.get("sources") or []
+    cited = reply.get("sources")
+    cited = cited if isinstance(cited, list) else []
     sources = [passage for passage in retrieved if passage.id in cited]
     text = str(reply.get("answer") or "").strip()
-    status = reply.get("status")
+    status = str(reply.get("status"))
 
     # A conflict is shown only when both sides can be shown.
     enough = {"answered": 1, "conflict": 2}.get(status)

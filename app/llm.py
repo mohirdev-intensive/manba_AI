@@ -15,10 +15,19 @@ DIMENSIONS = 768
 # Paid price in dollars per 1M tokens, checked 2026-12-24 (docs/RESEARCH.md). The free tier costs 0.
 INPUT_PRICE, OUTPUT_PRICE = 0.30, 2.50
 TEMPORARY_ERRORS = {500, 502, 503, 504}
+MAX_OUTPUT_TOKENS = 2000  # stops a rambling answer from becoming an expensive one
+TIMEOUT_SECONDS = 20
+ATTEMPTS = 3  # only for quick failures; a timeout is not repeated, it would hold a thread too long
+# Most expensive question possible: about 3,000 tokens in, the longest answer out.
+WORST_CASE_USD = (3_000 * INPUT_PRICE + MAX_OUTPUT_TOKENS * OUTPUT_PRICE) / 1e6
 
 
 class LLMError(Exception):
     """The provider could not answer. The message is safe to log: it never contains the key."""
+
+    def __init__(self, message: str, cost: float = 0.0):
+        super().__init__(message)
+        self.cost = cost  # dollars that may have been billed anyway
 
 
 @dataclass(frozen=True)
@@ -34,7 +43,7 @@ class Usage:
 class Gemini:
     def __init__(self, api_key: str, transport: httpx.BaseTransport | None = None):
         self._http = httpx.Client(
-            headers={"x-goog-api-key": api_key}, timeout=60, transport=transport
+            headers={"x-goog-api-key": api_key}, timeout=TIMEOUT_SECONDS, transport=transport
         )
 
     @classmethod
@@ -61,17 +70,22 @@ class Gemini:
                 "generationConfig": {
                     "responseMimeType": "application/json",
                     "responseSchema": schema,
+                    "maxOutputTokens": MAX_OUTPUT_TOKENS,
                 },
             },
         )
+        # Read the usage first: an unusable answer is billed too.
+        used = data.get("usageMetadata", {})
+        output = used.get("candidatesTokenCount", 0) + used.get("thoughtsTokenCount", 0)
+        usage = Usage(used.get("promptTokenCount", 0), output)
         try:
             parts = data["candidates"][0]["content"]["parts"]
             result = json.loads("".join(part.get("text", "") for part in parts))
-        except (KeyError, IndexError, json.JSONDecodeError) as error:
-            raise LLMError("the model returned no usable answer") from error
-        used = data.get("usageMetadata", {})
-        output = used.get("candidatesTokenCount", 0) + used.get("thoughtsTokenCount", 0)
-        return result, Usage(used.get("promptTokenCount", 0), output)
+        except (KeyError, IndexError, TypeError, ValueError) as error:
+            raise LLMError("the model returned no usable answer", usage.cost) from error
+        if not isinstance(result, dict):
+            raise LLMError("the model returned no usable answer", usage.cost)
+        return result, usage
 
     def _embed(self, texts: list[str]) -> np.ndarray:
         requests = [
@@ -83,24 +97,36 @@ class Gemini:
             for text in texts
         ]
         data = self._post(f"{EMBEDDING_MODEL}:batchEmbedContents", {"requests": requests})
-        vectors = [item["values"] for item in data["embeddings"]]
+        try:
+            vectors = [item["values"] for item in data["embeddings"]]
+        except (KeyError, TypeError) as error:
+            raise LLMError("the provider returned no embeddings") from error
         if len(vectors) != len(texts):
             raise LLMError("the provider returned a different number of embeddings")
         matrix = np.array(vectors, dtype=np.float32)
         return matrix / np.linalg.norm(matrix, axis=1, keepdims=True)
 
-    def _post(self, path: str, body: dict, attempts: int = 3) -> dict:
-        for attempt in range(1, attempts + 1):
+    def _post(self, path: str, body: dict) -> dict:
+        for attempt in range(1, ATTEMPTS + 1):
             try:
                 response = self._http.post(f"{API}/{path}", json=body)
             except httpx.HTTPError as error:
                 reason = type(error).__name__
+                if isinstance(error, httpx.TimeoutException):
+                    # It may have finished, and billed, without us.
+                    raise LLMError(f"request to {path} timed out", WORST_CASE_USD) from error
             else:
                 if response.status_code == 200:
-                    return response.json()
+                    try:
+                        data = response.json()
+                    except ValueError:
+                        data = None
+                    if isinstance(data, dict):
+                        return data
+                    raise LLMError(f"{path} returned something other than JSON", WORST_CASE_USD)
                 reason = f"HTTP {response.status_code}"
                 if response.status_code not in TEMPORARY_ERRORS:
                     break
-            if attempt < attempts:
+            if attempt < ATTEMPTS:
                 time.sleep(attempt)
         raise LLMError(f"request to {path} failed: {reason}")

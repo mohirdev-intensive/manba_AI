@@ -5,8 +5,8 @@ from fastapi.testclient import TestClient
 
 from app import main
 from app.config import Settings
-from app.limits import DailyBudget, RateLimiter
-from app.llm import Usage
+from app.limits import DailyBudget, RateLimiter, client_key
+from app.llm import LLMError, Usage
 
 
 class CountingModel:
@@ -98,3 +98,55 @@ def test_a_document_can_be_opened_and_unknown_ids_are_404():
 def test_the_page_has_a_strict_content_policy():
     headers = TestClient(main.app).get("/").headers
     assert "default-src 'self'" in headers["content-security-policy"]
+
+
+def test_one_ipv6_network_is_one_visitor():
+    assert client_key("2001:db8:1:2::1") == client_key("2001:db8:1:2:ffff::9")
+    assert client_key("2001:db8:1:2::1") != client_key("2001:db8:1:3::1")
+    assert client_key("::ffff:203.0.113.7") == client_key("203.0.113.7")
+    assert client_key("1.1.1.1, 203.0.113.7") == client_key("") == "unknown"
+
+
+def test_the_configured_header_separates_visitors(model, monkeypatch):
+    monkeypatch.setattr(main, "settings", Settings(client_ip_header="CF-Connecting-IP"))
+    codes = [ask(**{"CF-Connecting-IP": "203.0.113.7"}).status_code for _ in range(11)]
+    assert codes[-1] == 429
+    assert ask(**{"CF-Connecting-IP": "203.0.113.8"}).status_code == 200
+
+
+def test_too_many_questions_at_once_are_refused_and_the_place_is_given_back(model):
+    for _ in range(main.MAX_QUESTIONS_AT_ONCE):
+        assert main.asking.acquire(blocking=False)
+    try:
+        assert ask().status_code == 503
+    finally:
+        main.asking.release(main.MAX_QUESTIONS_AT_ONCE)
+    assert [ask().status_code for _ in range(6)] == [200] * 6
+
+
+def test_a_failed_question_costs_what_was_billed_and_frees_its_place(monkeypatch):
+    class Failing(CountingModel):
+        def generate_json(self, instructions, content, schema):
+            raise LLMError("broken", cost=0.02)
+
+    monkeypatch.setitem(main.app.dependency_overrides, main.model_or_503, Failing)
+    monkeypatch.setattr(main, "budget", DailyBudget(0.13))
+    assert [ask().status_code for _ in range(8)] == [503] * 8
+    assert not main.budget.available()
+    assert main.asking.acquire(blocking=False)
+    main.asking.release()
+
+
+def test_a_chunked_body_cannot_hide_behind_a_small_length(model):
+    headers = {"Content-Length": "10", "Transfer-Encoding": "chunked", "Content-Type": "application/json"}
+    response = TestClient(main.app).post("/api/ask", content=b"{}", headers=headers)
+    assert response.status_code == 413
+
+
+def test_invalid_input_is_refused_without_repeating_it(model):
+    for body in (b'{"question": NaN}', b'{"question": "abc\\ud800"}', b'{"question": "x"}'):
+        response = TestClient(main.app).post(
+            "/api/ask", content=body, headers={"Content-Type": "application/json"}
+        )
+        assert response.status_code == 422
+        assert "abc" not in response.text

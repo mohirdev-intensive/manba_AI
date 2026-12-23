@@ -1,4 +1,5 @@
 """Protect the public endpoint. Counters live in memory and reset when the server restarts."""
+import ipaddress
 import time
 from collections import defaultdict, deque
 from collections.abc import Callable
@@ -6,6 +7,17 @@ from datetime import UTC, date, datetime
 from threading import Lock
 
 MAX_TRACKED_CLIENTS = 10_000
+
+
+def client_key(address: str) -> str:
+    """One visitor, one counter. An IPv6 user owns a whole /64 network, so count that."""
+    try:
+        ip = ipaddress.ip_address(address.strip())
+    except ValueError:
+        return "unknown"  # shared by all such visitors: the safe side
+    if ip.version == 6:
+        return str(ip.ipv4_mapped or ipaddress.ip_network((ip, 64), strict=False))
+    return str(ip)
 
 
 class RateLimiter:
