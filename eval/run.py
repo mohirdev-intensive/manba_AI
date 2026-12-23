@@ -26,8 +26,6 @@ from eval.questions import Question, load_questions, problems
 FOLDER = Path(__file__).parent
 CACHE = FOLDER / ".cache"
 RESULTS = FOLDER / "results"
-# Paid price per 1M tokens, checked 2026-12-23 (docs/RESEARCH.md). The free tier costs nothing.
-INPUT_PRICE, OUTPUT_PRICE = 0.30, 2.50
 
 
 @dataclass(frozen=True)
@@ -90,9 +88,8 @@ def ask(q: Question, passages: list[Passage], gemini: Gemini, instructions: str)
             # An outage is not a wrong answer, but it must not look like a right one either.
             return Result(q, "error", "", [], [f"xizmat xatosi: {error}"], 0, 0)
     seconds = time.perf_counter() - start
-    cost = (a.usage.input_tokens * INPUT_PRICE + a.usage.output_tokens * OUTPUT_PRICE) / 1e6
     wrong = problems(q, a.status, a.text, a.sources)
-    return Result(q, a.status, a.text, [p.id for p in a.sources], wrong, seconds, cost)
+    return Result(q, a.status, a.text, [p.id for p in a.sources], wrong, seconds, a.usage.cost)
 
 
 def report(results: list[Result], title: str) -> str:

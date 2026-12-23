@@ -1,19 +1,19 @@
 """All calls to the AI provider. To switch provider, write another class with the same methods."""
 import json
-import os
 import time
 from dataclasses import dataclass
 
 import httpx
 import numpy as np
-from dotenv import load_dotenv
 
-from app.config import ROOT
+from app.config import Settings
 
 API = "https://generativelanguage.googleapis.com/v1beta/models"
 ANSWER_MODEL = "gemini-3.5-flash-lite"
 EMBEDDING_MODEL = "gemini-embedding-2"
 DIMENSIONS = 768
+# Paid price in dollars per 1M tokens, checked 2026-12-24 (docs/RESEARCH.md). The free tier costs 0.
+INPUT_PRICE, OUTPUT_PRICE = 0.30, 2.50
 TEMPORARY_ERRORS = {500, 502, 503, 504}
 
 
@@ -26,6 +26,10 @@ class Usage:
     input_tokens: int
     output_tokens: int
 
+    @property
+    def cost(self) -> float:
+        return (self.input_tokens * INPUT_PRICE + self.output_tokens * OUTPUT_PRICE) / 1e6
+
 
 class Gemini:
     def __init__(self, api_key: str, transport: httpx.BaseTransport | None = None):
@@ -35,8 +39,7 @@ class Gemini:
 
     @classmethod
     def from_env(cls) -> "Gemini":
-        load_dotenv(ROOT / ".env")
-        key = os.environ.get("GEMINI_API_KEY", "").strip()
+        key = Settings.from_env().gemini_api_key
         if not key:
             raise LLMError("GEMINI_API_KEY is empty. Put the key in .env and save the file.")
         return cls(key)

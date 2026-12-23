@@ -1,0 +1,10 @@
+{
+  "name": "Namuna Bank",
+  "note": "O'ylab topilgan bank. Hujjatlar haqiqiy emas, faqat namoyish uchun.",
+  "examples": [
+    "Karta yo'qolsa, mijoz birinchi nima qilishi kerak?",
+    "Debet kartadan bankomatda bir kunda qancha naqd olish mumkin?",
+    "Сколько стоит перевод на карту другого банка?",
+    "Ipoteka krediti necha yilga beriladi?"
+  ]
+}
