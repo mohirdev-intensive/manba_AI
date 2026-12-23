@@ -8,10 +8,11 @@
 | 1. Savol-javob yadrosi | 0.1.0 | 23–24-dekabr | F1–F5, F8 |
 | 2. Sifat testi | 0.2.0 | 25-dekabr | F6, F6a |
 | 3. Sahifa va jonli sayt | 0.3.0 | 26-dekabr | F2, F5, F7 |
-| 4. Hujjat yuklash | 0.4.0 | 26–27-dekabr | F9–F11 |
-| 5. Topshirish | 1.0.0 | 27-dekabr | — |
+| 4. Login va rollar | 0.4.0 | 26–27-dekabr | F15 |
+| 5. Hujjat yuklash | 0.5.0 | pullik reja yoqilgach | F9–F11 |
+| 6. Topshirish | 1.0.0 | 27-dekabr | — |
 
-**Vaqt yetmasa** shu tartibda qisqartiramiz: F12 → 4-bosqich → F6a. Birinchi uch bosqich qisqartirilmaydi.
+**Vaqt yetmasa** shu tartibda qisqartiramiz: F12 → 5-bosqich → 4-bosqich → F6a. Birinchi uch bosqich qisqartirilmaydi.
 
 ## Stage 1 — Savol-javob yadrosi · 0.1.0
 **Maqsad:** serverga savol berilsa, Namuna Bank hujjatlaridan bandi bilan javob qaytadi. Sahifa hali yo'q.
@@ -61,7 +62,19 @@
 - [ ] Jonli havola telefon va kompyuterda ishlaydi, `/health` versiyani qaytaradi
 - [x] Cheklovdan oshgan so'rov rad etilishi tekshirildi
 
-## Stage 4 — Hujjat yuklash · 0.4.0
+## Stage 4 — Login va rollar · 0.4.0
+**Boshlash sharti:** jonli sayt (0.3.0) ishlayapti.
+
+**Vazifalar:**
+- [ ] Doimiy bepul baza tanlash (tadqiqot va solishtirish)
+- [ ] Username va parol bilan kirish; parol hash qilinadi, urinishlar cheklanadi
+- [ ] Xodim faqat o'z tarixini ko'radi; admin statistikani va javobi topilmagan savollarni (ismsiz) ko'radi
+- [ ] Login kodini alohida sessiyada tekshirish (independent review)
+
+**Tayyor deb hisoblanadi:**
+- [ ] Bir xodim boshqasining tarixini ko'ra olmasligini test tekshiradi
+
+## Stage 5 — Hujjat yuklash · 0.5.0
 **Boshlash sharti:** pullik Gemini rejasi va xarajat chegarasi yoqilgan. Aks holda bosqich keyingi versiyaga o'tadi.
 
 **Vazifalar:**
@@ -73,7 +86,7 @@
 - [ ] Bir sessiya hujjati boshqasiga ko'rinmasligini test tekshiradi
 - [ ] Rozilik belgisisiz yuklab bo'lmaydi
 
-## Stage 5 — Topshirish · 1.0.0
+## Stage 6 — Topshirish · 1.0.0
 **Vazifalar:**
 - [ ] README: skrinshotlar, jonli havola, test natijalari va cheklovlar
 - [ ] Dasturchi `PORTFOLIO.md` ni o'z so'zi bilan yozadi (Faza 6)

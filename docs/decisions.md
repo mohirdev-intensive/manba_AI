@@ -4,6 +4,11 @@ Every decision someone could question later: a library, database, architecture,
 hosting, data format, or an approach tried and rejected. Newest first.
 Never edit an old entry: add a new one that supersedes it and say so.
 
+## 2026-12-24 — Login comes after the live site; an admin sees counts, not other people's history
+Why: login needs a lasting database and its own security review, with three days to the deadline. The live site first means there is always something to submit. Employees may type customer details into questions, so as few people as possible should read them.
+Rejected: history for the admin only (the employee needs it most); login before the site (both could end up half done). Uploads move to Stage 5, because they wait for the paid tier anyway.
+Revisit when: the live site works; then history moves from the browser to the server.
+
 ## 2026-12-24 — Question history stays in the browser, the server only counts clauses
 Why: the developer asked for a history page and daily statistics. There are no user accounts, so a history on the server would show one person's questions to everyone, and questions may hold personal data. The server therefore keeps only counts per document and clause.
 Rejected: saving questions in a database (privacy, and a new part to run three days before the deadline).

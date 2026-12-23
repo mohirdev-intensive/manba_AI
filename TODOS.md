@@ -1,10 +1,12 @@
 ## Now
 Phase 4, Stage 3 (0.3.0): the page (design 5), history, daily statistics, limits and access code work locally; not deployed yet. Deadline: 2026-12-27.
-Next step: the developer reviews the page, then independent review of the public endpoint and deploy to Render.
+The developer approved the page.
+Next step: independent review of the public endpoint and deploy to Render.
 
 ## Open
 - [ ] Developer: check the 10 fresh questions in eval/holdout.json
-- [ ] Developer: decide when to add login and who sees whose history (OPEN_QUESTIONS 14)
+- [ ] Developer: open a Render account with GitHub
+- [ ] Stage 4: login with roles, after the live site
 - [ ] Stage 3: deploy to Render, docs/DEPLOY.md with rollback, independent review of the public endpoint
 - [ ] Known flaw: some answers mix in words from the other language ("25 000 so'm" in Russian text)
 

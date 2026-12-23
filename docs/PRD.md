@@ -53,15 +53,16 @@ Bular maqsad, natija emas. O'lchangan raqam past chiqsa, o'shasi yoziladi.
 | F6a | Shu 40 savol "hamma hujjatni birdan promptga berish" usulida ham sinaladi; to'g'rilik, narx va vaqt RAG bilan yonma-yon ko'rsatiladi | Should |
 | F7 | Har savolning tokeni va narxi yoziladi, kunlik limit bor | Must |
 | F8 | Promptlar alohida, versiyalangan faylda; o'zgarsa, sifat testi qayta ishlaydi | Must |
-| F9 | Hujjat yuklash: PDF, Word, matn; 5 tagacha fayl, har biri 10 MB gacha (sonlar 4-bosqichda serverda sinaladi). Faqat pullik AI rejasida yoqiladi | Should |
+| F9 | Hujjat yuklash: PDF, Word, matn; 5 tagacha fayl, har biri 10 MB gacha (sonlar 5-bosqichda serverda sinaladi). Faqat pullik AI rejasida yoqiladi | Should |
 | F10 | Yuklangan fayl faqat egasiga ko'rinadi va ko'pi bilan 24 soat saqlanadi; server qayta ishga tushsa, undan oldin ham o'chadi (sahifada yoziladi) | Should, F9 bilan birga |
 | F11 | Yuklashdan oldin "matn tashqi AI xizmatiga yuboriladi, maxfiy hujjat yuklamang" ogohlantirishi va rozilik belgisi | Should, F9 bilan birga |
 | F11a | Asosiy ekranda "savolingiz Google xizmatiga yuboriladi, shaxsiy ma'lumot yozmang" yozuvi | Must |
 | F13 | Savollar tarixi: foydalanuvchining o'z savollari va javoblari, faqat uning brauzerida (dasturchi qo'shdi, 2026-12-24) | Should |
 | F14 | Kunlik statistika: bugun qaysi hujjat va band bo'yicha ko'p savol berildi, nechta savolga javob topilmadi (dasturchi qo'shdi, 2026-12-24) | Should |
+| F15 | Login: xodim o'z hisobi bilan kiradi va faqat o'z tarixini ko'radi; admin statistikani va javobi topilmagan savollarni ismsiz ko'radi (dasturchi, 2026-12-24) | Should, saytdan keyin |
 | F12 | Javobga foydali/foydasiz bahosi | Could |
 
-Vaqt yetmasa, avval F12, keyin F9-F11 keyingi versiyaga o'tadi. Yuklash asosiy g'oya bo'lgani uchun uni saqlashga harakat qilinadi.
+Vaqt yetmasa, avval F12, keyin F9-F11, keyin F15 keyingi versiyaga o'tadi. Yuklash asosiy g'oya bo'lgani uchun uni saqlashga harakat qilinadi.
 
 ## 6. Nofunksional talablar
 - **Umumiylik:** kod, prompt va interfeysda sohaga xos so'z bo'lmaydi.
@@ -72,7 +73,7 @@ Vaqt yetmasa, avval F12, keyin F9-F11 keyingi versiyaga o'tadi. Yuklash asosiy g
 - **Muddat:** 2026-12-27 (dasturchi tasdiqlagan).
 
 ## 7. Doiradan tashqari (Out of scope)
-Skaner qilingan PDF, akkauntlar va rollar, hujjatlarni doimiy saqlash, bank mijozi uchun chat, ovoz, CRM bilan ulash,
+Skaner qilingan PDF, ochiq ro'yxatdan o'tish (hisobni admin ochadi), hujjatlarni doimiy saqlash, bank mijozi uchun chat, ovoz, CRM bilan ulash,
 moliyaviy maslahat, haqiqiy bank hujjatlari yoki mijozlarning shaxsiy ma'lumoti.
 
 ## 8. Ekranlar / sahifalar ro'yxati
