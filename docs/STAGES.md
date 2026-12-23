@@ -18,9 +18,9 @@
 
 **Vazifalar:**
 - [ ] Dasturchi: Gemini API kalitini oladi va `.env` ga yozadi (chatga yubormaydi), bepul limitni AI Studio'da ko'radi
-- [ ] Loyiha skeleti: FastAPI, `/health`, `.env.example`, pytest, GitHub Actions
-- [ ] 15–20 ta Namuna Bank hujjati: o'zbekcha, bir qismi ruscha, ataylab qo'yilgan zidliklar bilan
-- [ ] Bandlarga bo'lish va uning testlari
+- [x] Loyiha skeleti: FastAPI, `/health`, `.env.example`, pytest, GitHub Actions
+- [x] 17 ta Namuna Bank hujjati (`documents/namuna-bank/`): o'zbekcha, bir qismi ruscha, ataylab qo'yilgan zidliklar bilan
+- [x] Bandlarga bo'lish va uning testlari (157 ta band)
 - [ ] Embedding va indeks fayli
 - [ ] Qidiruv: embedding va BM25
 - [ ] Prompt fayli, Gemini chaqiruvi, manbani tekshirish

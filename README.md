@@ -5,7 +5,7 @@
   <sub>Versiya 0.0.0 · veb · Python, FastAPI, Gemini</sub>
 </p>
 
-> **Holat:** rejalashtirish. Kod va jonli sayt hali yo'q. Quyida nima qurilayotgani yozilgan.
+> **Holat:** 1-bosqich qurilmoqda. Hozircha server skeleti, namuna hujjatlar va ularni bandlarga bo'lish tayyor. Savolga javob berish va jonli sayt hali yo'q.
 
 # 1-qism: mahsulot
 
@@ -29,7 +29,16 @@ Test hali o'tkazilmagan, natijalar o'lchangach shu yerga yoziladi.
 
 # 2-qism: dasturchilar uchun
 
-Hozircha ishga tushiradigan kod yo'q. Tizim qanday quriladi: [arxitektura](docs/ARCHITECTURE.md), qaysi tartibda: [bosqichlar](docs/STAGES.md).
+## Ishga tushirish (Windows, PowerShell)
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements-dev.txt
+.venv\Scripts\python -m pytest
+.venv\Scripts\python -m uvicorn app.main:app --reload
+```
+
+Keyin http://localhost:8000/health ni oching. Tizim qanday quriladi: [arxitektura](docs/ARCHITECTURE.md), qaysi tartibda: [bosqichlar](docs/STAGES.md).
 
 ## Hujjatlar
 

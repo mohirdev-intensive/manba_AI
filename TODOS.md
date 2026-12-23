@@ -1,12 +1,10 @@
 ## Now
-Phase 3 (planning) is done and confirmed: FastAPI + one HTML page, Gemini, Render, no database. Deadline: 2026-12-27.
-Next step: Phase 4, Stage 1 (0.1.0), the question-answering core. The developer gets a Gemini API key meanwhile.
+Phase 4, Stage 1 (0.1.0): the skeleton, 17 sample documents and splitting into 157 passages are done. Deadline: 2026-12-27.
+Next step: embeddings and search. Blocked until the developer saves the Gemini key in .env (the file exists, the value is empty).
 
 ## Open
-- [ ] Developer: get a Gemini API key, put it in .env, note the free limits shown in AI Studio
-- [ ] Stage 1: project skeleton with /health, pytest and GitHub Actions
-- [ ] Stage 1: 15-20 fictional Namuna Bank documents with planned conflicts
-- [ ] Stage 1: split documents into numbered passages, with tests
+- [ ] Developer: save the Gemini key in .env and note the free limits shown in AI Studio
+- [ ] Developer: read the sample documents and check that the four planned conflicts are the only ones
 - [ ] Stage 1: embeddings, index file, hybrid search
 - [ ] Stage 1: prompt file, Gemini call, citation check, POST /api/ask
 

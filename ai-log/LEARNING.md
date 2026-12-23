@@ -64,3 +64,11 @@
 - **Tekshiruv savoli:** Manba haqiqiy bo'lsa, javob ham albatta to'g'rimi?
 - **Javob (2026-12-23):** "Har doim ham emas: model noto'g'ri tushungan yoki manba eskirgan bo'lishi mumkin." To'g'ri. Qo'shimcha: qidiruv kerakli bandni topmay, o'xshashini topgan bo'lishi ham mumkin. Shuning uchun band topilishi va javob to'g'riligi alohida o'lchanadi.
 - **Holat:** understood
+
+## 2026-12-23 — Hujjatni bandlarga bo'lish (chunking)
+- **Faza / stage:** 4 / 1-bosqich
+- **Qaror / vaziyat:** Har band alohida bo'lak. Qidiruv uchun unga hujjat nomi va bo'lim sarlavhasi qo'shiladi.
+- **Nega:** "Muddati 12 oy" degan bandning o'zidan nima haqida ekani bilinmaydi. Sarlavha bilan qidiruv uni topa oladi, manba esa aniq bandni ko'rsatadi.
+- **Muqobil:** Har 500 belgida kesish. Oson, lekin qoidani o'rtasidan bo'ladi va band raqami yo'qoladi.
+- **Tekshiruv savoli:** Butun hujjatni bitta bo'lak qilsak, manba ko'rsatishda nima yomonlashadi?
+- **Holat:** needs review
