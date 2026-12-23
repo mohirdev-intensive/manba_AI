@@ -1,3 +1,5 @@
+# Exact versions of indirect packages, so Render builds what the tests ran on.
+-c constraints.txt
 fastapi==0.168.4
 httpx==0.29.0
 numpy==2.5.5
