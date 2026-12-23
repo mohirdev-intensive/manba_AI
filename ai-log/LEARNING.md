@@ -97,4 +97,5 @@
 - **Nega:** ML dagi train va test bo'linishi kabi: moslangan savoldagi natija haqiqiy sifatni oshirib ko'rsatadi.
 - **Muqobil:** Faqat 40 savolga ishonish. 100% ko'rinadi, lekin yangi xato foydalanuvchida chiqadi.
 - **Tekshiruv savoli:** H6 ni tuzatganimizdan keyin holdout natijasi 10/10 bo'ldi. Nega README da 9/10 ni ko'rsatamiz?
-- **Holat:** needs review
+- **Javob (2026-12-23):** "Data leakage bo'lgan bo'lishi mumkin." To'g'ri: savoldagi xatoni ko'rib promptni tuzatdik, savol testdan o'rganish ma'lumotiga aylandi.
+- **Holat:** understood

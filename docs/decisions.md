@@ -4,6 +4,11 @@ Every decision someone could question later: a library, database, architecture,
 hosting, data format, or an approach tried and rejected. Newest first.
 Never edit an old entry: add a new one that supersedes it and say so.
 
+## 2026-12-24 — Free Gemini tier with an access code first, paid tier later
+Why: this is a learning project, so the developer wants no cost while building. Google's terms allow only the paid tier for users in the EEA, Switzerland and the UK, so a free site cannot be open to everyone; an access code keeps it to invited people. Uploads are built but stay off on the site until the paid tier.
+Rejected: paying $5 now (about 10,000 questions, not refundable); a public site on the free tier (breaks the terms).
+Revisit when: submitting (2026-12-26/27), because reviewers may not ask for a code; then either pay or show a video.
+
 ## 2026-12-23 — Code decides the answer language, the model only follows it
 Why: "answer in the language of the question" failed on 2 of 40 questions with RAG and 6 with all documents, because the model followed the passages. The server now detects the language and sends it as a field; both methods have no wrong language left in the 40 questions.
 Rejected: a stronger sentence in the prompt only (a request, not a check); translating the answer in a second call (double cost and time).

@@ -146,6 +146,20 @@ Faza 3 da dasturchi Gemini'ni tanladi, shuning uchun raqamlar rasmiy sahifadan q
 - Bepul rejada ma'lumot mahsulotni yaxshilashga ishlatiladi, pullikda yo'q (tasdiqlandi).
 - **Bitta savol narxi (hisob):** 3 000 × $0,30 / 1M + 300 × $2,50 / 1M ≈ **$0,00165**. $1 ga taxminan 600 savol. Bu Haiku 5.5 dan (~$0,00045) qimmatroq; Gemini bepul boshlash va bitta kalit uchun tanlandi.
 
+### Gemini shartlari va Render (2026-12-23)
+- Bepul rejani ilovada boshqalarga ochish aniq taqiqlanmagan, lekin EEA, Shveytsariya va Buyuk Britaniyadagi foydalanuvchilarga **faqat pullik reja** mumkin ([Gemini shartlari](https://aistudio.google.com/docs/terms)).
+- Bepul rejaga shaxsiy yoki maxfiy ma'lumot yuborib bo'lmaydi; matnni odamlar ko'rib chiqishi mumkin. Foydalanuvchi va ilova 18 yoshdan kattalar uchun (shu manba).
+- O'zbekiston ruxsat etilgan davlatlar ro'yxatida ([ro'yxat](https://aistudio.google.com/docs/available-regions)).
+- Render bepul: 512 MB xotira, 0,1 CPU, 15 daqiqa so'rovsiz uxlaydi, uyg'onishi taxminan 1 daqiqa ([Render free](https://render.com/docs/free)).
+- Render "After CI Checks Pass" sozlamasi testlar o'tgandagina deploy qiladi ([deploys](https://render.com/docs/deploys)). Orqaga qaytarish bepul rejada bor, lekin build 7 kun saqlanadi va qaytarish avtomatik deployni o'chiradi ([rollbacks](https://render.com/docs/rollbacks)).
+
+### Pullik reja xarajati (2026-12-24)
+- Yangi hisob oldindan to'lovli (Prepay): eng kam to'lov odatda $5, 12 oy amal qiladi, qaytarilmaydi. Balans tugasa, xizmat to'xtaydi. Avtomatik to'ldirish ixtiyoriy ([billing](https://aistudio.google.com/docs/billing)).
+- Loyihaga oylik chegara qo'yish mumkin, lekin u ~10 daqiqa kechikishi mumkin (shu manba).
+- Google Cloud'ning $300 sinov puli Gemini API'ga ishlatilmaydi (shu manba).
+- `gemini-embedding-2`: 1M token $0,20 (pricing sahifasining qisqartmasidan, to'lovdan oldin qayta ko'rish kerak).
+- **Hisob:** bitta savol $0,00049 (40 savolda o'lchangan), embedding qo'shilsa ham ~$0,0005. $5 taxminan 10 000 savolga yetadi.
+
 ## 5. Tavsiya (fikr)
 1. **Stack: A variant** (FastAPI + bitta sahifa, Render). Sabablari: so'rovlarni cheklash va kunlik limit loyiha
    qoidasi, ularni API'da to'g'ri qilish oson; backend esa sizning o'rganish imkoniyatingiz. Vaqt juda qisilsa, **B** (Streamlit) zaxira.
