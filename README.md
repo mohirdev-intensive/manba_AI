@@ -5,7 +5,7 @@
   <sub>Versiya 0.2.0 · veb · Python, FastAPI, Gemini</sub>
 </p>
 
-> **Holat:** savol-javob API si ishlaydi. Sahifa va jonli sayt hali yo'q.
+> **Holat:** sahifa va savol-javob kompyuterda ishlaydi. Jonli sayt hali yo'q.
 
 # 1-qism: mahsulot
 
@@ -39,7 +39,7 @@ Copy-Item .env.example .env   # keyin .env ga GEMINI_API_KEY ni yozing
 .venv\Scripts\python -m uvicorn app.main:app --reload
 ```
 
-Keyin http://localhost:8000/docs ni oching: `POST /api/ask` → **Try it out** orqali savol berish mumkin. Testlarga kalit kerak emas.
+Keyin http://localhost:8000 ni oching va savol bering. `.env` da `ACCESS_CODE` yozilgan bo'lsa, sahifa avval shu kodni so'raydi. Testlarga kalit kerak emas.
 Hujjat o'zgarsa, indeksni yangilang: `.venv\Scripts\python -m app.build_index`. Tizim qanday quriladi: [arxitektura](docs/ARCHITECTURE.md), qaysi tartibda: [bosqichlar](docs/STAGES.md).
 
 ## Hujjatlar

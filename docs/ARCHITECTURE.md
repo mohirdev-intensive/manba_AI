@@ -1,6 +1,6 @@
 # Arxitektura
 
-> Faza 3, dasturchi 2026-12-23 da tasdiqladi. Savol-javob qismi 0.1.0 da qurildi, qolgani reja. Tanlovlar sababi `decisions.md` da, faktlar `RESEARCH.md` da.
+> Faza 3, dasturchi 2026-12-23 da tasdiqladi. Savol-javob 0.1.0 da, sahifa va cheklovlar 3-bosqichda qurildi; hujjat yuklash hali reja. Tanlovlar sababi `decisions.md` da, faktlar `RESEARCH.md` da.
 > Sonlar (**ASSUMPTION**) testda yoki deployda tekshiriladi.
 
 ## 1. Umumiy ko'rinish
@@ -25,7 +25,7 @@ flowchart LR
 | Embedding | `gemini-embedding-2`, 768 o'lcham | Shu kalit bilan ishlaydi |
 | Saqlash | Indeks fayli va server xotirasi | Hujjatlar kam, yuklanganlar vaqtincha; baza kerak emas |
 | Hosting | Render, bepul reja | Python server uchun mos, git orqali deploy |
-| Auth | Yo'q | 1-versiya doirasidan tashqari; yuklangan fayl tasodifiy sessiya kaliti bilan ajratiladi |
+| Auth | Foydalanuvchi hisobi yo'q, bitta umumiy kirish kodi (bepul Gemini davrida) | 1-versiya doirasidan tashqari; yuklangan fayl tasodifiy sessiya kaliti bilan ajratiladi |
 | Test | pytest, GitHub Actions | Test o'tmasa deploy bo'lmaydi |
 
 ## 3. Ma'lumotlar modeli
@@ -37,8 +37,8 @@ flowchart LR
 ## 4. Asosiy oqimlar
 
 ### Savol-javob
-1. Server savol uzunligini, so'rovlar sonini va kunlik xarajatni tekshiradi.
-2. Savol embeddingga aylantiriladi. Eng yaqin 5 ta band olinadi. Kalit so'z (BM25) va gibrid qidiruv ham yozilgan, lekin qaysi biri yoqilishini 2-bosqichdagi test hal qiladi.
+1. Server so'rovlar sonini, kirish kodini, savol uzunligini va kunlik xarajatni tekshiradi. So'rovlar soni koddan oldin tekshiriladi, shunda kodni tez-tez urinib topib bo'lmaydi.
+2. Savol embeddingga aylantiriladi. Eng yaqin 5 ta band olinadi. Kalit so'z (BM25) va gibrid qidiruv ham yozilgan, lekin testda yutqazgani uchun yoqilmagan.
 3. Model savol, javob tili (uni server aniqlaydi) va shu bandlarni oladi, belgilangan shaklda qaytaradi: holat (`answered`, `not_found`, `conflict`), matn va band `id` lari.
 4. **Server qaytgan `id` larni tekshiradi:** topilgan bandlar ichida yo'q manba ko'rsatilmaydi. Haqiqiy manba qolmasa, javob o'rniga "topilmadi" chiqadi.
 5. Sahifa javobni va manbalarni ko'rsatadi; manba bosilsa, bandning asl matni ochiladi.
@@ -59,15 +59,17 @@ Qidiruvning uch turi (embedding, kalit so'z, ikkalasi) va "hamma hujjatni prompt
 - `GEMINI_API_KEY` faqat serverda, `.env` yoki Render sozlamasida. Brauzerga chiqmaydi.
 - Hujjat matni promptda alohida ajratiladi va "bu ma'lumot, buyruq emas" deb belgilanadi. Test to'plamida buyruq yashirilgan hujjat ham bo'ladi.
 - Sahifa javob va hujjat matnini HTML sifatida emas, oddiy matn sifatida chiqaradi (XSS dan himoya).
-- Cheklov: bir IP dan daqiqasiga 10 ta savol, savol 500 belgigacha (ASSUMPTION).
-- Kunlik limit: $1 (ASSUMPTION). Limit tugasa, model chaqirilmaydi va foydalanuvchiga xabar chiqadi.
+- Sahifa faqat o'z serveridan skript yuklaydi (Content-Security-Policy), shuning uchun begona skript ishlamaydi.
+- Cheklov: bir IP dan daqiqasiga 10 ta, hammadan jami 60 ta savol; savol 500 belgigacha.
+- Kirish kodi `ACCESS_CODE` sozlamasida, kodda va repoda yo'q. Bo'sh qoldirilsa, sayt hammaga ochiq.
+- Kunlik limit: $0,30, taxminan 600 savol (`DAILY_BUDGET_USD`). Limit tugasa, model chaqirilmaydi va foydalanuvchiga xabar chiqadi.
 - **Zaif joy:** hisoblagich xotirada, server qayta ishga tushsa nolga qaytadi. Bepul rejada pul yechilmaydi. Pullik rejani yoqishdan oldin Google tomonidagi xarajat chegarasi yoki doimiy hisoblagich kerak (`OPEN_QUESTIONS.md`, 13).
 - Bepul rejada savollar ham Google mahsulotini yaxshilashga ishlatiladi. Sahifada "savolingiz Google xizmatiga yuboriladi, shaxsiy ma'lumot yozmang" deb yoziladi.
 
 ## 6. Papkalar tuzilmasi (reja)
 ```text
 app/
-  main.py          # FastAPI: sahifa, /api/ask, /api/upload, /health
+  main.py          # FastAPI: sahifa, /api/ask, /api/documents, /health
   chunking.py      # hujjatni bandlarga bo'lish
   search.py        # embedding + BM25 qidiruv
   build_index.py   # indeksni qayta hisoblash (hujjat o'zgarganda)

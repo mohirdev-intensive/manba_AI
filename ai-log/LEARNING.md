@@ -99,3 +99,11 @@
 - **Tekshiruv savoli:** H6 ni tuzatganimizdan keyin holdout natijasi 10/10 bo'ldi. Nega README da 9/10 ni ko'rsatamiz?
 - **Javob (2026-12-23):** "Data leakage bo'lgan bo'lishi mumkin." To'g'ri: savoldagi xatoni ko'rib promptni tuzatdik, savol testdan o'rganish ma'lumotiga aylandi.
 - **Holat:** understood
+
+## 2026-12-24 — Ochiq endpointni himoyalash
+- **Faza / stage:** 4 / 3-bosqich
+- **Qaror / vaziyat:** Har savolda server avval so'rovlar sonini, keyin kirish kodini, keyin kunlik xarajatni tekshiradi. Model eng oxirida chaqiriladi.
+- **Nega:** Pul va limit faqat modelga borilganda ketadi, shuning uchun arzon tekshiruvlar oldinda turadi.
+- **Muqobil:** Tekshiruvni sahifadagi JavaScript'da qilish. Uni chetlab, API ga to'g'ridan-to'g'ri so'rov yuborish mumkin.
+- **Tekshiruv savoli:** So'rovlar sonini nega kirish kodidan OLDIN tekshiramiz? Teskari bo'lsa, nima bo'lardi?
+- **Holat:** needs review

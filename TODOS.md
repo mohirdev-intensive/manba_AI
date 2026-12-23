@@ -1,12 +1,10 @@
 ## Now
-Phase 4: Stage 2 (0.2.0) is done, 40/40 on the test set and 9/10 on first contact with fresh questions (eval/README.md). Deadline: 2026-12-27.
-Next step: Stage 3 (0.3.0), the page, limits and the live site.
+Phase 4, Stage 3 (0.3.0): the page, limits and access code work locally; not deployed yet. Deadline: 2026-12-27.
+Next step: the developer reviews the page, then independent review of the public endpoint and deploy to Render.
 
 ## Open
 - [ ] Developer: check the 10 fresh questions in eval/holdout.json
-- [ ] Stage 3: page with question, answer, sources and sample questions, usable on a phone
-- [ ] Stage 3: rate limit, daily budget, notice that questions go to Google
-- [ ] Stage 3: check the Gemini terms for a public site (OPEN_QUESTIONS 12)
+- [ ] Developer: look at the page on localhost and give design feedback
 - [ ] Stage 3: deploy to Render, docs/DEPLOY.md with rollback, independent review of the public endpoint
 - [ ] Known flaw: some answers mix in words from the other language ("25 000 so'm" in Russian text)
 
