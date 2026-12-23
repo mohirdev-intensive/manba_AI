@@ -122,4 +122,5 @@
 - **Nega:** Server so'rovlarni cheklangan sondagi "ishchi"lar (thread) bilan bajaradi. Hammasi Google javobini kutsa, oddiy sahifani ochishga ham bo'sh ishchi qolmaydi. Endi savolga ko'pi bilan 5 tasi ajratiladi.
 - **Muqobil:** Kattaroq server olish. Pul ketadi, muammo esa faqat kechikadi.
 - **Tekshiruv savoli:** 6-savolga "kuting" deb navbatga qo'yish o'rniga nega darrov "band" deymiz?
-- **Holat:** needs review
+- **Javob (2026-12-24):** "Sayt ochiq qolishi uchun, chunki sayt qotib qolishi mumkin." To'g'ri: navbatda kutgan savol ham ishchini (thread) band qiladi, ishchilar tugasa sahifa ham ochilmaydi.
+- **Holat:** understood
