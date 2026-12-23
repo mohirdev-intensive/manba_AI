@@ -3,6 +3,7 @@ import pytest
 from app import main
 from app.config import Settings
 from app.limits import DailyBudget, RateLimiter
+from app.stats import DailyStats
 
 
 @pytest.fixture(autouse=True)
@@ -12,3 +13,4 @@ def fresh_server(monkeypatch):
     monkeypatch.setattr(main, "per_client", RateLimiter(10))
     monkeypatch.setattr(main, "everyone", RateLimiter(60))
     monkeypatch.setattr(main, "budget", DailyBudget(0.30))
+    monkeypatch.setattr(main, "stats", DailyStats())

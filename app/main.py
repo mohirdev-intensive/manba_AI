@@ -16,6 +16,7 @@ from app.config import COLLECTION, DOCUMENTS, INDEX, PROMPT, STATIC, VERSION, Se
 from app.limits import DailyBudget, RateLimiter
 from app.llm import Gemini, LLMError
 from app.search import load_index
+from app.stats import DailyStats
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -38,6 +39,7 @@ collection = json.loads(COLLECTION.read_text(encoding="utf-8"))
 per_client = RateLimiter(10)
 everyone = RateLimiter(60)  # stays under the provider's limit of 100 embeddings per minute
 budget = DailyBudget(settings.daily_budget_usd)
+stats = DailyStats()
 
 
 class AskRequest(BaseModel):
@@ -134,6 +136,12 @@ def get_document(document_id: str) -> dict:
     }
 
 
+@app.get("/api/stats")
+def get_stats() -> dict:
+    """Counts only, for everyone on the site together."""
+    return stats.summary()
+
+
 @app.post("/api/access", dependencies=[Depends(allowed)])
 def check_access() -> dict[str, bool]:
     return {"ok": True}
@@ -152,6 +160,7 @@ def ask(request: AskRequest, model: Annotated[Model, Depends(model_or_503)]) -> 
         logger.error("%s", error)
         raise HTTPException(503, "Javob olib bo'lmadi. Birozdan keyin qayta urinib ko'ring.") from error
     budget.spend(result.usage.cost)
+    stats.record(result.status, result.sources)
     # The question itself is not logged: it may contain personal data.
     logger.info(
         "ask status=%s input_tokens=%d output_tokens=%d cost_usd=%.5f prompt=%s",
