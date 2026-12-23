@@ -21,7 +21,7 @@
   <main>
     <div class="head">
       <p class="hint"><strong id="collection-name"></strong> <span id="collection-note"></span></p>
-      <button id="theme" class="theme" type="button">
+      <button id="theme" class="icon-button" type="button">
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
       </button>
@@ -91,8 +91,13 @@
   </main>
 
   <aside id="source-pane" class="source" aria-labelledby="sources-title">
-    <h2 id="sources-title">Manbalar</h2>
-    <p id="sources-for" class="hint">Javob olingan hujjat matni shu yerda ko'rinadi.</p>
+    <div class="source-head">
+      <button id="sources-close" class="icon-button" type="button" title="Manbalarni yopish" aria-label="Manbalarni yopish">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      </button>
+      <h2 id="sources-title">Manbalar</h2>
+    </div>
+    <p id="sources-for" class="hint"></p>
     <div id="sources"></div>
   </aside>
 

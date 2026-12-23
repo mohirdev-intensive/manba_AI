@@ -133,15 +133,20 @@ function sourceItem(source) {
   return box;
 }
 
-// Fills the right pane and marks the documents of one answer.
-function showSources({ question, status, sources = [] }, turn) {
+// The right pane is open only while the visitor looks at sources.
+function closeSources() {
+  document.body.classList.remove("source-open");
+  for (const show of document.querySelectorAll(".show")) show.setAttribute("aria-pressed", "false");
+}
+
+function openSources({ question, status, sources }, show) {
+  closeSources();
   $("sources-title").textContent = status === "conflict" ? "Zid manbalar" : "Manbalar";
-  $("sources-for").textContent = sources.length ? question : "Bu savolda ko'rsatadigan manba yo'q.";
+  $("sources-for").textContent = question;
   $("sources").replaceChildren(...sources.map(sourceItem));
+  show.setAttribute("aria-pressed", "true");
+  document.body.classList.add("source-open");
   $("source-pane").scrollTop = 0;
-  for (const other of document.querySelectorAll(".show")) {
-    other.setAttribute("aria-pressed", turn.contains(other));
-  }
   markCited(sources);
 }
 
@@ -153,14 +158,20 @@ function drawTurn(turn, entry) {
   turn.replaceChildren(element("p", "asked", question), box);
   if (sources.length) {
     const label = `Manbalar: ${sources.length} ta`;
-    box.append(button(label, () => showSources(entry, turn), "show"));
+    const show = button(label, () => {
+      if (show.getAttribute("aria-pressed") === "true") closeSources();
+      else openSources(entry, show);
+    }, "show");
+    show.setAttribute("aria-pressed", "false");
+    box.append(show);
     // Phones have no right pane: the same sources open under the answer.
     const inline = element("details", "inline");
     inline.append(element("summary", "", label), ...sources.map(sourceItem));
     turn.append(inline);
   }
   if (entry.time) turn.dataset.time = entry.time;
-  if (status !== "waiting") showSources(entry, turn);
+  closeSources();
+  markCited(sources);
   turn.scrollIntoView({ block: "start" });
 }
 
@@ -281,9 +292,9 @@ function showView() {
   const history = location.hash === "#tarix";
   $("ask-view").hidden = history;
   $("history-view").hidden = !history;
-  document.body.classList.toggle("history-open", history);
   document.querySelector(".to-history").setAttribute("aria-current", history ? "page" : "false");
   if (!history) return;
+  closeSources();
   scrollTo(0, 0);
   showHistory();
   showStats();
@@ -350,6 +361,12 @@ $("question").addEventListener("keydown", (event) => {
 $("document-close").addEventListener("click", () => $("document").close());
 $("document").addEventListener("click", (event) => {
   if (event.target === $("document")) $("document").close();
+});
+
+$("sources-close").addEventListener("click", () => {
+  const show = document.querySelector('.show[aria-pressed="true"]');
+  closeSources();
+  show?.focus();
 });
 
 function labelThemeButton() {

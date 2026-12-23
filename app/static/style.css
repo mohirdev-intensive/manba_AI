@@ -38,7 +38,7 @@
 
 body {
   display: grid;
-  grid-template-columns: 17rem minmax(0, 1fr) 22rem;
+  grid-template-columns: 17rem minmax(0, 1fr);
   height: 100dvh;
   margin: 0;
   background: var(--page);
@@ -112,7 +112,7 @@ button.quiet { background: transparent; color: var(--accent); }
 .to-history:hover, .to-history[aria-current="page"] { background: #ffffff; color: #15324b; }
 
 /* Theme button: shows the theme it switches to */
-.theme {
+.icon-button {
   display: grid;
   place-items: center;
   width: 2.75rem;
@@ -121,8 +121,8 @@ button.quiet { background: transparent; color: var(--accent); }
   background: transparent;
   color: var(--accent);
 }
-.theme:hover { background: var(--quote); filter: none; }
-.theme svg { width: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.icon-button:hover { background: var(--quote); filter: none; }
+.icon-button svg { width: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .sun, [data-theme="dark"] .moon { display: none; }
 [data-theme="dark"] .sun { display: block; }
 
@@ -169,8 +169,11 @@ form .hint { margin-top: .55rem; }
 .show[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 .inline { display: none; }
 
-/* Right: the sources of the chosen answer */
-.source { min-height: 0; overflow-y: auto; padding: 1.1rem 1.25rem; border-left: 1px solid var(--line); }
+/* Right: the sources of one answer, only while the visitor looks at them */
+body.source-open { grid-template-columns: 17rem minmax(0, 1fr) 22rem; }
+.source-open .source { display: block; }
+.source { display: none; min-height: 0; overflow-y: auto; padding: 1.1rem 1.25rem; border-left: 1px solid var(--line); }
+.source-head { display: flex; align-items: center; gap: .75rem; margin-bottom: .6rem; }
 .source > .hint { margin-bottom: .6rem; }
 .item { padding: 1rem 0 .6rem; border-top: 1px solid var(--line); }
 .place { color: var(--soft); font-size: .9rem; }
@@ -199,8 +202,6 @@ mark { padding: .1em .05em; background: var(--mark); color: inherit; -webkit-box
 /* History and statistics */
 #history-view { flex: 1; min-height: 0; overflow-y: auto; padding: .75rem 1.75rem 3rem; }
 #history-view > * { max-width: 52rem; }
-body.history-open { grid-template-columns: 17rem minmax(0, 1fr); }
-.history-open .source { display: none; }
 #history-view section { margin-top: 2rem; }
 #history-view h1 { margin-top: .75rem; font-size: 1.7rem; line-height: 1.2; }
 #history-view h1:focus { outline: none; }
@@ -264,17 +265,17 @@ dialog::backdrop { background: rgb(8 20 32 / .6); }
 #document-body .cited { background: var(--mark); }
 
 @media (max-width: 72rem) {
-  body { grid-template-columns: 13rem minmax(0, 1fr) 16rem; }
-  body.history-open { grid-template-columns: 13rem minmax(0, 1fr); }
+  body { grid-template-columns: 13rem minmax(0, 1fr); }
+  body.source-open { grid-template-columns: 13rem minmax(0, 1fr) 16rem; }
   .head, .chat, .ask { padding-inline: 1rem; }
   .source { padding-inline: 1rem; }
 }
 
 @media (max-width: 52rem) {
-  body, body.history-open { display: flex; flex-direction: column; height: auto; min-height: 100dvh; }
+  body, body.source-open { display: flex; flex-direction: column; height: auto; min-height: 100dvh; }
   .side { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; padding: .9rem 1.1rem; }
   .brand { grid-column: 1 / -1; padding: 0; }
-  .side h2, .source, .show { display: none; }
+  .side h2, .source-open .source, .show { display: none; }
   .toggle, .to-history { display: block; grid-row: 2; margin: 0; padding: .55rem .5rem; border: 1px solid var(--navy-soft); background: none; color: #ffffff; }
   #documents { display: none; grid-column: 1 / -1; max-height: 50dvh; margin: 0 -1.1rem -.9rem; }
   #documents.expanded { display: block; }
