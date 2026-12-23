@@ -1,17 +1,12 @@
 ## Now
-Phase 4, Stage 2 (0.2.0): the 40 questions and the measuring script are written, not yet run as a full test. Deadline: 2026-12-27.
-Next step: the developer checks eval/TEKSHIRUV.md, then we measure and only after that tune.
+Phase 4, Stage 2 (0.2.0): first measurement is saved, before any tuning: 38/40 answers right, 34/34 clauses found (eval/README.md). Deadline: 2026-12-27.
+Next step: fix the answer language in prompt v2, measure again, release 0.2.0. Then Stage 3, the page and the live site.
 
 ## Open
-- [ ] Developer: read the sample documents and check that the four planned conflicts are the only ones
-- [ ] Developer: note the daily free limit of gemini-3.5-flash-lite in AI Studio
-- [ ] Developer: check the 40 questions in eval/TEKSHIRUV.md
-- [ ] Stage 2: run the full test and save the first results before any tuning
-- [ ] Stage 2: known miss, a Russian question was answered in Uzbek (R2)
-- [ ] Stage 2: compare embedding, keyword and hybrid search, and the number of passages
-- [ ] Stage 2: known miss, the early loan repayment conflict is not noticed (02, 1.2 is not in the top 5)
-- [ ] Stage 2: known miss, the answer sometimes mixes Cyrillic words into Uzbek text
-- [ ] Stage 2: compare with whole documents in the prompt (F6a)
+- [ ] Developer: confirm the new wording of C1 and the mark on U14 in eval/TEKSHIRUV.md
+- [ ] Stage 2: Russian questions answered in Uzbek (R2, R3): prompt v2, then run both methods again
+- [ ] Stage 3: look at the slowest answers, up to 12.8 s against the 10 s target
+- [ ] Stage 3: check the Gemini terms for a public site (OPEN_QUESTIONS 12)
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage

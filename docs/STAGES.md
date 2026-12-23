@@ -36,10 +36,11 @@
 
 **Vazifalar:**
 - [x] AI 40 savol yozadi: oddiy, ruscha, javobi yo'q, zid va yashirin buyruqli
-- [ ] Dasturchi to'g'ri javob va bandlarni tekshiradi: `eval/TEKSHIRUV.md` (1–2 soat ajrating)
+- [x] Dasturchi to'g'ri javob va bandlarni tekshirdi (C1 ning yangi matni va U14 tasdig'i kutilmoqda): `eval/TEKSHIRUV.md` (1–2 soat ajrating)
 - [x] Skript: band topilishi va javob to'g'riligi alohida
-- [ ] Uch qidiruv turini va band sonini (5 yoki ko'proq) solishtirish
-- [ ] "Hamma hujjatni promptga berish" usuli bilan solishtirish (F6a)
+- [x] Uch qidiruv turini va band sonini (5 yoki ko'proq) solishtirish
+- [x] "Hamma hujjatni promptga berish" usuli bilan solishtirish (F6a)
+- [ ] Javob tilini tuzatish (prompt v2) va qayta o'lchash
 
 **Tayyor deb hisoblanadi:**
 - [ ] Natijalar jadvali `eval/` da, sana, model va prompt versiyasi bilan
