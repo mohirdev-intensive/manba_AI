@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light; /* the chosen design is light, whatever the system theme */
   --page: #ffffff;
   --ink: #1f2a37;
   --soft: #4c5c6b;
@@ -15,23 +15,6 @@
   --good: #1d6b3c;
   --warn: #8a4300;
   --bad: #a4262c;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #12181e;
-    --ink: #e5ebf0;
-    --soft: #a7b5c1;
-    --line: #34414d;
-    --navy: #0c2234;
-    --accent: #9cc9ea;
-    --on-accent: #0c2234;
-    --quote: #1b2731;
-    --mark: #4d4115;
-    --good: #86d3a0;
-    --warn: #f0b072;
-    --bad: #ff9a9a;
-  }
 }
 
 * { box-sizing: border-box; }
