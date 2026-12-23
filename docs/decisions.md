@@ -4,6 +4,11 @@ Every decision someone could question later: a library, database, architecture,
 hosting, data format, or an approach tried and rejected. Newest first.
 Never edit an old entry: add a new one that supersedes it and say so.
 
+## 2026-12-24 — Sample B: every source of an answer side by side
+Why: chosen by the developer. When two documents disagree, both texts are visible at once, and on a phone they open under the answer without leaving the chat. The first step uses the Namuna Bank documents; the upload button appears together with the server part, so the page never shows a button that does nothing.
+Rejected: sample A, one open page with more surrounding text (two conflicting sources have to be opened one after the other).
+Revisit when: users ask to read whole pages next to the chat.
+
 ## 2026-12-24 — Document upload comes next, login moves to the next version
 Why: decided by the developer. The main idea is getting answers from the user's own documents (PDF, Word), so version 1 must show it; login only adds comfort to that. Uploaded files are kept apart per browser with a random secret, so no accounts are needed. Supersedes the order in "Login comes after the live site": login leaves version 1, the rules for who sees whose history stay.
 Rejected: login first (needs a lasting database and its own review, and would leave no time for uploads); both before 27 December (too much for three days).

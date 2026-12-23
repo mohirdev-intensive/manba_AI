@@ -1,6 +1,6 @@
 ## Now
 Phase 4: Stage 3 (0.3.0) is finished; the site is live at https://manba-ai.onrender.com. Deadline: 2026-12-27.
-Next step: Stage 4 (0.4.0), document upload and the three-part page. The developer picks one of the two samples in docs/design/ first.
+Next step: Stage 4 (0.4.0), document upload and the three-part page. The three-part page (sample B) works locally with the Namuna Bank documents; reading PDF and Word files is next.
 
 ## Open
 - [ ] Developer: check the 10 fresh questions in eval/holdout.json
@@ -10,7 +10,7 @@ Next step: Stage 4 (0.4.0), document upload and the three-part page. The develop
 - [ ] Developer: press Manual Deploy on Render, the live site still shows 0.2.0
 - [ ] Developer: open the live site on a real phone and ask one question
 - [ ] Decide on the paid Gemini tier before submission (26-27 December)
-- [ ] Known flaw: some answers mix in words from the other language ("25 000 so'm" in Russian text)
+- [ ] Known flaw: some answers mix languages or alphabets; on 2026-12-24 half of a conflict answer came in Uzbek Cyrillic
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage

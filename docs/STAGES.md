@@ -68,8 +68,8 @@
 **Cheklov:** pullik Gemini rejasi yoqilguncha yuklash faqat kompyuterda, o'ylab topilgan fayllar bilan sinaladi. Jonli saytda tugma o'chiq turadi.
 
 **Vazifalar:**
-- [ ] Dizayn: `docs/design` da 2 ta namuna, dasturchi bittasini tanlaydi (24-dekabr)
-- [ ] Uch qismli sahifa, avval Namuna Bank hujjatlari bilan (24-dekabr)
+- [x] Dizayn: `docs/design` da 2 ta namuna, dasturchi B ni tanladi (24-dekabr)
+- [x] Uch qismli sahifa, avval Namuna Bank hujjatlari bilan (24-dekabr)
 - [ ] PDF, Word va matndan sahifa yoki bo'lim bilan matn olish; tur, son, hajm va "matn topilmadi" tekshiruvi (25-dekabr)
 - [ ] Bo'laklash, embedding, har brauzer uchun alohida saqlash, 24 soatda va qo'lda o'chirish (25-dekabr)
 - [ ] Yuklash oynasi: ogohlantirish, rozilik belgisi, hujjat holati (25–26-dekabr)
