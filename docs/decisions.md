@@ -4,6 +4,15 @@ Every decision someone could question later: a library, database, architecture,
 hosting, data format, or an approach tried and rejected. Newest first.
 Never edit an old entry: add a new one that supersedes it and say so.
 
+## 2026-12-24 — Independent review before going public: three serious problems fixed
+Why: a fresh agent read the code without the author's conclusions and proved its findings with scripts. Fixed, each with a test, and the attacks repeated against a real server:
+(1) the daily budget could be overshot: answers are now capped at 2,000 tokens, failed calls are charged what they may have cost, at most 5 questions run at once;
+(2) visitors were not told apart safely behind a proxy: one configured header, checked as an IP address, a whole IPv6 /64 counts as one visitor;
+(3) 40 slow questions froze the whole site: now 5 run, the rest get "busy" at once, and the health check answered in 0.002 s during the attack.
+Also fixed: a hidden 50 MB body, strange provider replies, a forgotten or weak access code, 500 errors on malformed input, unpinned indirect packages.
+Rejected: "wrong codes should not block a correct one". A correct guess would then get through the limit, so guessing would not be limited at all.
+Revisit when: login is added (it needs its own review). Known and left: the budget and counters restart with the server, so before the paid tier set a spend cap at Google and keep automatic top-up off.
+
 ## 2026-12-24 — Login comes after the live site; an admin sees counts, not other people's history
 Why: login needs a lasting database and its own security review, with three days to the deadline. The live site first means there is always something to submit. Employees may type customer details into questions, so as few people as possible should read them.
 Rejected: history for the admin only (the employee needs it most); login before the site (both could end up half done). Uploads move to Stage 5, because they wait for the paid tier anyway.

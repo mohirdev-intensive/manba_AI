@@ -115,3 +115,11 @@
 - **Muqobil:** Baza va login. Tarix hamma qurilmada ko'rinadi, lekin yangi qism va ko'proq mas'uliyat qo'shiladi.
 - **Tekshiruv savoli:** Telefoningizda bergan savolingiz kompyuteringizdagi tarixda ko'rinadimi? Nega?
 - **Holat:** needs review
+
+## 2026-12-24 — Mustaqil tekshiruv va bir vaqtdagi so'rovlar
+- **Faza / stage:** 4 / 3-bosqich
+- **Qaror / vaziyat:** Yangi agent kodni tekshirib, 3 ta jiddiy muammo topdi. Biri: 40 ta sekin savol butun saytni to'xtatib qo'yardi.
+- **Nega:** Server so'rovlarni cheklangan sondagi "ishchi"lar (thread) bilan bajaradi. Hammasi Google javobini kutsa, oddiy sahifani ochishga ham bo'sh ishchi qolmaydi. Endi savolga ko'pi bilan 5 tasi ajratiladi.
+- **Muqobil:** Kattaroq server olish. Pul ketadi, muammo esa faqat kechikadi.
+- **Tekshiruv savoli:** 6-savolga "kuting" deb navbatga qo'yish o'rniga nega darrov "band" deymiz?
+- **Holat:** needs review

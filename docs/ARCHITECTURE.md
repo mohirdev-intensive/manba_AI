@@ -65,7 +65,9 @@ Qidiruvning uch turi (embedding, kalit so'z, ikkalasi) va "hamma hujjatni prompt
 - Sahifa javob va hujjat matnini HTML sifatida emas, oddiy matn sifatida chiqaradi (XSS dan himoya).
 - Sahifa faqat o'z serveridan skript yuklaydi (Content-Security-Policy), shuning uchun begona skript ishlamaydi.
 - Cheklov: bir IP dan daqiqasiga 10 ta, hammadan jami 60 ta savol; savol 500 belgigacha.
-- Kirish kodi `ACCESS_CODE` sozlamasida, kodda va repoda yo'q. Bo'sh qoldirilsa, sayt hammaga ochiq.
+- Kirish kodi `ACCESS_CODE` sozlamasida, kodda va repoda yo'q. Render'da u unutilsa, server ishga tushmaydi; sayt kodsiz faqat `PUBLIC_ACCESS=true` bilan ochiladi.
+- Bir vaqtda ko'pi bilan 5 ta savolga javob yoziladi, qolganiga darrov "band" deyiladi. Google 20 soniyada javob bermasa, so'rov to'xtatiladi. Shunda sekin javoblar butun saytni to'xtatib qo'ymaydi.
+- Javob ko'pi bilan 2000 token: bitta savol narxi cheklangan.
 - Kunlik limit: $0,30, taxminan 600 savol (`DAILY_BUDGET_USD`). Limit tugasa, model chaqirilmaydi va foydalanuvchiga xabar chiqadi.
 - **Zaif joy:** hisoblagich xotirada, server qayta ishga tushsa nolga qaytadi. Bepul rejada pul yechilmaydi. Pullik rejani yoqishdan oldin Google tomonidagi xarajat chegarasi yoki doimiy hisoblagich kerak (`OPEN_QUESTIONS.md`, 13).
 - Bepul rejada savollar ham Google mahsulotini yaxshilashga ishlatiladi. Sahifada "savolingiz Google xizmatiga yuboriladi, shaxsiy ma'lumot yozmang" deb yoziladi.

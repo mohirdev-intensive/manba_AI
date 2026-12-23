@@ -1,10 +1,53 @@
 # Deploy
 
-> Faza 5. Boshqa odam shu fayl bo'yicha loyihani noldan ishga tushira olishi kerak.
+> Boshqa odam shu fayl bo'yicha loyihani noldan ishga tushira olishi kerak. Render haqidagi faktlar 2026-12-24 da rasmiy hujjatdan tekshirildi.
 
-- **Jonli havola:**
-- **Hosting:**
-- **Kerakli environment o'zgaruvchilar:** (`.env.example` ga qarang, haqiqiy qiymatlarni yozmang)
+- **Jonli havola:** hali yo'q
+- **Hosting:** Render, bepul reja: 512 MB xotira, 15 daqiqa so'rovsiz qolsa uxlaydi, uyg'onishi taxminan 1 daqiqa
+- **Python:** `.python-version` faylidan olinadi (3.13)
 
-## Qadamlar
-1.
+## 1. Servis ochish
+Render'da **New → Web Service**, keyin `manba_AI` reposini tanlang.
+
+| Maydon | Qiymat |
+|---|---|
+| Name | `manba-ai` (band bo'lsa, boshqa nom) |
+| Region | Frankfurt (keyin o'zgartirib bo'lmaydi) |
+| Branch | `main` |
+| Language | Python 3 |
+| Build Command | `pip install -r requirements.txt` |
+| Start Command | `uvicorn app.main:app --host 0.0.0.0 --port $PORT --no-proxy-headers` |
+| Compute plan | Free |
+| Health Check Path (Advanced) | `/health` |
+
+**`--no-proxy-headers` ni olib tashlamang.** Usiz uvicorn Render'da foydalanuvchi o'zi yozgan `X-Forwarded-For` manziliga ishonadi va so'rovlar cheklovini aylanib o'tish mumkin bo'ladi.
+
+**Repo ro'yxatda ko'rinmasa:** u tashkilot hisobida turibdi va ruxsat kerak bo'lishi mumkin. "Public Git Repository" bo'limiga repo havolasini yozish mumkin, lekin unda avtomatik deploy ishlamaydi: har safar **Manual Deploy** bosiladi.
+
+## 2. Environment o'zgaruvchilari
+Qiymatlarni faqat Render sahifasiga yozing. Repoga, chatga yoki skrinshotga tushmasin.
+
+| Nomi | Nima yoziladi |
+|---|---|
+| `GEMINI_API_KEY` | Google AI Studio kaliti |
+| `ACCESS_CODE` | Kirish kodi: kamida 12 ta lotin harfi, raqam yoki belgi, yaxshisi tasodifiy 16 ta. Bo'sh yoki qisqa bo'lsa, server ataylab ishga tushmaydi |
+| `CLIENT_IP_HEADER` | `CF-Connecting-IP` (4-bo'limdagi sinovdan o'tishi kerak) |
+| `DAILY_BUDGET_USD` | Ixtiyoriy, bo'sh bo'lsa 0.30 |
+| `PUBLIC_ACCESS` | Hozir yozilmaydi. `true` saytni kodsiz hammaga ochadi, faqat pullik Gemini rejasida |
+
+## 3. Faqat testlar o'tganda deploy
+Servis **Settings → Auto-Deploy → After CI Checks Pass**. Shunda GitHub'dagi testlar yiqilsa, yangi versiya chiqmaydi.
+
+## 4. Har deploydan keyin tekshirish
+1. `https://<manzil>/health` `VERSION` faylidagi raqamni qaytaradi.
+2. Noto'g'ri kirish kodi o'tmaydi, to'g'ri kod bilan savolga manbali javob keladi.
+3. Sayt telefonda ochiladi.
+4. Birinchi deployda: har safar boshqa soxta IP yozilgan 11 ta so'rovning oxirgisi `429` bilan rad etiladi. O'tib ketsa, `CLIENT_IP_HEADER` noto'g'ri: uni bo'shating, shunda cheklov hammaga umumiy bo'ladi.
+
+## 5. Orqaga qaytarish (rollback)
+1. Render'da **Deploys** ro'yxatidan oxirgi yaxshi deployni topib, **Rollback** bosing.
+2. Bepul rejada build 7 kun saqlanadi. Undan eskisi uchun: `git revert <commit>`, keyin push.
+3. Rollback avtomatik deployni o'chiradi. Xato tuzatilgach, 3-bo'limdagi sozlamani qayta yoqing.
+4. Rollback environment o'zgaruvchilarini qaytarmaydi.
+
+Kalit sizib chiqsa, avval AI Studio'da eski kalitni o'chiring, keyin yangisini Render'ga yozing.

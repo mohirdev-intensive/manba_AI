@@ -56,7 +56,7 @@
 - [x] Savol Google xizmatiga ketishi haqida yozuv
 - [x] Tanlangan dizayn (5-namuna), savollar tarixi va kunlik statistika
 - [ ] Render'ga deploy, faqat testlar o'tganda; `docs/DEPLOY.md` va orqaga qaytarish
-- [ ] Ochiq endpointlarni alohida sessiyada tekshirish (independent review)
+- [x] Ochiq endpointlarni alohida sessiyada tekshirish (independent review)
 
 **Tayyor deb hisoblanadi:**
 - [ ] Jonli havola telefon va kompyuterda ishlaydi, `/health` versiyani qaytaradi

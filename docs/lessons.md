@@ -14,3 +14,5 @@ that prevents it next time. Newest first.
 - 2026-12-23 — The scoring rules would have passed an answer with the right number in the wrong language → Rule: read the passed answers too, not only the failed ones.
 - 2026-12-23 — A tariff line said only "1%" without saying it is a fee; the developer caught it in review → Rule: every clause must make sense when read alone.
 - 2026-12-24: The page followed the system dark theme although the developer had chosen a light design, so it looked changed without a request. Rule: do not add a look the developer has not seen and chosen.
+- 2026-12-24 — Render sets FORWARDED_ALLOW_IPS=*, so uvicorn believes an X-Forwarded-For address the visitor typed, which defeats the per-visitor limit → Rule: start with `--no-proxy-headers` and test the limit on the live site with forged addresses.
+- 2026-12-24 — Cutting retries from 3 to 2 made 2 of 40 questions fail when Google briefly returned 503 → Rule: retry quick failures, never repeat a timeout, and re-run the quality test after changing the client.

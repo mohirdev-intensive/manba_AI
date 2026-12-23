@@ -17,6 +17,8 @@ prompt yozilayotganda ishlatilmagan 10 savol bor: ulardagi birinchi natija **9/1
 
 Bitta savolga ikki usulning farqi (40 va 38) kichik, tasodif bo'lishi mumkin. RAG foydasi asosan narxda: taxminan 10 baravar arzon.
 
+**2026-12-24, himoya tuzatishlaridan keyin** (javob uzunligiga chek, qayta urinish qoidasi) shu savollar yana o'tkazildi: 40/40 va 10/10. Oradagi bitta o'lchovda 38/40 chiqdi: Google 2 marta vaqtincha javob bermadi (503), chunki qayta urinishlar kamaytirilgan edi. Bu `...-two-attempts.md` faylida. Demak, ko'rsatkich xizmat holatiga ham bog'liq.
+
 Ma'lum kamchilik: ba'zi javoblarda boshqa tildagi so'z aralashadi, masalan ruscha javobda "25 000 so'm".
 
 ## Birinchi o'lchov (2026-12-23, `gemini-3.5-flash-lite`, `answer-v1`)
