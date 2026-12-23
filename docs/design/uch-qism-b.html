@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Namuna B: hamma manba yonma-yon</title>
+<style>
+:root {
+  color-scheme: light; /* the default whatever the system theme; the visitor may switch */
+  --page: #ffffff;
+  --ink: #1f2a37;
+  --soft: #4c5c6b;
+  --line: #d3dce4;
+  --navy: #15324b;
+  --on-navy: #d5e2ec;
+  --navy-soft: #a9c0d2;
+  --navy-line: #315069;
+  --accent: #15324b;
+  --on-accent: #ffffff;
+  --quote: #eaf1f6;
+  --mark: #ffe9a8;
+  --good: #1d6b3c;
+  --warn: #8a4300;
+  --bad: #a4262c;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #12181e;
+  --ink: #e5ebf0;
+  --soft: #a7b5c1;
+  --line: #34414d;
+  --navy: #0c2234;
+  --accent: #9cc9ea;
+  --on-accent: #0c2234;
+  --quote: #1b2731;
+  --mark: #4d4115;
+  --good: #86d3a0;
+  --warn: #f0b072;
+  --bad: #ff9a9a;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { display: grid; grid-template-columns: 17rem minmax(0, 1fr) var(--source); height: 100dvh; margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.55 "Segoe UI", system-ui, Roboto, sans-serif; overflow-wrap: anywhere; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; } ul, ol { list-style: none; }
+h2 { font-size: 1.05rem; }
+button { min-height: 2.75rem; padding: .5rem 1.1rem; border: 1px solid var(--accent); border-radius: 4px; background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 600; cursor: pointer; }
+button:hover { filter: brightness(1.15); } button:disabled { opacity: .5; cursor: not-allowed; }
+button.quiet { background: transparent; color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.hint { color: var(--soft); font-size: .88rem; }
+
+/* Left: documents */
+.side { display: flex; flex-direction: column; min-height: 0; background: var(--navy); color: var(--on-navy); }
+.side :focus-visible { outline-color: #fff; outline-offset: -3px; }
+.brand { display: flex; align-items: center; gap: .6rem; padding: 1.25rem 1.25rem 1rem; color: #fff; font-size: 1.3rem; }
+.upload { margin: 0 1.25rem 1rem; border-color: #fff; background: #fff; color: #15324b; }
+.sets { display: flex; margin: 0 1.25rem .5rem; border-bottom: 1px solid var(--navy-line); }
+.sets button { flex: 1; padding: .4rem .2rem; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: var(--navy-soft); font-size: .92rem; }
+.sets [aria-pressed="true"] { border-color: #fff; color: #fff; }
+.docs { flex: 1; min-height: 0; overflow-y: auto; }
+.docs li { padding: .55rem 1.25rem; font-size: .94rem; line-height: 1.35; }
+.docs small { display: block; color: var(--navy-soft); font-size: .84rem; }
+.docs .bad small { color: #ffb4a8; }
+.docs .cited { background: #fff; color: #15324b; font-weight: 600; } .docs .cited small { color: #4c5c6b; font-weight: 400; }
+.to-history { margin: 1rem 1.25rem 1.25rem; padding: .6rem; border: 1px solid var(--navy-soft); border-radius: 4px; color: #fff; font-weight: 600; text-align: center; text-decoration: none; }
+.toggle { display: none; }
+
+/* Middle: chat */
+main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .8rem 1.75rem; border-bottom: 1px solid var(--line); }
+.theme { flex: none; width: 2.75rem; padding: 0; border-color: var(--line); background: none; color: var(--accent); font-size: 1.15rem; }
+.chat { flex: 1; min-height: 0; overflow-y: auto; padding: 1.5rem 1.75rem; }
+.turn { max-width: 44rem; margin: 0 auto 2rem; }
+.asked { width: fit-content; max-width: 85%; margin: 0 0 .8rem auto; padding: .6rem 1rem; border: 1px solid var(--line); border-radius: 6px; }
+.answer-box { padding: 1rem 1.2rem 1.1rem; border-radius: 6px; background: var(--quote); }
+.status { font-weight: 700; color: var(--good); } .conflict { color: var(--warn); } .not_found { color: var(--soft); }
+.answer { font-size: 1.22rem; font-weight: 600; line-height: 1.45; } .conflict + .answer, .not_found + .answer { font-size: 1.05rem; font-weight: 400; }
+.ask { padding: .9rem 1.75rem 1rem; border-top: 1px solid var(--line); }
+.ask > * { max-width: 44rem; margin-inline: auto; } .ask label { display: block; margin-bottom: .4rem; font-weight: 600; }
+.row { display: flex; gap: .75rem; } textarea { flex: 1; min-width: 0; padding: .65rem .85rem; border: 3px solid var(--accent); border-radius: 6px; background: var(--page); color: inherit; font: inherit; resize: none; }
+.ask .hint { margin-top: .4rem; }
+
+/* Right: source */
+.source { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-left: 1px solid var(--line); }
+mark { background: var(--mark); color: inherit; padding: .1em .05em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* Upload window */
+dialog { width: min(32rem, calc(100vw - 1.5rem)); padding: 1.4rem; border: 1px solid var(--line); border-radius: 8px; background: var(--page); color: inherit; }
+dialog::backdrop { background: rgb(8 20 32 / .6); }
+dialog p, dialog label { margin-top: .9rem; } dialog label { display: flex; gap: .6rem; } dialog input[type=checkbox] { flex: none; width: 1.3rem; height: 1.3rem; accent-color: var(--accent); }
+dialog input[type=file] { width: 100%; font: inherit; } dialog .warn { padding: .8rem 1rem; border-radius: 6px; background: var(--quote); }
+dialog .row { justify-content: flex-end; margin-top: 1.2rem; }
+
+@media (max-width: 52rem) {
+  body { display: flex; flex-direction: column; height: auto; min-height: 100dvh; }
+  .side { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; padding: .9rem 1.1rem; }
+  .brand { padding: 0; grid-column: 1 / -1; }
+  .upload, .toggle { display: block; margin: 0; padding: .5rem; } .toggle { border-color: var(--navy-soft); background: none; color: #fff; }
+  .sets, .docs, .to-history { display: none; grid-column: 1 / -1; margin: 0; }
+  .side.open .sets { display: flex; } .side.open .docs, .side.open .to-history { display: block; }
+  .docs li { padding-inline: .5rem; }
+  main { flex: 1; } .head { padding: .6rem 1.1rem; } .chat { overflow: visible; padding: 1.25rem 1.1rem; }
+  .ask { position: sticky; bottom: 0; padding: .7rem 1.1rem; background: var(--page); } .ask label { display: none; }
+}
+
+/* B: all sources of the answer side by side */
+:root { --source: 22rem; }
+.source { overflow-y: auto; padding: 1.1rem 1.25rem; }
+.source > .hint { margin-bottom: .5rem; }
+.item { padding: 1rem 0 1.1rem; border-top: 1px solid var(--line); }
+.item h3 { font-size: 1rem; } .item .place { color: var(--soft); font-size: .9rem; }
+.item blockquote { margin: .6rem 0 0; font-size: .97rem; }
+.item button { min-height: 2.5rem; padding: .3rem 0; border: 0; background: none; color: var(--accent); font-size: .92rem; font-weight: 400; text-decoration: underline; text-underline-offset: .25em; }
+.show { margin-top: .7rem; min-height: 2.5rem; padding: .3rem .8rem; background: var(--page); color: var(--accent); font-size: .92rem; font-weight: 400; }
+.show[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.inline { display: none; }
+@media (max-width: 52rem) {
+  .source, .show { display: none; }
+  .inline { display: block; margin-top: .5rem; } .inline summary { padding: .6rem 0; color: var(--accent); font-weight: 600; cursor: pointer; }
+}
+@media (min-width: 52.01rem) and (max-width: 72rem) {
+  body { grid-template-columns: 13rem minmax(0, 1fr) 16rem; }
+  .chat, .head, .ask { padding-inline: 1rem; } .paper { margin: .8rem; padding: 1rem; }
+}
+</style>
+</head>
+<body>
+<aside class="side" id="side">
+  <h1 class="brand"><img src="../../app/static/icon.svg" alt="" width="30" height="30"> manba_AI</h1>
+  <button class="upload" id="upload" type="button">+ Hujjat yuklash</button>
+  <button class="toggle" id="toggle" type="button" aria-expanded="false">Hujjatlar</button>
+  <div class="sets"><button type="button" data-set="mine" aria-pressed="true">Mening</button><button type="button" data-set="bank" aria-pressed="false">Namuna Bank</button></div>
+  <ul class="docs" id="docs"></ul>
+  <a class="to-history" href="#">Savollar tarixi</a>
+</aside>
+<main>
+  <div class="head"><p id="scope" class="hint"></p><button class="theme" id="theme" type="button" aria-label="Yorug' yoki qorong'i rejim">☾</button></div>
+  <div class="chat" id="chat" tabindex="0"></div>
+  <form class="ask" id="ask">
+    <label for="q">Savolingizni yozing, o'zbekcha yoki ruscha</label>
+    <div class="row"><textarea id="q" rows="1" aria-label="Savol" placeholder="Savolingizni yozing"></textarea><button type="submit">Yuborish</button></div>
+    <p class="hint">Har savol alohida tushuniladi. Shaxsiy ma'lumot yozmang.</p>
+  </form>
+</main>
+<aside class="source" aria-label="Manbalar">
+  <h2>Manbalar</h2><p class="hint" id="s-for"></p><div id="items"></div>
+</aside>
+<dialog id="window" aria-labelledby="w-title"><form method="dialog">
+  <h2 id="w-title">Hujjat yuklash</h2>
+  <p class="hint">PDF, Word (.docx) yoki matn (.txt). 5 tagacha fayl, har biri 10 MB gacha. Skaner qilingan rasm o'qilmaydi.</p>
+  <p><input type="file" id="file" accept=".pdf,.docx,.txt" aria-label="Fayl tanlash"></p>
+  <p class="warn"><strong>Hujjat matni Google xizmatiga yuboriladi.</strong> Maxfiy yoki shaxsiy ma'lumotli hujjat yuklamang. Fayl ko'pi bilan 24 soatda o'chadi, uni faqat siz ko'rasiz.</p>
+  <label><input type="checkbox" id="agree"> Tushundim, hujjat matni yuborilishiga roziman</label>
+  <div class="row"><button class="quiet" value="cancel">Bekor qilish</button><button id="send" value="send" disabled>Yuklash</button></div>
+</form></dialog>
+<script>
+// Design sample with fictional data. Nothing is sent anywhere.
+const $ = id => document.getElementById(id);
+const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+const docs = {
+  mine: [["Ijara shartnomasi.pdf", "Tayyor, 8 sahifa"], ["Bino qoidalari.docx", "Tayyor, 6 bo'lim"], ["Kommunal to'lovlar.pdf", "O'qilmoqda, 60%"], ["Eski ariza.pdf", "Xato: matn topilmadi, skaner bo'lishi mumkin", "bad"]],
+  bank: [["Debet kartadan foydalanish qoidalari", "Tayyor"], ["Jismoniy shaxslar uchun tariflar", "Tayyor"], ["Omonat turlari va foiz stavkalari", "Tayyor"]],
+};
+const S = {
+  pay: { doc: "Ijara shartnomasi.pdf", place: "4-sahifa", title: "3. To'lov tartibi", before: "3.1. Oylik ijara haqi 3 000 000 so'm. Kommunal to'lovlar bu summaga kirmaydi.", hit: "3.2. Ijarachi ijara haqini har oyning 5-sanasigacha bank orqali to'laydi.", after: "3.3. Ijara haqi shartnoma muddati ichida bir tomonlama o'zgartirilmaydi." },
+  quiet1: { doc: "Ijara shartnomasi.pdf", place: "6-sahifa", title: "5. Tomonlarning majburiyatlari", before: "5.3. Ijarachi xonadonni toza saqlaydi.", hit: "5.4. Ta'mirlash ishlari soat 20:00 gacha olib boriladi.", after: "5.5. Yirik ta'mir uchun ijaraga beruvchining yozma roziligi kerak." },
+  quiet2: { doc: "Bino qoidalari.docx", place: "\"Tinchlik vaqti\" bo'limi", title: "Tinchlik vaqti", before: "Qoidalar binodagi hamma xonadonlarga tegishli.", hit: "Shovqinli ta'mirlash ishlariga soat 18:00 gacha ruxsat beriladi.", after: "Dam olish kunlari shovqinli ishlar olib borilmaydi." },
+};
+const turns = [
+  { q: "Ijara haqini qachongacha to'lash kerak?", status: "answered", label: "Hujjatdan topildi", a: "Har oyning 5-sanasigacha, bank orqali.", src: [S.pay] },
+  { q: "Uy hayvoni boqish mumkinmi?", status: "not_found", label: "Topilmadi", a: "Hujjatlarda bu savolga javob topilmadi.", src: [] },
+  { q: "Ta'mirlash ishlarini soat nechagacha qilsa bo'ladi?", status: "conflict", label: "Hujjatlar bir-biriga zid", a: "Ijara shartnomasida soat 20:00 gacha, bino qoidalarida esa 18:00 gacha deyilgan.", src: [S.quiet1, S.quiet2] },
+];
+let set = "mine", cited = [];
+function drawDocs() {
+  $("docs").replaceChildren(...docs[set].map(([name, state, cls]) => {
+    const li = make("li", [cls, cited.includes(name) && "cited"].filter(Boolean).join(" "), name); li.append(make("small", "", state)); return li;
+  }));
+  document.querySelectorAll("[data-set]").forEach(b => b.setAttribute("aria-pressed", b.dataset.set === set));
+  $("toggle").textContent = `Hujjatlar (${docs[set].length})`;
+  $("scope").textContent = set === "mine" ? "Javoblar faqat siz yuklagan hujjatlardan olinadi" : "Javoblar Namuna Bank hujjatlaridan olinadi (o'ylab topilgan bank)";
+}
+function drawChat() {
+  $("chat").replaceChildren(...turns.map(t => {
+    const turn = make("section", "turn"), box = make("div", "answer-box");
+    box.append(make("p", "status " + t.status, t.label), make("p", "answer", t.a));
+    turn.append(make("p", "asked", t.q), box);
+    if (t.src.length) sourceButtons(t, box, turn);
+    return turn;
+  }));
+}
+
+function item(s) {
+  const box = make("article", "item"), quote = make("blockquote"), before = make("p", "", s.before), after = make("p", "", s.after), more = make("button", "", "Atrofidagi matnni ko'rsatish");
+  before.hidden = after.hidden = true; more.type = "button";
+  const hit = make("p"); hit.append(make("mark", "", s.hit)); quote.append(before, hit, after);
+  more.onclick = () => { before.hidden = after.hidden = !before.hidden; more.textContent = before.hidden ? "Atrofidagi matnni ko'rsatish" : "Faqat kerakli joyni ko'rsatish"; };
+  box.append(make("h3", "", s.doc), make("p", "place", s.place), quote, more); return box;
+}
+function sourceButtons(t, box, turn) {
+  const b = make("button", "show", `Manbalar: ${t.src.length} ta`); b.type = "button"; b.turn = t; b.onclick = () => openTurn(t); box.append(b);
+  const d = make("details", "inline"); d.append(make("summary", "", `Manbalar: ${t.src.length} ta`), ...t.src.map(item)); turn.append(d);
+}
+function openTurn(t) {
+  $("s-for").textContent = t.q; $("items").replaceChildren(...t.src.map(item));
+  document.querySelectorAll(".show").forEach(b => b.setAttribute("aria-pressed", b.turn === t));
+  cited = t.src.map(s => s.doc); drawDocs();
+}
+function start() { openTurn(turns[2]); }
+
+document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { set = b.dataset.set; drawDocs(); });
+$("toggle").onclick = () => $("toggle").setAttribute("aria-expanded", $("side").classList.toggle("open"));
+$("theme").onclick = () => { const r = document.documentElement, dark = r.dataset.theme !== "dark"; r.dataset.theme = dark ? "dark" : "light"; $("theme").textContent = dark ? "☀" : "☾"; };
+$("upload").onclick = () => $("window").showModal();
+const ready = () => $("send").disabled = !($("agree").checked && $("file").files.length);
+$("agree").onchange = $("file").onchange = ready;
+$("window").onclose = () => {
+  if ($("window").returnValue === "send" && $("file").files[0]) {
+    const row = [$("file").files[0].name, "O'qilmoqda, 10%"]; docs.mine.unshift(row); set = "mine"; drawDocs();
+    setTimeout(() => { row[1] = "Tayyor (namuna)"; drawDocs(); }, 1800);
+  }
+  $("window").querySelector("form").reset(); $("window").returnValue = ""; ready();
+};
+$("ask").onsubmit = e => { e.preventDefault(); const q = $("q").value.trim(); if (!q) return;
+  turns.push({ q, status: "not_found", label: "Bu faqat namuna", a: "Haqiqiy javob dizayn tanlangach ishlaydi.", src: [] }); $("q").value = ""; drawChat(); $("chat").lastChild.scrollIntoView(); };
+drawChat(); start(); drawDocs();
+const last = $("chat").lastChild; if (innerWidth > 832) last.scrollIntoView();
+</script>
+</body>
+</html>
