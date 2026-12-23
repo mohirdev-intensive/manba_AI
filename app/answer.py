@@ -44,6 +44,12 @@ class Answer:
 
 def answer_question(question: str, index: PassageIndex, model: Model, instructions: str) -> Answer:
     retrieved = index.search(question, model.embed_query(question))
+    return answer_from_passages(question, retrieved, model, instructions)
+
+
+def answer_from_passages(
+    question: str, retrieved: list[Passage], model: Model, instructions: str
+) -> Answer:
     reply, usage = model.generate_json(instructions, _content(question, retrieved), SCHEMA)
     status, text, sources = _checked(question, reply, retrieved)
     return Answer(status, text, sources, retrieved, usage)

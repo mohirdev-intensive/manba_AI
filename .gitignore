@@ -35,3 +35,4 @@ mlruns/
 wandb/
 kaggle.json
 .streamlit/secrets.toml
+/eval/.cache/
