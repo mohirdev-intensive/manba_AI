@@ -2,7 +2,7 @@
 
 > Boshqa odam shu fayl bo'yicha loyihani noldan ishga tushira olishi kerak. Render haqidagi faktlar 2026-12-24 da rasmiy hujjatdan tekshirildi.
 
-- **Jonli havola:** hali yo'q
+- **Jonli havola:** https://manba-ai.onrender.com (sinovda)
 - **Hosting:** Render, bepul reja: 512 MB xotira, 15 daqiqa so'rovsiz qolsa uxlaydi, uyg'onishi taxminan 1 daqiqa
 - **Python:** `.python-version` faylidan olinadi (3.13)
 
@@ -43,6 +43,9 @@ Servis **Settings → Auto-Deploy → After CI Checks Pass**. Shunda GitHub'dagi
 2. Noto'g'ri kirish kodi o'tmaydi, to'g'ri kod bilan savolga manbali javob keladi.
 3. Sayt telefonda ochiladi.
 4. Birinchi deployda: har safar boshqa soxta IP yozilgan 11 ta so'rovning oxirgisi `429` bilan rad etiladi. O'tib ketsa, `CLIENT_IP_HEADER` noto'g'ri: uni bo'shating, shunda cheklov hammaga umumiy bo'ladi.
+
+Tez tekshiruv: `https://<manzil>/api/collection` da `"code_required":true` bo'lishi kerak. `false` bo'lsa, `ACCESS_CODE` yetib bormagan yoki eski commit ishlab turibdi.
+2026-12-24 dagi sinov: Cloudflare soxta `CF-Connecting-IP` yozilgan so'rovni o'zi `403` bilan rad etadi, shuning uchun shu header tanlandi.
 
 ## 5. Orqaga qaytarish (rollback)
 1. Render'da **Deploys** ro'yxatidan oxirgi yaxshi deployni topib, **Rollback** bosing.
