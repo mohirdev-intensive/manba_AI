@@ -6,7 +6,7 @@ Tahrir: 7 · Kuchga kirgan sana: 2026-11-15
 
 1-bo'lim. Kreditlar
 1.1. Kredit arizasini ko'rib chiqish: bepul.
-1.2. Iste'mol kreditini muddatidan oldin to'liq to'lash: qolgan asosiy qarzning 1%.
+1.2. Iste'mol kreditini muddatidan oldin to'liq to'lagan mijozdan olinadigan jarima: qolgan asosiy qarzning 1%.
 1.3. Kredit yopilgani haqida ma'lumotnoma: bepul.
 
 2-bo'lim. Kartalar
