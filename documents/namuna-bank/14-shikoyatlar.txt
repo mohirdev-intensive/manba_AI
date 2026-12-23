@@ -1,0 +1,18 @@
+NAMUNA HUJJAT. "Namuna Bank" o'ylab topilgan bank. Bu hujjat haqiqiy emas, faqat sinov uchun yozilgan.
+
+NAMUNA BANK
+MIJOZLAR SHIKOYATLARI BILAN ISHLASH TARTIBI
+Tahrir: 3 · Kuchga kirgan sana: 2026-06-15
+
+1-bo'lim. Qabul qilish
+1.1. Shikoyat telefon, ilova yoki filial orqali qabul qilinadi.
+1.2. Har shikoyatga raqam beriladi va u mijozga SMS bilan yuboriladi.
+1.3. Operator shikoyatni qabul qilishni rad eta olmaydi.
+
+2-bo'lim. Javob muddati
+2.1. Oddiy shikoyatga 5 ish kunida javob beriladi.
+2.2. Qo'shimcha tekshiruv kerak bo'lsa, muddat 15 ish kunigacha uzaytiriladi va mijozga xabar beriladi.
+
+3-bo'lim. Norozilik
+3.1. Mijoz javobdan norozi bo'lsa, 30 kun ichida qayta ko'rib chiqishni so'raydi.
+3.2. Qayta ko'rib chiqishni birinchi javobni bergan xodim emas, boshqa xodim bajaradi.

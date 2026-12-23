@@ -1,0 +1,19 @@
+NAMUNA HUJJAT. "Namuna Bank" o'ylab topilgan bank. Bu hujjat haqiqiy emas, faqat sinov uchun yozilgan.
+
+NAMUNA BANK
+MOBIL ILOVADAN FOYDALANISH QOIDALARI
+Tahrir: 8 · Kuchga kirgan sana: 2026-11-10
+
+1-bo'lim. Kirish
+1.1. Ilovaga telefon raqami va SMS orqali kelgan bir martalik kod bilan kiriladi.
+1.2. Bir martalik kod 2 daqiqa amal qiladi.
+1.3. Kod 5 marta noto'g'ri kiritilsa, kirish 1 soatga yopiladi.
+
+2-bo'lim. Telefon almashtirilganda
+2.1. Yangi telefonda qayta kirilganda eski telefondagi sessiya avtomatik yopiladi.
+2.2. Yangi telefondan kirilgandan keyin birinchi 24 soatda o'tkazmalar 2 000 000 so'm bilan cheklanadi.
+2.3. Telefon raqami o'zgarsa, mijoz uni filialda, shaxsni tasdiqlovchi hujjat bilan yangilaydi. Aloqa markazi raqamni o'zgartirmaydi.
+
+3-bo'lim. Xavfsizlik
+3.1. Bir martalik kodni hech kimga, bank xodimiga ham aytish mumkin emas.
+3.2. Telefon yo'qolsa, mijoz aloqa markaziga qo'ng'iroq qilib, ilovaga kirishni yopadi.

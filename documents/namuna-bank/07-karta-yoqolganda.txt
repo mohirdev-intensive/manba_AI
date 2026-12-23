@@ -1,0 +1,19 @@
+NAMUNA HUJJAT. "Namuna Bank" o'ylab topilgan bank. Bu hujjat haqiqiy emas, faqat sinov uchun yozilgan.
+
+NAMUNA BANK
+KARTA YO'QOLGANDA YOKI O'G'IRLANGANDA ISHLASH TARTIBI
+Tahrir: 3 · Kuchga kirgan sana: 2026-11-01
+
+1-bo'lim. Birinchi qadamlar
+1.1. Mijoz birinchi navbatda kartani darhol bloklaydi: ilovada yoki aloqa markaziga qo'ng'iroq qilib.
+1.2. Operator mijozni tekshiradi va kartani suhbat davomida bloklaydi.
+1.3. Operator oxirgi 5 ta operatsiyani mijoz bilan tekshiradi.
+
+2-bo'lim. Shubhali operatsiyalar
+2.1. Mijoz o'zi qilmagan operatsiyani ko'rsa, 3 kun ichida e'tiroz arizasini beradi.
+2.2. E'tiroz 15 ish kunida ko'rib chiqiladi.
+2.3. Karta bloklangandan keyin o'tgan operatsiyalar uchun bank javob beradi.
+
+3-bo'lim. Yangi karta
+3.1. Yo'qolgan karta o'rniga yangisi 3 ish kunida beriladi.
+3.2. Topilgan eski kartani blokdan chiqarib bo'lmaydi, uni filialga topshirish kerak.

@@ -1,0 +1,24 @@
+NAMUNA HUJJAT. "Namuna Bank" o'ylab topilgan bank. Bu hujjat haqiqiy emas, faqat sinov uchun yozilgan.
+
+NAMUNA BANK
+DEBET KARTADAN FOYDALANISH QOIDALARI
+Tahrir: 5 · Kuchga kirgan sana: 2026-09-10
+
+1-bo'lim. Kartani olish
+1.1. Debet karta 16 yoshdan beriladi. 16–18 yoshdagi mijozga ota-onasining yozma roziligi kerak.
+1.2. Karta ariza berilgan kundan boshlab 3 ish kunida tayyor bo'ladi.
+1.3. Karta 5 yil amal qiladi.
+1.4. Tayyor karta filialda 60 kun saqlanadi, keyin yo'q qilinadi.
+
+2-bo'lim. PIN-kod
+2.1. PIN-kodni mijoz ilovada o'zi o'rnatadi.
+2.2. PIN-kod 3 marta noto'g'ri kiritilsa, karta 24 soatga bloklanadi.
+2.3. PIN-kodni bank xodimi hech qachon so'ramaydi.
+
+3-bo'lim. Limitlar
+3.1. Bankomatdan bir kunda 10 000 000 so'mgacha naqd pul olish mumkin.
+3.2. Internetdagi to'lovlar limitini mijoz ilovada o'zi o'zgartiradi.
+
+4-bo'lim. Almashtirish
+4.1. Muddati tugagan karta bepul almashtiriladi.
+4.2. Yo'qolgan karta o'rniga yangisi 5 ish kunida beriladi.

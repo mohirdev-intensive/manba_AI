@@ -1,0 +1,19 @@
+NAMUNA HUJJAT. "Namuna Bank" o'ylab topilgan bank. Bu hujjat haqiqiy emas, faqat sinov uchun yozilgan.
+
+NAMUNA BANK
+MAMLAKAT ICHIDAGI PUL O'TKAZMALARI
+Tahrir: 5 · Kuchga kirgan sana: 2026-10-10
+
+1-bo'lim. O'tkazma muddati
+1.1. Bank ichidagi o'tkazma darhol tushadi.
+1.2. Boshqa bank kartasiga o'tkazma odatda bir necha daqiqada, ko'pi bilan 1 ish kunida tushadi.
+1.3. Hisob raqami bo'yicha o'tkazma soat 16:00 gacha yuborilsa, shu ish kunida, keyin yuborilsa, keyingi ish kunida bajariladi.
+
+2-bo'lim. Xato o'tkazma
+2.1. Bajarilgan o'tkazmani bank o'zi qaytara olmaydi, qabul qiluvchining roziligi kerak.
+2.2. Mijoz xato o'tkazma haqida ariza beradi. Bank 1 ish kunida qabul qiluvchiga so'rov yuboradi.
+2.3. Qabul qiluvchi rozi bo'lmasa, mijoz sudga murojaat qilishi mumkin.
+2.4. Operator mijozga qabul qiluvchining telefon raqami yoki manzilini aytmaydi.
+
+3-bo'lim. Rad etilgan o'tkazma
+3.1. O'tkazma bajarilmay, pul yechilgan bo'lsa, u 3 ish kuni ichida avtomatik qaytadi.

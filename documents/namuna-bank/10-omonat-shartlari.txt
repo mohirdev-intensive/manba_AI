@@ -1,0 +1,22 @@
+NAMUNA HUJJAT. "Namuna Bank" o'ylab topilgan bank. Bu hujjat haqiqiy emas, faqat sinov uchun yozilgan.
+
+NAMUNA BANK
+OMONAT TURLARI VA FOIZ STAVKALARI
+Tahrir: 9 · Kuchga kirgan sana: 2026-12-01
+
+1-bo'lim. "Jamg'arma" omonati
+1.1. Muddati 12 oy, stavkasi yillik 20 foiz.
+1.2. Eng kam summa 1 000 000 so'm.
+1.3. Omonatni birinchi 6 oy davomida to'ldirish mumkin.
+
+2-bo'lim. "Qisqa" omonati
+2.1. Muddati 3 oy, stavkasi yillik 16 foiz.
+2.2. Eng kam summa 500 000 so'm.
+2.3. Omonatni to'ldirib bo'lmaydi.
+
+3-bo'lim. "Dollar" omonati
+3.1. Muddati 12 oy, stavkasi yillik 4 foiz.
+3.2. Eng kam summa 100 AQSh dollari.
+
+4-bo'lim. Muddatidan oldin yopish
+4.1. Omonat muddatidan oldin yopilsa, foizlar yillik 2 foiz stavka bilan qayta hisoblanib to'lanadi.

@@ -1,0 +1,18 @@
+NAMUNA HUJJAT. "Namuna Bank" o'ylab topilgan bank. Bu hujjat haqiqiy emas, faqat sinov uchun yozilgan.
+
+NAMUNA BANK
+TELEFONDA MIJOZ SHAXSINI TEKSHIRISH TARTIBI
+Tahrir: 6 · Kuchga kirgan sana: 2026-10-05
+
+1-bo'lim. Tekshirish
+1.1. Hisob yoki karta haqida ma'lumot berishdan oldin operator mijozni tekshiradi.
+1.2. Mijoz to'liq ismi, tug'ilgan sanasi va kod so'zini aytadi.
+1.3. Uchta ma'lumotdan bittasi ham mos kelmasa, hisob haqida ma'lumot berilmaydi, mijoz filialga yo'naltiriladi.
+1.4. Kartani bloklash uchun kod so'zi shart emas: to'liq ism va tug'ilgan sana yetadi.
+
+2-bo'lim. Taqiqlar
+2.1. Operator karta raqamini to'liq, PIN-kodni, CVV kodni va SMS kodni so'ramaydi.
+2.2. Uchinchi shaxsga, turmush o'rtog'iga ham, hisob haqida ma'lumot berilmaydi. Notarial ishonchnoma bo'lsa, u filialda ko'rib chiqiladi.
+
+3-bo'lim. Kod so'zi
+3.1. Unutilgan kod so'zi ilovada yoki filialda yangilanadi.
