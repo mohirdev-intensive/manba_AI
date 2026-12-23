@@ -33,6 +33,7 @@ Qiymatlarni faqat Render sahifasiga yozing. Repoga, chatga yoki skrinshotga tush
 | `ACCESS_CODE` | Kirish kodi: kamida 12 ta lotin harfi, raqam yoki belgi, yaxshisi tasodifiy 16 ta. Bo'sh yoki qisqa bo'lsa, server ataylab ishga tushmaydi |
 | `CLIENT_IP_HEADER` | `CF-Connecting-IP` (4-bo'limdagi sinovdan o'tishi kerak) |
 | `DAILY_BUDGET_USD` | Ixtiyoriy, bo'sh bo'lsa 0.30 |
+| `UPLOADS` | Hozir yozilmaydi. `paid` hujjat yuklashni yoqadi, **faqat pullik Gemini rejasi yoqilgandan keyin** |
 | `PUBLIC_ACCESS` | Hozir yozilmaydi. `true` saytni kodsiz hammaga ochadi, faqat pullik Gemini rejasida |
 
 ## 3. Faqat testlar o'tganda deploy

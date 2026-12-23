@@ -4,6 +4,13 @@ Every decision someone could question later: a library, database, architecture,
 hosting, data format, or an approach tried and rejected. Newest first.
 Never edit an old entry: add a new one that supersedes it and say so.
 
+## 2026-12-24 — Uploaded files are read in a separate process and kept only in memory
+Why: a PDF or Word file from a stranger can be broken or hostile. The reader is a second Python process with a time limit, a memory limit (on the server's Linux) and no access to the API key, so a bad file cannot stop the site. The original file is thrown away; its text and vectors live in memory for at most 24 hours. The owner is known by a random secret in a cookie that scripts cannot read.
+Limits: 5 files, 10 MB each, about 30 pages each, because the free Gemini tier embeds 100 texts a minute. Private documents never enter the public statistics.
+The live site refuses files until `UPLOADS=paid` is set; on the developer's computer uploads work for invented files only.
+Rejected: PyMuPDF (AGPL licence), a form parser for uploads (one more package, the file is simply the request body), saving files on disk.
+Revisit when: the paid tier is on (longer files), or files must survive a restart (then a database is needed).
+
 ## 2026-12-24 — The source pane opens only on demand
 Why: asked by the developer after trying the page. The chat gets the full width by default; "Manbalar" opens the third part and an arrow at its top closes it. A new question closes it too, so it never shows the sources of an older answer. Supersedes "the source stays visible next to the answer" in "Three-part page".
 Rejected: a pane that is always open (empty most of the time).

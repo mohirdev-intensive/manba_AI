@@ -132,3 +132,11 @@
 - **Muqobil:** Word'ni avval PDF ga aylantirish. Buning uchun serverga og'ir dastur kerak, bepul 512 MB xotiraga to'g'ri kelmasligi mumkin.
 - **Tekshiruv savoli:** Bir Word fayl sizda 10 sahifa, boshqa kompyuterda 11 sahifa chiqdi. Nega?
 - **Holat:** needs review
+
+## 2026-12-24 — Begona faylni xavfsiz o'qish
+- **Faza / stage:** 4 / 4-bosqich
+- **Qaror / vaziyat:** Yuklangan fayl asosiy serverda emas, alohida jarayonda (process) o'qiladi. Unga 30 soniya beriladi, API kalit berilmaydi.
+- **Nega:** Kichik Word fayl ochilganda gigabaytlarga aylanishi ("zip bomb") yoki buzuq PDF dasturni qotirib qo'yishi mumkin. Alohida jarayon yiqilsa, sayt ishlayveradi.
+- **Muqobil:** Faylni to'g'ridan-to'g'ri serverda o'qish. Kod qisqaroq, lekin bitta yomon fayl hammaga saytni to'xtatadi.
+- **Tekshiruv savoli:** Fayl nomi "shartnoma.pdf" bo'lsa, uning haqiqatan PDF ekaniga ishonsa bo'ladimi? Nega?
+- **Holat:** needs review

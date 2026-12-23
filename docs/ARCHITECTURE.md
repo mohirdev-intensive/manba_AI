@@ -45,10 +45,11 @@ flowchart LR
 
 Tekshiruv manba haqiqatan mavjudligini kafolatlaydi, lekin javob unga to'liq mosligini emas. Moslik 40 savolli testda o'lchanadi.
 
-### Hujjat yuklash (faqat pullik Gemini rejasida yoqiladi)
-1. Foydalanuvchi ogohlantirishni o'qib, rozilik beradi.
-2. Server turi, soni (5 tagacha) va hajmini (10 MB gacha) tekshiradi, matnni oladi (`pypdf`, `python-docx`). Asl fayl saqlanmaydi.
-3. Matn band, topilmasa sarlavha va xatboshi bo'yicha bo'linadi; embeddinglar xotirada turadi.
+### Hujjat yuklash (jonli saytda faqat pullik Gemini rejasida, `UPLOADS=paid`)
+1. Foydalanuvchi ogohlantirishni o'qib, rozilik beradi. Rozilikni server ham tekshiradi.
+2. Server turi, soni (5 tagacha) va hajmini (10 MB gacha) tekshiradi, matnni alohida jarayonda oladi (`app/extract.py`: `pypdf`, `python-docx`; vaqt va xotira chegarasi bor, API kalit berilmaydi). Asl fayl saqlanmaydi.
+3. Matn raqamli band, topilmasa sahifa, sarlavha yoki xatboshi bo'yicha bo'linadi (`app/uploads.py`); embeddinglar xotirada turadi. PDF manbasida sahifa, Word'da bo'lim nomi ko'rsatiladi. Savol faqat tanlangan to'plamdan qidiriladi.
+   Egasi tasodifiy kalitli cookie bilan aniqlanadi (`HttpOnly`, `SameSite=Strict`).
 4. 24 soatdan keyin o'chadi. Bepul Render uxlasa yoki qayta ishga tushsa, **undan oldin ham o'chadi**: sahifada shu yoziladi.
 
 ### Sifat testi

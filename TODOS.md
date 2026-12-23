@@ -1,6 +1,6 @@
 ## Now
 Phase 4: Stage 3 (0.3.0) is finished; the site is live at https://manba-ai.onrender.com. Deadline: 2026-12-27.
-Next step: Stage 4 (0.4.0), document upload and the three-part page. The three-part page (sample B) works locally with the Namuna Bank documents; reading PDF and Word files is next.
+Next step: Stage 4 (0.4.0), document upload and the three-part page. The page and uploads (PDF, Word, text) work locally with invented files; next: independent review, large files on the small server, quality test again.
 
 ## Open
 - [ ] Developer: check the 10 fresh questions in eval/holdout.json

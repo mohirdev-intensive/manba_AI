@@ -70,18 +70,18 @@
 **Vazifalar:**
 - [x] Dizayn: `docs/design` da 2 ta namuna, dasturchi B ni tanladi (24-dekabr)
 - [x] Uch qismli sahifa, avval Namuna Bank hujjatlari bilan (24-dekabr)
-- [ ] PDF, Word va matndan sahifa yoki bo'lim bilan matn olish; tur, son, hajm va "matn topilmadi" tekshiruvi (25-dekabr)
-- [ ] Bo'laklash, embedding, har brauzer uchun alohida saqlash, 24 soatda va qo'lda o'chirish (25-dekabr)
-- [ ] Yuklash oynasi: ogohlantirish, rozilik belgisi, hujjat holati (25–26-dekabr)
+- [x] PDF, Word va matndan sahifa yoki bo'lim bilan matn olish; tur, son, hajm va "matn topilmadi" tekshiruvi (25-dekabr)
+- [x] Bo'laklash, embedding, har brauzer uchun alohida saqlash, 24 soatda va qo'lda o'chirish (25-dekabr)
+- [x] Yuklash oynasi: ogohlantirish, rozilik belgisi, hujjat holati (25–26-dekabr)
 - [ ] Bepul server xotirasida (512 MB) katta fayl bilan sinash; 40 savolni qayta o'lchash (26-dekabr)
 - [ ] Yuklash kodini alohida sessiyada tekshirish (independent review) (26-dekabr)
 - [ ] Dasturchi: pullik reja bo'yicha qaror (26-dekabrgacha)
 
 **Tayyor deb hisoblanadi:**
-- [ ] O'ylab topilgan PDF va Word fayliga savol berilsa, javob to'g'ri sahifa yoki bo'limni ko'rsatadi
-- [ ] Bir brauzer hujjati boshqasiga ko'rinmasligini test tekshiradi
-- [ ] Rozilik belgisisiz yuklab bo'lmaydi, buni server ham tekshiradi
-- [ ] Pullik reja o'chiq bo'lsa, jonli sayt faylni qabul qilmaydi
+- [x] O'ylab topilgan PDF va Word fayliga savol berilsa, javob to'g'ri sahifa yoki bo'limni ko'rsatadi
+- [x] Bir brauzer hujjati boshqasiga ko'rinmasligini test tekshiradi
+- [x] Rozilik belgisisiz yuklab bo'lmaydi, buni server ham tekshiradi
+- [x] Pullik reja o'chiq bo'lsa, jonli sayt faylni qabul qilmaydi
 
 ## Stage 5 — Topshirish · 1.0.0
 **Vazifalar:**

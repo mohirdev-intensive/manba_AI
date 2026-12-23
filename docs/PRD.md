@@ -53,7 +53,7 @@ Bular maqsad, natija emas. O'lchangan raqam past chiqsa, o'shasi yoziladi.
 | F6a | Shu 40 savol "hamma hujjatni birdan promptga berish" usulida ham sinaladi; to'g'rilik, narx va vaqt RAG bilan yonma-yon ko'rsatiladi | Should |
 | F7 | Har savolning tokeni va narxi yoziladi, kunlik limit bor | Must |
 | F8 | Promptlar alohida, versiyalangan faylda; o'zgarsa, sifat testi qayta ishlaydi | Must |
-| F9 | Hujjat yuklash: PDF, Word, matn; 5 tagacha fayl, har biri 10 MB gacha (sonlar 4-bosqichda serverda sinaladi). Jonli saytda faqat pullik AI rejasida yoqiladi | Must |
+| F9 | Hujjat yuklash: PDF, Word, matn; 5 tagacha fayl, har biri 10 MB va taxminan 30 betgacha (bepul Gemini chegarasi; server xotirasida hali sinalmagan). Jonli saytda faqat pullik AI rejasida yoqiladi | Must |
 | F10 | Yuklangan fayl faqat egasiga ko'rinadi va ko'pi bilan 24 soat saqlanadi; server qayta ishga tushsa, undan oldin ham o'chadi (sahifada yoziladi) | Must, F9 bilan birga |
 | F11 | Yuklashdan oldin "matn tashqi AI xizmatiga yuboriladi, maxfiy hujjat yuklamang" ogohlantirishi va rozilik belgisi | Must, F9 bilan birga |
 | F16 | Uch qismli sahifa: chapda hujjatlar va ularning holati (o'qilmoqda, tayyor, xato), o'rtada chat, o'ngda manba oynasi, faqat "Manbalar" bosilganda ochiladi va strelka bilan yopiladi. Telefonda bitta ustun | Must |
