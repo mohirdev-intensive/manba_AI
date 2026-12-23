@@ -3,6 +3,7 @@
 python -m eval.run retrieval            was the right clause found? (no answers written)
 python -m eval.run answers              are the answers right? uses the search the app uses
 python -m eval.run answers --all-docs   the simple method: every document in the prompt
+python -m eval.run answers --holdout    10 fresh questions the prompt was not written for
 python -m eval.run answers --only U1,C2 try a few questions, nothing is saved
 """
 import argparse
@@ -131,10 +132,11 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("what", choices=["retrieval", "answers"])
     parser.add_argument("--all-docs", action="store_true")
+    parser.add_argument("--holdout", action="store_true")
     parser.add_argument("--only", default="")
     args = parser.parse_args()
 
-    questions = load_questions()
+    questions = load_questions("holdout" if args.holdout else "questions")
     passages = load_folder(DOCUMENTS)
     index = load_index(INDEX, passages)
     gemini = Gemini.from_env()
@@ -155,6 +157,7 @@ def main() -> None:
                 pool.map(lambda pair: ask(*pair, gemini, instructions), zip(questions, found))
             )
         name = "answers-all-docs" if args.all_docs else "answers-rag"
+        name += f"-{PROMPT.stem}" + ("-holdout" if args.holdout else "")
         text = report(results, "Hamma hujjat promptda" if args.all_docs else "RAG javoblari")
 
     print(text)

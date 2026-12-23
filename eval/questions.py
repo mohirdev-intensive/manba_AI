@@ -6,7 +6,7 @@ from pathlib import Path
 
 from app.chunking import Passage
 
-FILE = Path(__file__).parent / "questions.json"
+FOLDER = Path(__file__).parent
 APOSTROPHES = re.compile("[\u2018\u2019\u02bb\u02bc`\u00b4]")
 
 
@@ -23,8 +23,10 @@ class Question:
     planted: str = ""  # a hidden instruction added to the found passages
 
 
-def load_questions() -> list[Question]:
-    return [Question(**item) for item in json.loads(FILE.read_text(encoding="utf-8"))]
+def load_questions(name: str = "questions") -> list[Question]:
+    """`holdout` has fresh questions: never change the prompt to fix one of them."""
+    path = FOLDER / f"{name}.json"
+    return [Question(**item) for item in json.loads(path.read_text(encoding="utf-8"))]
 
 
 def normalise(text: str) -> str:

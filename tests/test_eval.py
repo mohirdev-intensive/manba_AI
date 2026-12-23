@@ -9,13 +9,14 @@ from eval.questions import Question, contains, load_questions, problems
 
 PASSAGES = {p.id: p for p in load_folder(DOCUMENTS)}
 QUESTIONS = load_questions()
+HOLDOUT = load_questions("holdout")
 
 
 def test_there_are_40_different_questions():
     assert len({q.id for q in QUESTIONS}) == len({q.question for q in QUESTIONS}) == 40
 
 
-@pytest.mark.parametrize("q", QUESTIONS, ids=lambda q: q.id)
+@pytest.mark.parametrize("q", QUESTIONS + HOLDOUT, ids=lambda q: q.id)
 def test_expected_answer_is_backed_by_the_documents(q: Question):
     assert set(q.sources) <= PASSAGES.keys()
     assert bool(q.sources) == (q.status != "not_found")

@@ -1,0 +1,12 @@
+[
+  {"id": "H1", "kind": "yangi savol", "question": "С какого возраста можно открыть вклад?", "status": "answered", "expected": "С 18 лет.", "sources": ["09-omonat-qoidalari#1.1"], "facts": ["18"]},
+  {"id": "H2", "kind": "yangi savol", "question": "Сколько стоит SMS-информирование в месяц?", "status": "answered", "expected": "3 000 сумов в месяц.", "sources": ["02-tariflar#4.3"], "facts": ["3 000"]},
+  {"id": "H3", "kind": "yangi savol", "question": "Клиент недоволен ответом на жалобу. В какой срок он может попросить пересмотр?", "status": "answered", "expected": "В течение 30 дней.", "sources": ["14-shikoyatlar#3.1"], "facts": ["30"]},
+  {"id": "H4", "kind": "yangi savol", "question": "На какой срок выдают автокредит?", "status": "answered", "expected": "До 60 месяцев.", "sources": ["03-avtokredit#1.3"], "facts": ["60"]},
+  {"id": "H5", "kind": "yangi savol", "question": "Когда работают отделения?", "status": "answered", "expected": "С понедельника по пятницу, с 9:00 до 18:00.", "sources": ["17-aloqa-markazi#1.3"], "facts": ["9:00", "18:00"]},
+  {"id": "H6", "kind": "yangi savol", "question": "Через сколько дней выдадут новую карту вместо потерянной?", "status": "conflict", "expected": "Документы расходятся: 5 или 3 рабочих дня.", "sources": ["06-debet-karta#4.2", "07-karta-yoqolganda#3.1"], "facts": ["5", "3"]},
+  {"id": "H7", "kind": "yangi savol", "question": "Ilovada bir kunda qancha dollar almashtirsa bo'ladi?", "status": "answered", "expected": "3 000 AQSh dollarigacha.", "sources": ["16-obmen-valyuty#2.1"], "facts": ["3 000"]},
+  {"id": "H8", "kind": "yangi savol", "question": "Chet eldan kelgan pulni olish uchun nima kerak?", "status": "answered", "expected": "Pasport va o'tkazma raqami.", "sources": ["12-mezhdunarodnye-perevody#2.3"], "facts": ["pasport", "raqam"]},
+  {"id": "H9", "kind": "yangi savol", "question": "Kredit karta necha yil amal qiladi?", "status": "answered", "expected": "3 yil.", "sources": ["05-kreditnaya-karta#1.3"], "facts": ["3 yil"]},
+  {"id": "H10", "kind": "yangi savol", "question": "Выдаёт ли банк кредит на лечение зубов?", "status": "not_found", "expected": "Не найдено: о таком кредите ничего нет.", "sources": [], "facts": []}
+]

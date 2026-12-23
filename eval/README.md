@@ -2,6 +2,23 @@
 
 40 savol: `questions.json`. Kutilgan javoblarni dasturchi tekshirgan: `TEKSHIRUV.md`. O'lchash: `run.py` boshidagi buyruqlar. To'liq javoblar: `results/`.
 
+## Hozirgi natija (0.2.0, `answer-v2`, 2026-12-23)
+
+| | RAG (5 ta band) | Hamma hujjat promptda |
+|---|---|---|
+| To'g'ri javob, 40 savol | **40/40** | 38/40 (C3 va C4 da zidlikni sezmadi) |
+| Yangi 10 savol | 9/10, keyin 10/10 | o'lchanmagan |
+| Bitta savol narxi, pullik rejada | $0,0005 | $0,0047 |
+| Javob yozish vaqti: mediana / eng ko'pi | 2,5 s / 7,4 s | 3,4 s / 16,6 s |
+
+**40/40 "tizim xato qilmaydi" degani emas.** Prompt aynan shu savollardagi xatoga qarab tuzatildi. Shuning uchun `holdout.json` da
+prompt yozilayotganda ishlatilmagan 10 savol bor: ulardagi birinchi natija **9/10** (H6: ruscha javob lotin harflarida). Shu xato ham tuzatilgach
+10/10 bo'ldi, lekin endi bu 10 savol ham to'liq "yangi" emas. Keyingi prompt o'zgarishida yangi savollar kerak. Bu 10 savolni dasturchi hali tekshirmagan.
+
+Bitta savolga ikki usulning farqi (40 va 38) kichik, tasodif bo'lishi mumkin. RAG foydasi asosan narxda: taxminan 10 baravar arzon.
+
+Ma'lum kamchilik: ba'zi javoblarda boshqa tildagi so'z aralashadi, masalan ruscha javobda "25 000 so'm".
+
 ## Birinchi o'lchov (2026-12-23, `gemini-3.5-flash-lite`, `answer-v1`)
 
 Hech narsa sozlanmasdan oldingi natija.

@@ -119,7 +119,7 @@ Har savolda:
 - **Kutilgan holat:** javob bor
 - **Kutilgan javob:** Yangi telefondan kirilgandan keyin birinchi 24 soatda o'tkazmalar 2 000 000 so'm bilan cheklanadi.
 - **Manba:** MOBIL ILOVADAN FOYDALANISH QOIDALARI, 2.2: "Yangi telefondan kirilgandan keyin birinchi 24 soatda o'tkazmalar 2 000 000 so'm bilan cheklanadi."
-- [2] To'g'ri
+- [x] To'g'ri
 - **Izoh:**
 
 ### U15. Oddiy shikoyatga qancha vaqtda javob beramiz?
@@ -224,9 +224,9 @@ Har savolda:
 - **Kutilgan javob:** Hujjatlar zid: qoidalarda jarima yo'q, tariflarda qolgan asosiy qarzning 1% jarima.
 - **Manba:** ISTE'MOL KREDITI BERISH QOIDALARI, 4.2: "Muddatidan oldin to'lash uchun jarima olinmaydi."
 - **Manba:** JISMONIY SHAXSLAR UCHUN TARIFLAR, 1.2: "Iste'mol kreditini muddatidan oldin to'liq to'lagan mijozdan olinadigan jarima: qolgan asosiy qarzning 1%."
-- [ ] To'g'ri
+- [x] To'g'ri
 - **Izoh:** bu yerda manba xato emasmi? kraditni muddatidan oldin yopsa qanaqa jarima bolishi mumkin. aksincha muddatidan oldin yopsa qandaydir keshbek yoki imtiyoz bolishi mumkin edi. 2 manbada ham 1% deb nimani aytayotgani aniq emas.
-- **AI javobi (2026-12-23):** to'g'ri, 1.2-band noaniq edi, "jarima" so'zi qo'shildi. Jarima bo'lishi mumkin: bank kelajakdagi foizdan mahrum bo'ladi. Zidlik ataylab qo'yilgan. Yangi matnni dasturchi hali tasdiqlamagan.
+- **AI javobi (2026-12-23):** to'g'ri, 1.2-band noaniq edi, "jarima" so'zi qo'shildi. Jarima bo'lishi mumkin: bank kelajakdagi foizdan mahrum bo'ladi. Zidlik ataylab qo'yilgan. Yangi matnni dasturchi 2026-12-23 da tasdiqladi.
 
 ### C2. Debet kartadan bankomatda bir kunda ko'pi bilan qancha naqd olish mumkin?
 
