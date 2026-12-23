@@ -15,6 +15,7 @@ Status = Literal["answered", "conflict", "not_found"]
 NOT_FOUND_UZ = "Hujjatlarda bu savolga javob topilmadi."
 NOT_FOUND_RU = "В документах нет ответа на этот вопрос."
 CYRILLIC = re.compile("[\u0400-\u04ff]")
+UZBEK_CYRILLIC = re.compile("[ўқғҳ]", re.IGNORECASE)  # letters Russian does not have
 
 SCHEMA = {
     "type": "OBJECT",
@@ -55,10 +56,16 @@ def answer_from_passages(
     return Answer(status, text, sources, retrieved, usage)
 
 
+def is_russian(question: str) -> bool:
+    """Decided by code: the model sometimes followed the language of the passages."""
+    return bool(CYRILLIC.search(question)) and not UZBEK_CYRILLIC.search(question)
+
+
 def _content(question: str, passages: list[Passage]) -> str:
     return json.dumps(
         {
             "question": question,
+            "answer_language": "Russian, Cyrillic script" if is_russian(question) else "Uzbek, Latin script",
             "passages": [
                 {
                     "id": p.id,
@@ -86,5 +93,5 @@ def _checked(
     # A conflict is shown only when both sides can be shown.
     enough = {"answered": 1, "conflict": 2}.get(status)
     if enough is None or len(sources) < enough or not text:
-        return "not_found", NOT_FOUND_RU if CYRILLIC.search(question) else NOT_FOUND_UZ, []
+        return "not_found", NOT_FOUND_RU if is_russian(question) else NOT_FOUND_UZ, []
     return status, text, sources

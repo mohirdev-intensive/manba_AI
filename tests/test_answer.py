@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
-from app.answer import NOT_FOUND_RU, NOT_FOUND_UZ
+from app.answer import NOT_FOUND_RU, NOT_FOUND_UZ, is_russian
 from app.llm import Gemini, LLMError, Usage
 from app.main import app, index, model_or_503
 
@@ -64,6 +64,14 @@ def test_a_conflict_needs_both_sides(ask):
 def test_not_found_is_said_in_the_language_of_the_question(ask):
     body = ask(reply("not_found", answer="taxmin"), question="Какой срок ипотеки?").json()
     assert body["answer"] == NOT_FOUND_RU
+
+
+@pytest.mark.parametrize(
+    ("question", "russian"),
+    [("Karta necha pul?", False), ("Сколько стоит карта?", True), ("Карта қанча туради?", False)],
+)
+def test_the_answer_language_follows_the_question(question, russian):
+    assert is_russian(question) is russian
 
 
 @pytest.mark.parametrize("question", ["", "  a ", "x" * 501])
