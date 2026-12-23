@@ -283,6 +283,24 @@ $("document").addEventListener("click", (event) => {
   if (event.target === $("document")) $("document").close();
 });
 
+function labelThemeButton() {
+  const dark = document.documentElement.dataset.theme === "dark";
+  $("theme").title = dark ? "Yorug' rejimga o'tish" : "Qorong'i rejimga o'tish";
+  $("theme").setAttribute("aria-label", $("theme").title);
+}
+
+$("theme").addEventListener("click", () => {
+  const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = theme;
+  labelThemeButton();
+  try {
+    localStorage.setItem("manba-theme", theme);
+  } catch {
+    // The choice lasts until the page is closed.
+  }
+});
+labelThemeButton();
+
 $("documents-toggle").addEventListener("click", () => {
   const expanded = $("documents").classList.toggle("expanded");
   $("documents-toggle").setAttribute("aria-expanded", expanded);

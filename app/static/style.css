@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light; /* the chosen design is light, whatever the system theme */
+  color-scheme: light; /* the default whatever the system theme; the visitor may switch */
   --page: #ffffff;
   --ink: #1f2a37;
   --soft: #4c5c6b;
@@ -15,6 +15,22 @@
   --good: #1d6b3c;
   --warn: #8a4300;
   --bad: #a4262c;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #12181e;
+  --ink: #e5ebf0;
+  --soft: #a7b5c1;
+  --line: #34414d;
+  --navy: #0c2234;
+  --accent: #9cc9ea;
+  --on-accent: #0c2234;
+  --quote: #1b2731;
+  --mark: #4d4115;
+  --good: #86d3a0;
+  --warn: #f0b072;
+  --bad: #ff9a9a;
 }
 
 * { box-sizing: border-box; }
@@ -99,8 +115,26 @@ button.quiet { background: transparent; color: var(--accent); }
 }
 .to-history:hover, .to-history[aria-current="page"] { background: #ffffff; color: #15324b; }
 
+/* Theme button: shows the theme it switches to */
+.theme {
+  position: absolute;
+  top: 1.6rem;
+  right: 2.5rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  padding: 0;
+  border-color: var(--line);
+  background: transparent;
+  color: var(--accent);
+}
+.theme:hover { background: var(--quote); filter: none; }
+.theme svg { width: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sun, [data-theme="dark"] .moon { display: none; }
+[data-theme="dark"] .sun { display: block; }
+
 /* Asking */
-main { width: 100%; max-width: 56rem; padding: 2rem 2.5rem 4rem; }
+main { position: relative; width: 100%; max-width: 56rem; padding: 2rem 2.5rem 4rem; }
 .brand { display: flex; align-items: center; gap: .6rem; margin-bottom: 1rem; font-size: 1.4rem; }
 label { display: block; margin-bottom: .45rem; font-weight: 600; }
 textarea, input {
@@ -230,6 +264,7 @@ dialog::backdrop { background: rgb(8 20 32 / .6); }
   #documents { display: none; grid-column: 1 / -1; max-height: 50dvh; margin: 0 -1.1rem -1rem; }
   #documents.expanded { display: block; }
   main { padding: 1.5rem 1.1rem 3rem; }
+  .theme { top: 1.1rem; right: 1.1rem; }
   .row { flex-direction: column; }
   .answer { font-size: 1.22rem; }
   .answer-box, .clauses .clause { padding-inline: 1rem; }
