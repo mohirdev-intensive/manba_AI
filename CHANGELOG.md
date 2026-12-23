@@ -16,3 +16,12 @@ Source: <who asked>, <date> (<their words or the reason>)
 
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
+
+## 2026-12-23 — Question-answering core (0.1.0)
+
+### Added
+- `POST /api/ask` answers in Uzbek or Russian from the sample documents and returns the exact clause as the source.
+- Says "not found" when the documents have no answer, and shows both sources when two documents disagree.
+- The server drops every source the model invents.
+- 17 fictional Namuna Bank documents, split into 157 numbered passages, with a saved search index.
+- `GET /health` returns the version. Tests run without an API key.

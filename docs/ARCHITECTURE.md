@@ -1,6 +1,6 @@
 # Arxitektura
 
-> Faza 3, dasturchi 2026-12-23 da tasdiqladi. Bu reja: kod hali yozilmagan. Tanlovlar sababi `decisions.md` da, faktlar `RESEARCH.md` da.
+> Faza 3, dasturchi 2026-12-23 da tasdiqladi. Savol-javob qismi 0.1.0 da qurildi, qolgani reja. Tanlovlar sababi `decisions.md` da, faktlar `RESEARCH.md` da.
 > Sonlar (**ASSUMPTION**) testda yoki deployda tekshiriladi.
 
 ## 1. Umumiy ko'rinish
@@ -38,8 +38,8 @@ flowchart LR
 
 ### Savol-javob
 1. Server savol uzunligini, so'rovlar sonini va kunlik xarajatni tekshiradi.
-2. Savol embeddingga aylantiriladi. Embedding va kalit so'z (BM25) qidiruvi natijalari birlashtiriladi, eng yaxshi 5 ta band olinadi.
-3. Model savol va shu bandlarni oladi, belgilangan shaklda qaytaradi: holat (`javob`, `topilmadi`, `zid`), matn va band `id` lari.
+2. Savol embeddingga aylantiriladi. Eng yaqin 5 ta band olinadi. Kalit so'z (BM25) va gibrid qidiruv ham yozilgan, lekin qaysi biri yoqilishini 2-bosqichdagi test hal qiladi.
+3. Model savol va shu bandlarni oladi, belgilangan shaklda qaytaradi: holat (`answered`, `not_found`, `conflict`), matn va band `id` lari.
 4. **Server qaytgan `id` larni tekshiradi:** topilgan bandlar ichida yo'q manba ko'rsatilmaydi. Haqiqiy manba qolmasa, javob o'rniga "topilmadi" chiqadi.
 5. Sahifa javobni va manbalarni ko'rsatadi; manba bosilsa, bandning asl matni ochiladi.
 
@@ -70,6 +70,7 @@ app/
   main.py          # FastAPI: sahifa, /api/ask, /api/upload, /health
   chunking.py      # hujjatni bandlarga bo'lish
   search.py        # embedding + BM25 qidiruv
+  build_index.py   # indeksni qayta hisoblash (hujjat o'zgarganda)
   llm.py           # Gemini bilan ishlash; boshqa xizmatga almashtirish shu yerda
   answer.py        # oqim va manbani tekshirish
   limits.py        # so'rov va xarajat cheklovi

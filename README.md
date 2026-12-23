@@ -2,10 +2,10 @@
 
 <p align="center">
   Tashkilot hujjatlari bo'yicha savollarga javob beradigan va har javobning manbasini ko'rsatadigan AI yordamchi.<br>
-  <sub>Versiya 0.0.0 · veb · Python, FastAPI, Gemini</sub>
+  <sub>Versiya 0.1.0 · veb · Python, FastAPI, Gemini</sub>
 </p>
 
-> **Holat:** 1-bosqich qurilmoqda. Hozircha server skeleti, namuna hujjatlar va ularni bandlarga bo'lish tayyor. Savolga javob berish va jonli sayt hali yo'q.
+> **Holat:** savol-javob API si ishlaydi. Sahifa, sifat testi va jonli sayt hali yo'q.
 
 # 1-qism: mahsulot
 
@@ -35,10 +35,12 @@ Test hali o'tkazilmagan, natijalar o'lchangach shu yerga yoziladi.
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements-dev.txt
 .venv\Scripts\python -m pytest
+Copy-Item .env.example .env   # keyin .env ga GEMINI_API_KEY ni yozing
 .venv\Scripts\python -m uvicorn app.main:app --reload
 ```
 
-Keyin http://localhost:8000/health ni oching. Tizim qanday quriladi: [arxitektura](docs/ARCHITECTURE.md), qaysi tartibda: [bosqichlar](docs/STAGES.md).
+Keyin http://localhost:8000/docs ni oching: `POST /api/ask` → **Try it out** orqali savol berish mumkin. Testlarga kalit kerak emas.
+Hujjat o'zgarsa, indeksni yangilang: `.venv\Scripts\python -m app.build_index`. Tizim qanday quriladi: [arxitektura](docs/ARCHITECTURE.md), qaysi tartibda: [bosqichlar](docs/STAGES.md).
 
 ## Hujjatlar
 

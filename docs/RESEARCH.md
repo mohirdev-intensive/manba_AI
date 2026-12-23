@@ -142,6 +142,7 @@ Faza 3 da dasturchi Gemini'ni tanladi, shuning uchun raqamlar rasmiy sahifadan q
 
 - Embedding: 8 192 tokengacha matn, o'lcham 128 dan 3072 gacha. Vazifa turi alohida parametr emas, matn boshiga yoziladi. "100 dan ortiq til", lekin o'zbekcha nomma-nom aytilmagan.
 - Bepul limitlar bu modellar uchun hujjatda e'lon qilinmagan, AI Studio'da ko'rinadi ([rate limits](https://aistudio.google.com/docs/rate-limits)). Dasturchi 1-bosqichda qaraydi.
+- **O'zimiz o'lchadik (2026-12-23):** embedding bepul rejada ishlaydi, limiti daqiqasiga 100 ta matn (xato xabaridan). Bitta savol ~830 kirish va 25–162 chiqish token oldi, ya'ni pullik rejada taxminan $0,0005; pastdagi hisobdan arzonroq.
 - Bepul rejada ma'lumot mahsulotni yaxshilashga ishlatiladi, pullikda yo'q (tasdiqlandi).
 - **Bitta savol narxi (hisob):** 3 000 × $0,30 / 1M + 300 × $2,50 / 1M ≈ **$0,00165**. $1 ga taxminan 600 savol. Bu Haiku 5.5 dan (~$0,00045) qimmatroq; Gemini bepul boshlash va bitta kalit uchun tanlandi.
 

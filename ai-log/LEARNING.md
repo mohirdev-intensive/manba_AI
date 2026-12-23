@@ -72,3 +72,11 @@
 - **Muqobil:** Har 500 belgida kesish. Oson, lekin qoidani o'rtasidan bo'ladi va band raqami yo'qoladi.
 - **Tekshiruv savoli:** Butun hujjatni bitta bo'lak qilsak, manba ko'rsatishda nima yomonlashadi?
 - **Holat:** needs review
+
+## 2026-12-23 — Kalit so'z qidiruvi va embedding qidiruvi
+- **Faza / stage:** 4 / 1-bosqich
+- **Qaror / vaziyat:** Ruscha savolda gibrid qidiruv to'g'ri bandni yo'qotdi, embedding esa topdi. Hozircha embedding yoqildi.
+- **Nega:** Kalit so'z qidiruvi faqat bir xil so'zni topadi: "перевод" va "o'tkazma" uning uchun boshqa-boshqa so'z. Embedding ma'noni solishtiradi.
+- **Muqobil:** Gibrid. Aniq raqam va atamalarda foydali; kreditni erta yopish savolida aynan u kerakli bandni topdi.
+- **Tekshiruv savoli:** 6 ta savolda embedding yaxshi chiqdi. Nega shu asosda yakuniy qaror qilmadik?
+- **Holat:** needs review

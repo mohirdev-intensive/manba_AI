@@ -4,6 +4,16 @@ Every decision someone could question later: a library, database, architecture,
 hosting, data format, or an approach tried and rejected. Newest first.
 Never edit an old entry: add a new one that supersedes it and say so.
 
+## 2026-12-23 — Embedding search is the default until the 40-question test decides
+Why: in six hand-asked questions hybrid search pushed the right clause (02, 3.2) out of the top 5 for a Russian question, because keyword search only matched Russian documents; embeddings ranked it first. Six questions are too few to settle it.
+Rejected: hybrid as the default (the plan in ARCHITECTURE.md); tuning now, before a test set exists. Known cost: embeddings miss clause 02, 1.2 on early loan repayment, which hybrid finds.
+Revisit when: Stage 2 results are in.
+
+## 2026-12-23 — Gemini is called over plain HTTP with httpx
+Why: we use two endpoints, and one small file is easy to read, fake in tests and replace.
+Rejected: the google-genai SDK (more code to depend on for two calls).
+Revisit when: we need streaming, file input or other SDK features.
+
 ## 2026-12-23 — Gemini stays after comparing it with Claude + Voyage
 Why: the developer asked about Claude, saw the comparison and kept Gemini: one key and a free start. Claude has no embedding model, so it needs a second service.
 Rejected: Claude Haiku 5.5 with Voyage embeddings (about $0.0005 per question against $0.0017 on paid Gemini, but payment from day one and two keys).

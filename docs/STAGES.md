@@ -17,19 +17,19 @@
 **Maqsad:** serverga savol berilsa, Namuna Bank hujjatlaridan bandi bilan javob qaytadi. Sahifa hali yo'q.
 
 **Vazifalar:**
-- [ ] Dasturchi: Gemini API kalitini oladi va `.env` ga yozadi (chatga yubormaydi), bepul limitni AI Studio'da ko'radi
+- [x] Dasturchi: Gemini API kalitini oldi va `.env` ga yozdi
 - [x] Loyiha skeleti: FastAPI, `/health`, `.env.example`, pytest, GitHub Actions
 - [x] 17 ta Namuna Bank hujjati (`documents/namuna-bank/`): o'zbekcha, bir qismi ruscha, ataylab qo'yilgan zidliklar bilan
 - [x] Bandlarga bo'lish va uning testlari (157 ta band)
-- [ ] Embedding va indeks fayli
-- [ ] Qidiruv: embedding va BM25
-- [ ] Prompt fayli, Gemini chaqiruvi, manbani tekshirish
-- [ ] `POST /api/ask`: `javob`, `topilmadi`, `zid` holatlari
+- [x] Embedding va indeks fayli
+- [x] Qidiruv: embedding va BM25 (hozircha embedding yoqilgan)
+- [x] Prompt fayli, Gemini chaqiruvi, manbani tekshirish
+- [x] `POST /api/ask`: `answered`, `not_found`, `conflict` holatlari
 
 **Tayyor deb hisoblanadi:**
-- [ ] 5 ta qo'lda berilgan savolga (oddiy, ruscha, javobi yo'q, zid) kutilgan holat qaytadi
-- [ ] Topilmagan band `id` si javobga o'tmasligini test tekshiradi
-- [ ] Testlar kalitsiz ham o'tadi (Gemini o'rniga soxta javob)
+- [x] Qo'lda berilgan savollarga (oddiy, ruscha, javobi yo'q, zid) kutilgan holat qaytdi. Istisno: kreditni erta yopish zidligi sezilmadi (2-bosqichda)
+- [x] Topilmagan band `id` si javobga o'tmasligini test tekshiradi
+- [x] Testlar kalitsiz ham o'tadi (Gemini o'rniga soxta javob)
 
 ## Stage 2 — Sifat testi · 0.2.0
 **Maqsad:** sifatni raqam bilan bilish. Sozlash faqat test tayyor bo'lgandan keyin boshlanadi.
@@ -38,7 +38,7 @@
 - [ ] AI 40 savol yozadi: oddiy, ruscha, javobi yo'q, zid va yashirin buyruqli
 - [ ] Dasturchi to'g'ri javob va bandlarni tekshiradi (1–2 soat ajrating)
 - [ ] Skript: band topilishi va javob to'g'riligi alohida
-- [ ] Uch qidiruv turini solishtirish
+- [ ] Uch qidiruv turini va band sonini (5 yoki ko'proq) solishtirish
 - [ ] "Hamma hujjatni promptga berish" usuli bilan solishtirish (F6a)
 
 **Tayyor deb hisoblanadi:**

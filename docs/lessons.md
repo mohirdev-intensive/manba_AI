@@ -9,3 +9,5 @@ that prevents it next time. Newest first.
 -->
 
 - 2026-12-23 — The Gemini key was pasted into .env but the file was never saved, so the value stayed empty → Rule: check that a key is present (its length, never its value) before relying on it.
+- 2026-12-23 — Building the index failed with HTTP 429: every text in a batch counts toward the free limit of 100 per minute → Rule: read the provider's error body for the exact limit before changing code.
+- 2026-12-23 — The prompt did not say what to do when a question names no product, so two loan types were reported as a conflict → Rule: try real questions before release; passing unit tests with a fake model say nothing about the prompt.
