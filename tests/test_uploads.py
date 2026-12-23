@@ -1,0 +1,187 @@
+import io
+import zipfile
+from pathlib import Path
+from urllib.parse import quote
+
+import numpy as np
+import pytest
+from fastapi.testclient import TestClient
+
+from app import main, uploads
+from app.config import Settings
+from app.llm import DIMENSIONS, LLMError, Usage
+from app.uploads import UploadError, UploadStore, clean_title, read_file
+
+FILES = Path(__file__).parent / "files"  # invented documents
+PDF = (FILES / "ijara-shartnomasi.pdf").read_bytes()
+DOCX = (FILES / "bino-qoidalari.docx").read_bytes()
+TEXT = "Kutubxona dushanba kuni yopiq.\n\nKitob 14 kunga beriladi.".encode()
+
+
+class FakeModel:
+    """Cites the first passage it is given."""
+
+    def embed_query(self, question):
+        return np.ones(DIMENSIONS, dtype=np.float32)
+
+    def embed_documents(self, items):
+        return np.ones((len(items), DIMENSIONS), dtype=np.float32)
+
+    def generate_json(self, instructions, content, schema):
+        import json
+        first = json.loads(content)["passages"][0]["id"]
+        return {"status": "answered", "answer": "Javob.", "sources": [first]}, Usage(1, 1)
+
+
+@pytest.fixture(autouse=True)
+def fresh(monkeypatch):
+    monkeypatch.setattr(main, "uploads", UploadStore())
+    main.app.dependency_overrides[main.model_or_503] = FakeModel
+    yield
+    main.app.dependency_overrides.clear()
+
+
+def send(client, name="qoida.txt", data=TEXT, consent="yes"):
+    headers = {"X-File-Name": quote(name), "X-Consent": consent, "Content-Type": "application/octet-stream"}
+    return client.post("/api/uploads", content=data, headers=headers)
+
+
+def ask(client, collection="mine"):
+    return client.post("/api/ask", json={"question": "Qachon yopiq?", "collection": collection})
+
+
+def test_a_pdf_passage_knows_its_page():
+    passages, size = read_file("a.pdf", PDF)
+    assert size == "3 sahifa"
+    assert next(p.place for p in passages if "5-sanasigacha" in p.text) == "2-sahifa"
+    assert next(p.place for p in passages if "20:00" in p.text) == "3-sahifa"
+
+
+def test_a_numbered_clause_is_its_own_passage():
+    passages, _ = read_file("a.pdf", PDF)
+    assert next(p.text for p in passages if "2.2." in p.text).startswith("2.2. Ijarachi")
+    assert next(p.text for p in passages if "2.1." in p.text).startswith("2. To'lov tartibi")
+
+
+def test_a_word_passage_knows_its_heading_and_tables_are_read():
+    passages, size = read_file("a.docx", DOCX)
+    assert size == "3 bo'lim"
+    assert next(p.place for p in passages if "18:00" in p.text) == "\"Tinchlik vaqti\" bo'limi"
+    assert any("Hovlidagi joy | 150 000 so'm" in p.text for p in passages)
+
+
+@pytest.mark.parametrize("name, data, code", [
+    ("skaner.pdf", (FILES / "skaner.pdf").read_bytes(), "no_text"),
+    ("rasm.png", b"\x89PNG", "type"),
+    ("yolgon.pdf", TEXT, "type"),
+    ("buzuq.pdf", b"%PDF-1.7 broken", "broken"),
+    ("boshqa.docx", b"PK\x03\x04 broken", "broken"),
+    ("bosh.txt", b"", "size"),
+    ("katta.txt", b"a" * 10_000_001, "size"),
+    ("uzun.txt", b"So'z bilan gap. " * 8_000, "too_long"),
+])
+def test_unusable_files_are_refused_with_a_reason(name, data, code):
+    with pytest.raises(UploadError) as failure:
+        read_file(name, data)
+    assert failure.value.code == code
+
+
+def test_a_zip_bomb_is_not_unpacked():
+    bomb = io.BytesIO()
+    with zipfile.ZipFile(bomb, "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("word/document.xml", b"0" * 70_000_000)
+    with pytest.raises(UploadError) as failure:
+        read_file("bomba.docx", bomb.getvalue())
+    assert failure.value.code == "too_long"
+
+
+def test_a_file_that_never_finishes_is_stopped(monkeypatch):
+    monkeypatch.setattr(uploads, "READ_TIMEOUT_SECONDS", 0.001)
+    with pytest.raises(UploadError):
+        read_file("a.pdf", PDF)
+
+
+def test_no_text_is_lost_when_long_text_is_split():
+    words = [f"soz{number}" for number in range(2_000)]
+    passages, _ = read_file("a.txt", " ".join(words).encode())
+    assert " ".join(p.text for p in passages).split() == words
+    assert max(len(p.text) for p in passages) <= uploads.PASSAGE_LENGTH
+
+
+def test_only_the_owner_sees_asks_and_deletes():
+    owner, stranger = TestClient(main.app), TestClient(main.app)
+    document = send(owner).json()["id"]
+    assert ask(owner).json()["sources"][0]["place"] == "1-xatboshi"
+    assert owner.get(f"/api/documents/{document}").status_code == 200
+
+    send(stranger, "boshqa.txt", b"Boshqa odamning hujjati shu yerda.")
+    assert document not in str(stranger.get("/api/uploads").json())
+    assert ask(stranger).json()["sources"][0]["document"] == "boshqa.txt"
+    assert stranger.get(f"/api/documents/{document}").status_code == 404
+    assert stranger.delete(f"/api/uploads/{document}").status_code == 404
+
+    assert owner.delete(f"/api/uploads/{document}").status_code == 200
+    assert ask(owner).status_code == 409
+
+
+def test_collections_do_not_mix():
+    client = TestClient(main.app)
+    document = send(client).json()["id"]
+    assert ask(client, "sample").json()["sources"][0]["document_id"] != document
+
+
+def test_private_documents_stay_out_of_the_public_statistics():
+    client = TestClient(main.app)
+    send(client, "maxfiy-nom.txt")
+    ask(client)
+    summary = client.get("/api/stats").json()
+    assert summary["total"] == 1
+    assert "maxfiy" not in str(summary) and summary["documents"] == []
+
+
+def test_the_owner_cookie_cannot_be_read_by_scripts_or_chosen_by_the_visitor():
+    client = TestClient(main.app, cookies={main.OWNER_COOKIE: "oson"})
+    cookie = send(client).headers["set-cookie"]
+    assert "HttpOnly" in cookie and "SameSite=strict" in cookie
+    assert "oson" not in cookie
+
+
+def test_the_server_itself_checks_consent_the_code_and_the_switch(monkeypatch):
+    client = TestClient(main.app)
+    assert send(client, consent="").status_code == 400
+    monkeypatch.setattr(main, "settings", Settings(uploads="off"))
+    assert send(client).status_code == 403
+    monkeypatch.setattr(main, "settings", Settings(access_code="sinov-kodi-uzun"))
+    assert send(client).status_code == 401
+    assert client.get("/api/uploads").json() == []
+
+
+def test_a_sixth_file_is_refused():
+    client = TestClient(main.app)
+    assert [send(client, f"{n}.txt").status_code for n in range(6)] == [200] * 5 + [422]
+
+
+def test_files_disappear_after_a_day():
+    now = [0.0]
+    store = UploadStore(clock=lambda: now[0])
+    passages, size = read_file("a.txt", TEXT)
+    store.add("egasi", "a.txt", size, passages, np.ones((len(passages), DIMENSIONS)))
+    assert store.index("egasi")
+    now[0] = uploads.LIFETIME_SECONDS
+    assert store.index("egasi") is None
+
+
+def test_a_failed_embedding_keeps_nothing_and_frees_the_place():
+    class Failing(FakeModel):
+        def embed_documents(self, items):
+            raise LLMError("quota")
+
+    main.app.dependency_overrides[main.model_or_503] = Failing
+    client = TestClient(main.app)
+    assert [send(client).status_code for _ in range(3)] == [503] * 3
+    assert client.get("/api/uploads").json() == []
+
+
+def test_file_names_are_cleaned():
+    assert clean_title("C:\\Users\\me\\shartnoma.pdf") == "shartnoma.pdf"
+    assert clean_title("../../a\u202efdp.exe\x00") == "afdp.exe"

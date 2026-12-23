@@ -1,6 +1,7 @@
 import os
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Literal
 
 from dotenv import load_dotenv
 
@@ -15,6 +16,10 @@ STATIC = Path(__file__).parent / "static"
 
 MIN_CODE_LENGTH = 12
 
+# "test": only on the developer's computer, with invented files, because the free Gemini tier may
+# use the text. "on": the paid tier is active. "off": the site does not accept files.
+UploadMode = Literal["on", "test", "off"]
+
 
 @dataclass(frozen=True)
 class Settings:
@@ -22,6 +27,8 @@ class Settings:
     access_code: str = ""  # empty: anyone may ask
     daily_budget_usd: float = 0.30
     client_ip_header: str = ""  # set only behind a proxy that overwrites this header
+    uploads: UploadMode = "test"
+    secure_cookies: bool = False
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -32,9 +39,13 @@ class Settings:
         # RENDER is set by the host. A forgotten code must not open the site to everyone.
         if not code and os.environ.get("RENDER") and os.environ.get("PUBLIC_ACCESS") != "true":
             raise ValueError("Set ACCESS_CODE, or PUBLIC_ACCESS=true to let anyone ask")
+        on_host = bool(os.environ.get("RENDER"))
+        paid = os.environ.get("UPLOADS") == "paid"
         return cls(
             gemini_api_key=os.environ.get("GEMINI_API_KEY", "").strip(),
             access_code=code,
             daily_budget_usd=float(os.environ.get("DAILY_BUDGET_USD") or 0.30),
             client_ip_header=os.environ.get("CLIENT_IP_HEADER", "").strip(),
+            uploads="on" if paid else "off" if on_host else "test",
+            secure_cookies=on_host,
         )

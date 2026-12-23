@@ -2,11 +2,13 @@
 import hmac
 import json
 import logging
+import secrets
 import threading
 from functools import lru_cache
-from typing import Annotated
+from typing import Annotated, Literal
+from urllib.parse import unquote
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi import Cookie, Depends, FastAPI, Header, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -16,9 +18,10 @@ from app.answer import Model, Status, answer_question
 from app.chunking import load_folder
 from app.config import COLLECTION, DOCUMENTS, INDEX, PROMPT, STATIC, VERSION, Settings
 from app.limits import DailyBudget, RateLimiter, client_key
-from app.llm import Gemini, LLMError
+from app.llm import Gemini, LLMError, embedding_cost
 from app.search import load_index
 from app.stats import DailyStats
+from app.uploads import LIFETIME_SECONDS, MAX_FILE_BYTES, Upload, UploadError, UploadStore, clean_title, read_file
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -26,6 +29,8 @@ MAX_BODY_BYTES = 10_000
 # Questions wait for the provider in worker threads that all pages share. The cap keeps the site
 # alive when the provider is slow, and keeps the daily budget from being overshot by many at once.
 MAX_QUESTIONS_AT_ONCE = 5
+MAX_UPLOADS_AT_ONCE = 2  # reading a file takes memory, and the free server has 512 MB
+OWNER_COOKIE = "manba_owner"
 SECURITY_HEADERS = {
     "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; "
     "base-uri 'none'; form-action 'self'",
@@ -45,10 +50,13 @@ everyone = RateLimiter(60)  # stays under the provider's limit of 100 embeddings
 budget = DailyBudget(settings.daily_budget_usd)
 stats = DailyStats()
 asking = threading.BoundedSemaphore(MAX_QUESTIONS_AT_ONCE)
+uploads = UploadStore()
+reading = threading.BoundedSemaphore(MAX_UPLOADS_AT_ONCE)
 
 
 class AskRequest(BaseModel):
     question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=3, max_length=500)]
+    collection: Literal["sample", "mine"] = "sample"
 
 
 class Source(BaseModel):
@@ -59,6 +67,7 @@ class Source(BaseModel):
     section: str
     clause: str
     text: str
+    place: str
 
 
 class AskResponse(BaseModel):
@@ -70,9 +79,10 @@ class AskResponse(BaseModel):
 @app.middleware("http")
 async def protect(request: Request, call_next):
     if request.method == "POST":
+        limit = MAX_FILE_BYTES if request.url.path == "/api/uploads" else MAX_BODY_BYTES
         length = request.headers.get("content-length", "")
         chunked = "transfer-encoding" in request.headers  # would make Content-Length a lie
-        if chunked or not length.isdigit() or int(length) > MAX_BODY_BYTES:
+        if chunked or not length.isdigit() or int(length) > limit:
             return JSONResponse({"detail": "So'rov juda katta."}, 413)
     response = await call_next(request)
     response.headers.update(SECURITY_HEADERS)
@@ -114,6 +124,9 @@ def allowed(request: Request, x_access_code: Annotated[str, Header()] = "") -> N
         raise HTTPException(401, "Kirish kodi noto'g'ri.")
 
 
+Owner = Annotated[str, Cookie(alias=OWNER_COOKIE)]
+
+
 @app.get("/")
 def page() -> FileResponse:
     return FileResponse(STATIC / "index.html")
@@ -122,6 +135,7 @@ def page() -> FileResponse:
 @app.get("/health")
 async def health() -> dict[str, str]:
     """Shows that the server is up and which version is deployed."""
+    uploads.forget_old()  # the host calls this often, so old files go on time
     return {"status": "ok", "version": VERSION}
 
 
@@ -132,19 +146,23 @@ def get_collection() -> dict:
     return {
         **collection,
         "code_required": bool(settings.access_code),
+        "uploads": settings.uploads,
         "documents": [{"id": id, "title": title} for id, title in titles.items()],
     }
 
 
 @app.get("/api/documents/{document_id}")
-def get_document(document_id: str) -> dict:
-    found = [p for p in passages if p.document_id == document_id]
+def get_document(document_id: str, owner: Owner = "") -> dict:
+    mine = [p for upload in uploads.list(owner) for p in upload.passages]
+    found = [p for p in passages + mine if p.document_id == document_id]
     if not found:
         raise HTTPException(404, "Bunday hujjat yo'q.")
     return {
         "title": found[0].document_title,
         "effective_date": found[0].effective_date,
-        "clauses": [{"clause": p.clause, "section": p.section, "text": p.text} for p in found],
+        "clauses": [
+            {"clause": p.clause, "section": p.place or p.section, "text": p.text} for p in found
+        ],
     }
 
 
@@ -160,7 +178,12 @@ def check_access() -> dict[str, bool]:
 
 
 @app.post("/api/ask", dependencies=[Depends(allowed)])
-def ask(request: AskRequest, model: Annotated[Model, Depends(model_or_503)]) -> AskResponse:
+def ask(
+    request: AskRequest, model: Annotated[Model, Depends(model_or_503)], owner: Owner = ""
+) -> AskResponse:
+    searched = index if request.collection == "sample" else uploads.index(owner)
+    if searched is None:
+        raise HTTPException(409, "Avval hujjat yuklang. Eski hujjatlaringiz 24 soatdan keyin yoki server qayta ishga tushganda o'chgan bo'lishi mumkin.")
     if not budget.available():
         raise HTTPException(503, "Bugungi savollar limiti tugadi. Ertaga qayta urinib ko'ring.")
     if not everyone.allow("all"):
@@ -168,7 +191,7 @@ def ask(request: AskRequest, model: Annotated[Model, Depends(model_or_503)]) -> 
     if not asking.acquire(blocking=False):
         raise HTTPException(503, "Hozir savollar ko'p. Bir necha soniyadan keyin urinib ko'ring.")
     try:
-        result = answer_question(request.question, index, model, instructions)
+        result = answer_question(request.question, searched, model, instructions)
     except LLMError as error:
         budget.spend(error.cost)
         logger.error("%s", error)
@@ -176,7 +199,8 @@ def ask(request: AskRequest, model: Annotated[Model, Depends(model_or_503)]) -> 
     finally:
         asking.release()
     budget.spend(result.usage.cost)
-    stats.record(result.status, result.sources)
+    # Everyone sees the statistics, so nothing from a private document may get into them.
+    stats.record(result.status, result.sources if request.collection == "sample" else [])
     # The question itself is not logged: it may contain personal data.
     logger.info(
         "ask status=%s input_tokens=%d output_tokens=%d cost_usd=%.5f prompt=%s",
@@ -195,10 +219,76 @@ def ask(request: AskRequest, model: Annotated[Model, Depends(model_or_503)]) -> 
                 section=p.section,
                 clause=p.clause,
                 text=p.text,
+                place=p.place,
             )
             for p in result.sources
         ],
     )
+
+
+def describe(upload: Upload) -> dict[str, str]:
+    return {"id": upload.id, "title": upload.title, "size": upload.size}
+
+
+def uploads_open(x_consent: Annotated[str, Header()] = "") -> None:
+    if settings.uploads == "off":
+        raise HTTPException(403, "Hujjat yuklash bu saytda hali yoqilmagan.")
+    if x_consent != "yes":
+        raise HTTPException(400, "Avval matn yuborilishiga rozilik bering.")
+
+
+async def body(request: Request) -> bytes:
+    return await request.body()
+
+
+@app.get("/api/uploads")
+def list_uploads(owner: Owner = "") -> list[dict[str, str]]:
+    return [describe(upload) for upload in uploads.list(owner)]
+
+
+# The file is the whole request body, so no form parser is needed. The checks in the decorator
+# run before the body is read.
+@app.post("/api/uploads", dependencies=[Depends(allowed), Depends(uploads_open)])
+def add_upload(
+    response: Response,
+    data: Annotated[bytes, Depends(body)],
+    model: Annotated[Model, Depends(model_or_503)],
+    x_file_name: Annotated[str, Header()] = "",
+    owner: Owner = "",
+) -> dict[str, str]:
+    if not budget.available():
+        raise HTTPException(503, "Bugungi limit tugadi. Ertaga qayta urinib ko'ring.")
+    if not reading.acquire(blocking=False):
+        raise HTTPException(503, "Hozir boshqa hujjat o'qilmoqda. Bir necha soniyadan keyin urinib ko'ring.")
+    try:
+        title = clean_title(unquote(x_file_name))
+        uploads.check_room(owner)
+        found, size = read_file(title, data)
+        texts = [f"{p.section}. {p.text}" for p in found]
+        budget.spend(embedding_cost(texts))
+        vectors = model.embed_documents([(title, text) for text in texts])
+        owner = owner if len(owner) >= 40 else secrets.token_urlsafe(32)
+        upload = uploads.add(owner, title, size, found, vectors)
+    except UploadError as error:
+        raise HTTPException(422, str(error)) from error
+    except LLMError as error:
+        logger.error("%s", error)
+        raise HTTPException(503, "Hujjat matni qabul qilinmadi. Bir daqiqadan keyin qayta urinib ko'ring.") from error
+    finally:
+        reading.release()
+    logger.info("upload passages=%d", len(found))  # not the name: it may be private
+    response.set_cookie(
+        OWNER_COOKIE, owner, max_age=LIFETIME_SECONDS, httponly=True, samesite="strict",
+        secure=settings.secure_cookies,
+    )
+    return describe(upload)
+
+
+@app.delete("/api/uploads/{document_id}")
+def delete_upload(document_id: str, owner: Owner = "") -> dict[str, bool]:
+    if not uploads.delete(owner, document_id):
+        raise HTTPException(404, "Bunday hujjat yo'q.")
+    return {"ok": True}
 
 
 app.mount("/static", StaticFiles(directory=STATIC), name="static")

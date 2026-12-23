@@ -26,3 +26,13 @@ def test_a_short_or_cyrillic_code_is_refused_without_showing_it(monkeypatch, cod
     with pytest.raises(ValueError) as failure:
         Settings.from_env()
     assert code not in str(failure.value)
+
+
+def test_the_live_site_accepts_files_only_after_the_paid_tier_is_confirmed(monkeypatch):
+    monkeypatch.delenv("UPLOADS", raising=False)
+    assert Settings.from_env().uploads == "test"
+    monkeypatch.setenv("RENDER", "true")
+    monkeypatch.setenv("ACCESS_CODE", "sinov-kodi-uzun")
+    assert Settings.from_env().uploads == "off"
+    monkeypatch.setenv("UPLOADS", "paid")
+    assert Settings.from_env().uploads == "on"

@@ -13,13 +13,18 @@ ANSWER_MODEL = "gemini-3.5-flash-lite"
 EMBEDDING_MODEL = "gemini-embedding-2"
 DIMENSIONS = 768
 # Paid price in dollars per 1M tokens, checked 2026-12-24 (docs/RESEARCH.md). The free tier costs 0.
-INPUT_PRICE, OUTPUT_PRICE = 0.30, 2.50
+INPUT_PRICE, OUTPUT_PRICE, EMBEDDING_PRICE = 0.30, 2.50, 0.20
+CHARACTERS_PER_TOKEN = 2  # a careful guess for Uzbek and Russian: real texts have more
 TEMPORARY_ERRORS = {500, 502, 503, 504}
 MAX_OUTPUT_TOKENS = 2000  # stops a rambling answer from becoming an expensive one
 TIMEOUT_SECONDS = 20
 ATTEMPTS = 3  # only for quick failures; a timeout is not repeated, it would hold a thread too long
-# Most expensive question possible: about 3,000 tokens in, the longest answer out.
-WORST_CASE_USD = (3_000 * INPUT_PRICE + MAX_OUTPUT_TOKENS * OUTPUT_PRICE) / 1e6
+# Most expensive question possible: about 5,000 tokens in, the longest answer out.
+WORST_CASE_USD = (5_000 * INPUT_PRICE + MAX_OUTPUT_TOKENS * OUTPUT_PRICE) / 1e6
+
+
+def embedding_cost(texts: list[str]) -> float:
+    return sum(map(len, texts)) / CHARACTERS_PER_TOKEN * EMBEDDING_PRICE / 1e6
 
 
 class LLMError(Exception):

@@ -17,6 +17,7 @@ class Passage:
     section: str
     clause: str
     text: str
+    place: str = ""  # shown instead of the clause: "4-sahifa"
 
     @property
     def search_text(self) -> str:
