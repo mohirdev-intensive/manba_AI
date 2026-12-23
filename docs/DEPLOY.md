@@ -45,7 +45,7 @@ Servis **Settings → Auto-Deploy → After CI Checks Pass**. Shunda GitHub'dagi
 4. Birinchi deployda: har safar boshqa soxta IP yozilgan 11 ta so'rovning oxirgisi `429` bilan rad etiladi. O'tib ketsa, `CLIENT_IP_HEADER` noto'g'ri: uni bo'shating, shunda cheklov hammaga umumiy bo'ladi.
 
 Tez tekshiruv: `https://<manzil>/api/collection` da `"code_required":true` bo'lishi kerak. `false` bo'lsa, `ACCESS_CODE` yetib bormagan yoki eski commit ishlab turibdi.
-2026-12-24 dagi sinov: Cloudflare soxta `CF-Connecting-IP` yozilgan so'rovni o'zi `403` bilan rad etadi, shuning uchun shu header tanlandi.
+2026-12-24 dagi sinov: noto'g'ri kod `401`, har safar yangi soxta `X-Forwarded-For` bilan ham 10 tadan keyin `429`. Cloudflare soxta `CF-Connecting-IP` yozilgan so'rovni o'zi `403` bilan rad etadi, shuning uchun shu header tanlandi.
 
 ## 5. Orqaga qaytarish (rollback)
 1. Render'da **Deploys** ro'yxatidan oxirgi yaxshi deployni topib, **Rollback** bosing.
