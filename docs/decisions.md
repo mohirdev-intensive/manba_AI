@@ -4,6 +4,11 @@ Every decision someone could question later: a library, database, architecture,
 hosting, data format, or an approach tried and rejected. Newest first.
 Never edit an old entry: add a new one that supersedes it and say so.
 
+## 2026-12-24 — The source pane opens only on demand
+Why: asked by the developer after trying the page. The chat gets the full width by default; "Manbalar" opens the third part and an arrow at its top closes it. A new question closes it too, so it never shows the sources of an older answer. Supersedes "the source stays visible next to the answer" in "Three-part page".
+Rejected: a pane that is always open (empty most of the time).
+Revisit when: visitors do not notice that sources can be opened.
+
 ## 2026-12-24 — Sample B: every source of an answer side by side
 Why: chosen by the developer. When two documents disagree, both texts are visible at once, and on a phone they open under the answer without leaving the chat. The first step uses the Namuna Bank documents; the upload button appears together with the server part, so the page never shows a button that does nothing.
 Rejected: sample A, one open page with more surrounding text (two conflicting sources have to be opened one after the other).
