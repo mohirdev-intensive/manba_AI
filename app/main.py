@@ -1,9 +1,11 @@
 """Web server. Run locally: uvicorn app.main:app --reload"""
+import asyncio
 import hmac
 import json
 import logging
 import secrets
 import threading
+from collections.abc import AsyncIterator
 from functools import lru_cache
 from typing import Annotated, Literal
 from urllib.parse import unquote
@@ -13,6 +15,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, StringConstraints
+from starlette.requests import ClientDisconnect
 
 from app.answer import Model, Status, answer_question
 from app.chunking import load_folder
@@ -29,7 +32,9 @@ MAX_BODY_BYTES = 10_000
 # Questions wait for the provider in worker threads that all pages share. The cap keeps the site
 # alive when the provider is slow, and keeps the daily budget from being overshot by many at once.
 MAX_QUESTIONS_AT_ONCE = 5
-MAX_UPLOADS_AT_ONCE = 2  # reading a file takes memory, and the free server has 512 MB
+MAX_UPLOADS_AT_ONCE = 1  # reading a file takes memory, and the free server has 512 MB
+RECEIVE_SECONDS = 30  # to send one file
+UPLOADS_PER_DAY = 30  # per visitor: one person must not fill the memory shared by all
 OWNER_COOKIE = "manba_owner"
 SECURITY_HEADERS = {
     "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; "
@@ -51,6 +56,7 @@ budget = DailyBudget(settings.daily_budget_usd)
 stats = DailyStats()
 asking = threading.BoundedSemaphore(MAX_QUESTIONS_AT_ONCE)
 uploads = UploadStore()
+uploads_per_client = RateLimiter(UPLOADS_PER_DAY, window=24 * 60 * 60)
 reading = threading.BoundedSemaphore(MAX_UPLOADS_AT_ONCE)
 
 
@@ -86,6 +92,8 @@ async def protect(request: Request, call_next):
             return JSONResponse({"detail": "So'rov juda katta."}, 413)
     response = await call_next(request)
     response.headers.update(SECURITY_HEADERS)
+    if request.url.path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-store"  # answers may hold private text
     return response
 
 
@@ -237,13 +245,37 @@ def uploads_open(x_consent: Annotated[str, Header()] = "") -> None:
         raise HTTPException(400, "Avval matn yuborilishiga rozilik bering.")
 
 
-async def body(request: Request) -> bytes:
-    return await request.body()
+async def received_file(request: Request) -> AsyncIterator[bytes]:
+    """Takes the only place before the file comes in, so waiting files cannot fill the memory."""
+    if not reading.acquire(blocking=False):
+        raise HTTPException(503, "Hozir boshqa hujjat o'qilmoqda. Bir necha soniyadan keyin urinib ko'ring.")
+    try:
+        if not uploads_per_client.allow(client_ip(request)):
+            raise HTTPException(429, "Bugun juda ko'p hujjat yukladingiz. Ertaga urinib ko'ring.")
+        try:
+            async with asyncio.timeout(RECEIVE_SECONDS):
+                data = await request.body()
+        except (TimeoutError, ClientDisconnect) as error:
+            raise HTTPException(408, "Fayl to'liq kelmadi. Internetni tekshirib, qayta urinib ko'ring.") from error
+        yield data
+    finally:
+        reading.release()
+
+
+def remember_owner(response: Response, owner: str) -> str:
+    """The visitor cannot choose an easy secret: a short one is replaced."""
+    owner = owner if len(owner) >= 40 else secrets.token_urlsafe(32)
+    response.set_cookie(
+        OWNER_COOKIE, owner, max_age=LIFETIME_SECONDS, httponly=True, samesite="strict",
+        secure=settings.secure_cookies,
+    )
+    return owner
 
 
 @app.get("/api/uploads")
-def list_uploads(owner: Owner = "") -> list[dict[str, str]]:
-    return [describe(upload) for upload in uploads.list(owner)]
+def list_uploads(response: Response, owner: Owner = "") -> list[dict[str, str]]:
+    """The page asks this first, so the cookie exists before any upload starts."""
+    return [describe(upload) for upload in uploads.list(remember_owner(response, owner))]
 
 
 # The file is the whole request body, so no form parser is needed. The checks in the decorator
@@ -251,15 +283,14 @@ def list_uploads(owner: Owner = "") -> list[dict[str, str]]:
 @app.post("/api/uploads", dependencies=[Depends(allowed), Depends(uploads_open)])
 def add_upload(
     response: Response,
-    data: Annotated[bytes, Depends(body)],
+    data: Annotated[bytes, Depends(received_file)],
     model: Annotated[Model, Depends(model_or_503)],
     x_file_name: Annotated[str, Header()] = "",
     owner: Owner = "",
 ) -> dict[str, str]:
     if not budget.available():
         raise HTTPException(503, "Bugungi limit tugadi. Ertaga qayta urinib ko'ring.")
-    if not reading.acquire(blocking=False):
-        raise HTTPException(503, "Hozir boshqa hujjat o'qilmoqda. Bir necha soniyadan keyin urinib ko'ring.")
+    owner = remember_owner(response, owner)
     try:
         title = clean_title(unquote(x_file_name))
         uploads.check_room(owner)
@@ -267,20 +298,13 @@ def add_upload(
         texts = [f"{p.section}. {p.text}" for p in found]
         budget.spend(embedding_cost(texts))
         vectors = model.embed_documents([(title, text) for text in texts])
-        owner = owner if len(owner) >= 40 else secrets.token_urlsafe(32)
         upload = uploads.add(owner, title, size, found, vectors)
     except UploadError as error:
         raise HTTPException(422, str(error)) from error
     except LLMError as error:
         logger.error("%s", error)
         raise HTTPException(503, "Hujjat matni qabul qilinmadi. Bir daqiqadan keyin qayta urinib ko'ring.") from error
-    finally:
-        reading.release()
     logger.info("upload passages=%d", len(found))  # not the name: it may be private
-    response.set_cookie(
-        OWNER_COOKIE, owner, max_age=LIFETIME_SECONDS, httponly=True, samesite="strict",
-        secure=settings.secure_cookies,
-    )
     return describe(upload)
 
 

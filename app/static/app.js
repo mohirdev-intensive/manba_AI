@@ -3,6 +3,7 @@ const $ = (id) => document.getElementById(id);
 const CODE_KEY = "manba-access-code";
 const HISTORY_KEY = "manba-history";
 const HISTORY_LIMIT = 100;
+const OWN_LIFETIME = 24 * 60 * 60 * 1000; // the server keeps uploaded documents this long
 const STATUS = {
   answered: "Javob topildi",
   conflict: "Hujjatlar bir-biriga zid",
@@ -53,7 +54,7 @@ async function request(path, options = {}) {
   }
   const body = await response.json().catch(() => ({}));
   if (!response.ok) {
-    const message = typeof body.detail === "string" ? body.detail : "Savol 3 tadan 500 tagacha belgidan iborat bo'lsin.";
+    const message = typeof body.detail === "string" ? body.detail : "Xatolik yuz berdi. Birozdan keyin qayta urinib ko'ring.";
     throw Object.assign(new Error(message), { status: response.status });
   }
   return body;
@@ -143,14 +144,26 @@ async function removeDocument(document) {
       if (error.status !== 404) return alert(error.message); // 404: it is gone already
     }
   }
+  // Its text must not stay in the history of this browser or in the open source pane either.
+  if (cited.includes(document.id)) closeSources();
+  saveHistory(loadHistory().filter((entry) => !entry.sources?.some((s) => s.document_id === document.id)));
   mine = mine.filter((other) => other !== document);
   choose("mine");
 }
 
-async function upload(file) {
-  const row = { title: file.name, state: "O'qilmoqda…" };
+let lastUpload = Promise.resolve();
+
+// The server reads one file at a time, so the next one waits for the one before it.
+function upload(file) {
+  const row = { title: file.name, state: "Navbatda…" };
   mine.push(row);
   choose("mine");
+  lastUpload = lastUpload.then(() => send(file, row));
+}
+
+async function send(file, row) {
+  row.state = "O'qilmoqda…";
+  drawDocuments();
   try {
     const saved = await request("/api/uploads", {
       method: "POST",
@@ -279,8 +292,9 @@ async function ask(question) {
   $("question").value = "";
   const turn = addTurn({ question, status: "waiting" });
   try {
+    const own = chosen === "mine";
     const { status, answer, sources } = await post("/api/ask", { question, collection: chosen });
-    const entry = { question, status, answer, sources, time: Date.now() };
+    const entry = { question, status, answer, sources, own, time: Date.now() };
     saveHistory([entry, ...loadHistory()].slice(0, HISTORY_LIMIT));
     drawTurn(turn, entry);
   } catch (error) {
@@ -300,7 +314,8 @@ async function ask(question) {
 function loadHistory() {
   try {
     const saved = JSON.parse(localStorage.getItem(HISTORY_KEY));
-    return Array.isArray(saved) ? saved : [];
+    const kept = (entry) => !entry.own || Date.now() - entry.time < OWN_LIFETIME;
+    return Array.isArray(saved) ? saved.filter(kept) : [];
   } catch {
     return [];
   }
@@ -518,6 +533,7 @@ try {
     ...info.examples.map((question) => listItem(button(question, () => ask(question)))),
   );
   choose(mine.length ? "mine" : "sample");
+  saveHistory(loadHistory()); // forgets expired answers from uploaded documents
   if (info.code_required && !accessCode) askForCode();
   else showAskForm();
 } catch (error) {

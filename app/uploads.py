@@ -24,7 +24,7 @@ PASSAGE_LENGTH = 900
 MAX_PASSAGES = 90
 MAX_TOTAL_PASSAGES = 5_000  # of all visitors together, about 20 MB of vectors
 LIFETIME_SECONDS = 24 * 60 * 60
-READ_TIMEOUT_SECONDS = 30
+READ_TIMEOUT_SECONDS = 15
 
 HEADING_NUMBER = re.compile(r"\d+\.\s")  # "2. To'lov tartibi"
 CLAUSE_NUMBER = re.compile(r"\d+(?:\.\d+)+\.?\s")  # "2.1. Ijara haqi ..."
@@ -68,7 +68,7 @@ def file_kind(title: str, data: bytes) -> str:
     if not 0 < len(data) <= MAX_FILE_BYTES:
         raise UploadError("size")
     kind = title.rsplit(".", 1)[-1].lower()
-    real = {"pdf": b"%PDF-" in data[:1024], "docx": data[:4] == b"PK\x03\x04", "txt": b"\x00" not in data}
+    real = {"pdf": b"%PDF-" in data[:1024], "docx": data[:4] == b"PK\x03\x04", "txt": b"\x00" not in data or data[:2] in (b"\xff\xfe", b"\xfe\xff")}
     if not real.get(kind):
         raise UploadError("type")
     return kind
@@ -76,7 +76,8 @@ def file_kind(title: str, data: bytes) -> str:
 
 def read_file(title: str, data: bytes) -> tuple[list[Passage], str]:
     kind = file_kind(title, data)
-    # The reader gets no keys: only what Python itself needs to start on Windows.
+    # The reader is not handed our keys, only what Python needs to start on Windows. It is still
+    # the same user on the same computer: this limits accidents, it is not a full sandbox.
     environment = {k: v for k, v in os.environ.items() if k.upper() == "SYSTEMROOT"}
     try:
         done = subprocess.run(
@@ -106,8 +107,9 @@ def split_blocks(title: str, blocks: list[dict], by_clause: bool = False) -> lis
             fits = last and last["group"] == block["group"] and len(last["text"]) + len(text) < PASSAGE_LENGTH
             if fits and not (by_clause and _starts_clause(text, last["text"])):
                 last["text"] += "\n" + text
+                last["end"] = block["number"]
             else:
-                parts.append({**block, "text": text})
+                parts.append({**block, "text": text, "end": block["number"]})
     document_id = f"u-{secrets.token_hex(8)}"
     return [
         Passage(
@@ -118,10 +120,18 @@ def split_blocks(title: str, blocks: list[dict], by_clause: bool = False) -> lis
             section=part["section"],
             clause=str(number),
             text=part["text"],
-            place=part["place"],
+            place=_place(part),
         )
         for number, part in enumerate(parts, start=1)
     ]
+
+
+def _place(part: dict) -> str:
+    """ "4-sahifa" stays as it is; lines and paragraphs get their numbers: "3–5-qator"."""
+    if not part["number"]:
+        return part["place"]
+    end = f"–{part['end']}" if part["end"] != part["number"] else ""
+    return f"{part['number']}{end}-{part['place']}"
 
 
 def _starts_clause(line: str, before: str) -> bool:

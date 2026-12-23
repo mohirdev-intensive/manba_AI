@@ -1,4 +1,6 @@
 import io
+import json
+import time
 import zipfile
 from pathlib import Path
 from urllib.parse import quote
@@ -9,6 +11,7 @@ from fastapi.testclient import TestClient
 
 from app import main, uploads
 from app.config import Settings
+from app.limits import RateLimiter
 from app.llm import DIMENSIONS, LLMError, Usage
 from app.uploads import UploadError, UploadStore, clean_title, read_file
 
@@ -28,7 +31,6 @@ class FakeModel:
         return np.ones((len(items), DIMENSIONS), dtype=np.float32)
 
     def generate_json(self, instructions, content, schema):
-        import json
         first = json.loads(content)["passages"][0]["id"]
         return {"status": "answered", "answer": "Javob.", "sources": [first]}, Usage(1, 1)
 
@@ -95,6 +97,70 @@ def test_a_zip_bomb_is_not_unpacked():
     assert failure.value.code == "too_long"
 
 
+def word(*paragraphs):
+    """A Word file whose body is the given XML."""
+    source = zipfile.ZipFile(io.BytesIO(DOCX))
+    file = io.BytesIO()
+    with zipfile.ZipFile(file, "w", zipfile.ZIP_DEFLATED) as archive:
+        for name in source.namelist():
+            content = source.read(name)
+            if name == "word/document.xml":
+                start = content.index(b"<w:body>") + len(b"<w:body>")
+                content = content[:start] + "".join(paragraphs).encode() + b"</w:body></w:document>"
+            archive.writestr(name, content)
+    return file.getvalue()
+
+
+def run(text):
+    return f"<w:r><w:t>{text}</w:t></w:r>"
+
+
+def heading(text):
+    return f'<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr>{run(text)}</w:p>'
+
+
+def test_a_huge_heading_does_not_multiply_the_cost():
+    paragraphs = [f"<w:p>{run(f'{n}. Qisqa xatboshi')}</w:p>" for n in range(60)]
+    with pytest.raises(UploadError):
+        read_file("a.docx", word(heading("A" * 200_000), *paragraphs))
+    passages, _ = read_file("a.docx", word(heading("A" * 5_000), *paragraphs))
+    assert max(len(p.section) for p in passages) == 200
+
+
+def test_word_text_that_is_easy_to_miss_is_read():
+    passages, _ = read_file("a.docx", word(
+        f"<w:p>{run('Ijara haqi ')}<w:ins>{run('500 dollar')}</w:ins><w:del><w:r><w:delText>400</w:delText></w:r></w:del></w:p>",
+        f"<w:sdt><w:sdtContent><w:p>{run('Shakldagi maydon')}</w:p></w:sdtContent></w:sdt>",
+        heading("Muddat: 12 oy"),
+        heading("Imzo"),
+    ))
+    text = " ".join(p.text for p in passages)
+    assert "Ijara haqi 500 dollar" in text and "400" not in text
+    assert "Shakldagi maydon" in text
+    assert "Muddat: 12 oy" in text and "Imzo" in text
+
+
+def test_joined_lines_show_a_range():
+    passages, _ = read_file("a.txt", "\n".join(f"{n}-qatordagi gap." for n in range(1, 13)).encode())
+    assert [p.place for p in passages] == ["1–12-qator"]
+    clauses, _ = read_file("a.txt", b"1.1. Birinchi band.\n1.2. Ikkinchi band.")
+    assert [p.place for p in clauses] == ["1-qator", "2-qator"]
+
+
+def test_notepad_unicode_files_are_read():
+    passages, _ = read_file("a.txt", "Kutubxona dushanba kuni yopiq.".encode("utf-16"))
+    assert "dushanba" in passages[0].text
+
+
+@pytest.mark.parametrize("data", [b"a\n\n" * 3_000_000, b"So'z bilan gap. " * 600_000])
+def test_a_huge_text_file_is_refused_quickly(data):
+    start = time.monotonic()
+    with pytest.raises(UploadError) as failure:
+        read_file("a.txt", data)
+    assert failure.value.code == "too_long"
+    assert time.monotonic() - start < 5
+
+
 def test_a_file_that_never_finishes_is_stopped(monkeypatch):
     monkeypatch.setattr(uploads, "READ_TIMEOUT_SECONDS", 0.001)
     with pytest.raises(UploadError):
@@ -111,7 +177,7 @@ def test_no_text_is_lost_when_long_text_is_split():
 def test_only_the_owner_sees_asks_and_deletes():
     owner, stranger = TestClient(main.app), TestClient(main.app)
     document = send(owner).json()["id"]
-    assert ask(owner).json()["sources"][0]["place"] == "1-xatboshi"
+    assert ask(owner).json()["sources"][0]["place"] == "1–3-qator"
     assert owner.get(f"/api/documents/{document}").status_code == 200
 
     send(stranger, "boshqa.txt", b"Boshqa odamning hujjati shu yerda.")
@@ -154,6 +220,34 @@ def test_the_server_itself_checks_consent_the_code_and_the_switch(monkeypatch):
     monkeypatch.setattr(main, "settings", Settings(access_code="sinov-kodi-uzun"))
     assert send(client).status_code == 401
     assert client.get("/api/uploads").json() == []
+
+
+def test_the_cookie_exists_before_the_first_upload():
+    """Otherwise two first uploads at once would get two owners, and one file would be lost."""
+    client = TestClient(main.app)
+    client.get("/api/uploads")
+    before = client.cookies[main.OWNER_COOKIE]
+    send(client)
+    assert client.cookies[main.OWNER_COOKIE] == before
+
+
+def test_dropping_the_cookie_does_not_lift_the_daily_limit(monkeypatch):
+    monkeypatch.setattr(main, "uploads_per_client", RateLimiter(3))
+    assert [send(TestClient(main.app)).status_code for _ in range(4)] == [200] * 3 + [429]
+
+
+def test_a_second_file_is_refused_before_it_is_received():
+    client = TestClient(main.app)
+    assert main.reading.acquire(blocking=False)
+    try:
+        assert send(client).status_code == 503
+    finally:
+        main.reading.release()
+    assert send(client).status_code == 200
+
+
+def test_private_answers_are_not_cached():
+    assert TestClient(main.app).get("/api/uploads").headers["cache-control"] == "no-store"
 
 
 def test_a_sixth_file_is_refused():

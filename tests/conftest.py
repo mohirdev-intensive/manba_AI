@@ -11,6 +11,7 @@ def fresh_server(monkeypatch):
     """Tests do not depend on the developer's .env or on each other's counters."""
     monkeypatch.setattr(main, "settings", Settings())
     monkeypatch.setattr(main, "per_client", RateLimiter(10))
+    monkeypatch.setattr(main, "uploads_per_client", RateLimiter(30))
     monkeypatch.setattr(main, "everyone", RateLimiter(60))
     monkeypatch.setattr(main, "budget", DailyBudget(0.30))
     monkeypatch.setattr(main, "stats", DailyStats())
