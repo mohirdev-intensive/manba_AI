@@ -11,6 +11,10 @@ const STATUS = {
   waiting: "Qidirilmoqda…",
 };
 
+let info; // the sample collection, from the server
+let chosen = "sample"; // which documents answer: "sample" or "mine"
+let mine = []; // { id, title, size } or, while a file is read or refused, { title, state, bad }
+let cited = [];
 let accessCode = sessionStorage.getItem(CODE_KEY) ?? "";
 
 function element(tag, className, text) {
@@ -67,7 +71,7 @@ function askForCode(message = "") {
   sessionStorage.removeItem(CODE_KEY);
   accessCode = "";
   $("ask-form").hidden = true;
-  $("examples-block").hidden = true;
+  $("examples-block").hidden = $("empty-mine").hidden = true;
   $("access-form").hidden = false;
   $("access-error").textContent = message;
   $("access-code").focus();
@@ -75,7 +79,13 @@ function askForCode(message = "") {
 
 function showAskForm() {
   $("ask-form").hidden = false;
-  $("examples-block").hidden = $("turns").children.length > 0;
+  showHints();
+}
+
+function showHints() {
+  const locked = $("ask-form").hidden || $("turns").children.length > 0;
+  $("examples-block").hidden = locked || chosen !== "sample";
+  $("empty-mine").hidden = locked || chosen !== "mine" || mine.length > 0;
 }
 
 function clause({ clause: number, text }) {
@@ -85,11 +95,84 @@ function clause({ clause: number, text }) {
 }
 
 function markCited(sources) {
-  const cited = new Set(sources.map((source) => source.document_id));
-  for (const item of $("documents").querySelectorAll("button")) {
-    item.classList.toggle("cited", cited.has(item.dataset.id));
-  }
+  cited = sources.map((source) => source.document_id);
+  drawDocuments();
   $("documents").querySelector(".cited")?.scrollIntoView({ block: "nearest" });
+}
+
+function drawDocuments() {
+  const own = chosen === "mine";
+  const list = own ? mine : info?.documents ?? [];
+  $("set-mine").setAttribute("aria-pressed", own);
+  $("set-sample").setAttribute("aria-pressed", !own);
+  $("documents-toggle").textContent = `Hujjatlar (${list.length})`;
+  $("collection-name").textContent = own ? "Mening hujjatlarim." : `${info?.name ?? ""}.`;
+  $("collection-note").textContent = own ? "Javob faqat siz yuklagan hujjatlardan olinadi." : info?.note ?? "";
+  $("documents").replaceChildren(
+    ...list.map((document) => {
+      const { id, title, size, state, bad } = document;
+      const name = button(own ? title : readable(title), () => openDocument(id), "name");
+      name.disabled = !id;
+      name.append(element("small", "", state ?? (size ? `Tayyor, ${size}` : "Tayyor")));
+      const item = listItem(name);
+      item.classList.toggle("cited", cited.includes(id));
+      item.classList.toggle("bad", Boolean(bad));
+      if (own && (id || bad)) {
+        const remove = button("×", () => removeDocument(document), "remove");
+        remove.title = id ? "Hujjatni o'chirish" : "Xabarni yopish";
+        remove.setAttribute("aria-label", `${remove.title}: ${title}`);
+        item.append(remove);
+      }
+      return item;
+    }),
+  );
+}
+
+function choose(collection) {
+  chosen = collection;
+  drawDocuments();
+  showHints();
+}
+
+async function removeDocument(document) {
+  if (document.id) {
+    if (!confirm(`"${document.title}" o'chirilsinmi?`)) return;
+    try {
+      await request(`/api/uploads/${encodeURIComponent(document.id)}`, { method: "DELETE" });
+    } catch (error) {
+      if (error.status !== 404) return alert(error.message); // 404: it is gone already
+    }
+  }
+  mine = mine.filter((other) => other !== document);
+  choose("mine");
+}
+
+async function upload(file) {
+  const row = { title: file.name, state: "O'qilmoqda…" };
+  mine.push(row);
+  choose("mine");
+  try {
+    const saved = await request("/api/uploads", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/octet-stream",
+        "X-File-Name": encodeURIComponent(file.name),
+        "X-Consent": "yes",
+        "X-Access-Code": accessCode,
+      },
+      body: file,
+    });
+    delete row.state;
+    Object.assign(row, saved);
+  } catch (error) {
+    if (error.status === 401) {
+      mine = mine.filter((other) => other !== row);
+      askForCode(error.message);
+    }
+    Object.assign(row, { state: `Xato: ${error.message}`, bad: true });
+  }
+  drawDocuments();
+  showHints();
 }
 
 const loadDocument = (id) => request(`/api/documents/${encodeURIComponent(id)}`);
@@ -112,7 +195,7 @@ function sourceItem(source) {
       const { clauses } = await loadDocument(source.document_id);
       const place = clauses.findIndex((item) => item.clause === source.clause);
       const neighbour = (item) =>
-        item ? [element("p", "", `${item.clause}. ${keepSums(item.text)}`)] : [];
+        item ? [element("p", "", source.place ? keepSums(item.text) : `${item.clause}. ${keepSums(item.text)}`)] : [];
       quote.replaceChildren(
         ...neighbour(clauses[place - 1]), cited, ...neighbour(clauses[place + 1]),
       );
@@ -125,8 +208,8 @@ function sourceItem(source) {
   }, "open");
 
   box.append(
-    element("h3", "", readable(source.document)),
-    element("p", "place", `${source.clause}-band, ${source.effective_date} dan kuchda`),
+    element("h3", "", source.place ? source.document : readable(source.document)),
+    element("p", "place", source.place || `${source.clause}-band, ${source.effective_date} dan kuchda`),
     quote,
     around,
   );
@@ -183,8 +266,8 @@ function addTurn(entry) {
     return shown;
   }
   const turn = element("section", "turn");
-  $("examples-block").hidden = true;
   $("turns").append(turn);
+  showHints();
   drawTurn(turn, entry);
   return turn;
 }
@@ -196,7 +279,7 @@ async function ask(question) {
   $("question").value = "";
   const turn = addTurn({ question, status: "waiting" });
   try {
-    const { status, answer, sources } = await post("/api/ask", { question });
+    const { status, answer, sources } = await post("/api/ask", { question, collection: chosen });
     const entry = { question, status, answer, sources, time: Date.now() };
     saveHistory([entry, ...loadHistory()].slice(0, HISTORY_LIMIT));
     drawTurn(turn, entry);
@@ -309,8 +392,9 @@ async function openDocument(id, citedClause) {
   $("document").showModal();
   try {
     const { title, effective_date, clauses } = await loadDocument(id);
-    $("document-title").textContent = readable(title);
-    $("document-date").textContent = `${effective_date} dan kuchda`;
+    const own = !effective_date;
+    $("document-title").textContent = own ? title : readable(title);
+    $("document-date").textContent = own ? "Hujjatdan o'qilgan matn" : `${effective_date} dan kuchda`;
     let section;
     let cited;
     for (const item of clauses) {
@@ -318,7 +402,7 @@ async function openDocument(id, citedClause) {
         section = item.section;
         body.append(element("h3", "", section));
       }
-      const row = clause(item);
+      const row = own ? element("p", "clause plain", keepSums(item.text)) : clause(item);
       if (item.clause === citedClause) {
         row.classList.add("cited");
         cited = row;
@@ -388,7 +472,7 @@ $("theme").addEventListener("click", () => {
 labelThemeButton();
 
 $("documents-toggle").addEventListener("click", () => {
-  const expanded = $("documents").classList.toggle("expanded");
+  const expanded = document.querySelector(".side").classList.toggle("expanded");
   $("documents-toggle").setAttribute("aria-expanded", expanded);
 });
 
@@ -398,27 +482,42 @@ $("history-clear").addEventListener("click", () => {
   showHistory();
 });
 
+$("set-mine").addEventListener("click", () => choose("mine"));
+$("set-sample").addEventListener("click", () => choose("sample"));
+
+$("upload-open").addEventListener("click", () => {
+  if (info?.uploads === "off") return alert("Hujjat yuklash bu saytda hali yoqilmagan.");
+  if (!$("access-form").hidden) return askForCode("Avval kirish kodini kiriting.");
+  $("upload-form").reset();
+  $("upload-send").disabled = true;
+  $("upload-window").showModal();
+});
+$("upload-cancel").addEventListener("click", () => $("upload-window").close());
+$("upload-form").addEventListener("change", () => {
+  $("upload-send").disabled = !($("upload-agree").checked && $("upload-file").files.length);
+});
+$("upload-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const [file] = $("upload-file").files;
+  if (!file || !$("upload-agree").checked) return;
+  $("upload-window").close();
+  location.hash = "";
+  upload(file);
+});
+
 addEventListener("hashchange", showView);
 
 try {
-  const info = await request("/api/collection");
-  $("collection-name").textContent = `${info.name}.`;
-  $("collection-note").textContent = info.note;
+  [info, mine] = await Promise.all([request("/api/collection"), request("/api/uploads")]);
+  $("set-sample").textContent = info.name;
+  $("upload-notice").textContent =
+    info.uploads === "test"
+      ? "Sinov rejimi: bepul xizmatda Google bu matndan foydalanishi mumkin, shuning uchun faqat o'ylab topilgan hujjat yuklang."
+      : "Maxfiy yoki shaxsiy ma'lumotli hujjat yuklamang.";
   $("examples").append(
-    ...info.examples.map((question) =>
-      listItem(
-        button(question, () => ask(question)),
-      ),
-    ),
+    ...info.examples.map((question) => listItem(button(question, () => ask(question)))),
   );
-  $("documents-title").textContent = $("documents-toggle").textContent = `Hujjatlar (${info.documents.length})`;
-  $("documents").append(
-    ...info.documents.map(({ id, title }) => {
-      const item = button(readable(title), () => openDocument(id));
-      item.dataset.id = id;
-      return listItem(item);
-    }),
-  );
+  choose(mine.length ? "mine" : "sample");
   if (info.code_required && !accessCode) askForCode();
   else showAskForm();
 } catch (error) {

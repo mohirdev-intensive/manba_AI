@@ -12,9 +12,13 @@
 <body>
   <aside class="side">
     <h1 class="brand"><img src="/static/icon.svg" alt="" width="30" height="30"> manba_AI</h1>
+    <button id="upload-open" class="upload" type="button">+ Hujjat yuklash</button>
     <button id="documents-toggle" class="toggle" type="button" aria-expanded="false" aria-controls="documents">Hujjatlar</button>
-    <h2 id="documents-title">Hujjatlar</h2>
-    <ul id="documents" aria-labelledby="documents-title"></ul>
+    <div class="sets" role="group" aria-label="Qaysi hujjatlardan javob olinsin">
+      <button id="set-mine" type="button" aria-pressed="false">Mening</button>
+      <button id="set-sample" type="button" aria-pressed="true"></button>
+    </div>
+    <ul id="documents" aria-label="Hujjatlar"></ul>
     <a class="to-history" href="#tarix">Savollar tarixi</a>
   </aside>
 
@@ -38,6 +42,11 @@
           <p class="hint">Sayt hozircha faqat taklif qilinganlar uchun ochiq.</p>
           <p id="access-error" class="error" role="alert"></p>
         </form>
+
+        <section id="empty-mine" hidden>
+          <h2>O'z hujjatingizdan javob oling</h2>
+          <p>PDF, Word yoki matn faylini yuklang, keyin savol bering. Javobda sahifa yoki bo'lim ko'rsatiladi.</p>
+        </section>
 
         <section id="examples-block" hidden>
           <h2>Namuna savollar</h2>
@@ -110,6 +119,20 @@
       <button id="document-close" type="button" class="quiet">Yopish</button>
     </div>
     <div id="document-body"></div>
+  </dialog>
+
+  <dialog id="upload-window" class="upload-window" aria-labelledby="upload-title">
+    <form id="upload-form">
+      <h2 id="upload-title">Hujjat yuklash</h2>
+      <p class="hint">PDF, Word (.docx) yoki matn (.txt). 5 tagacha fayl, har biri 10 MB va taxminan 30 betgacha. Skaner qilingan rasm o'qilmaydi.</p>
+      <input id="upload-file" type="file" accept=".pdf,.docx,.txt" aria-label="Fayl tanlash">
+      <p class="warning"><strong>Hujjat matni Google xizmatiga yuboriladi.</strong> <span id="upload-notice"></span> Fayl 24 soatdan keyin yoki server qayta ishga tushganda o'chadi. Uni faqat siz ko'rasiz.</p>
+      <label class="agree"><input id="upload-agree" type="checkbox"> Tushundim, hujjat matni yuborilishiga roziman</label>
+      <div class="actions">
+        <button id="upload-cancel" type="button" class="quiet">Bekor qilish</button>
+        <button id="upload-send" type="submit" disabled>Yuklash</button>
+      </div>
+    </form>
   </dialog>
 
   <noscript><p class="error">Sahifa ishlashi uchun JavaScript kerak.</p></noscript>
