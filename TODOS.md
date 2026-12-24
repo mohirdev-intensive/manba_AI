@@ -1,6 +1,6 @@
 ## Now
 Phase 4: Stage 3 (0.3.0) is finished; the site is live at https://manba-ai.onrender.com. Deadline: 2026-12-27.
-Next step: Stage 4 (0.4.0), document upload and the three-part page. The page and uploads (PDF, Word, text) work locally and passed an independent review after fixes; next: fix mixed Latin and Cyrillic answers, quality test again, then a large file on the Linux server.
+Next step: Stage 4 (0.4.0), document upload and the three-part page. The page and uploads (PDF, Word, text) work locally and passed an independent review after fixes; next: fix mixed Latin and Cyrillic answers, quality test again, then a large file on Render. The tests, uploads included, pass on Linux in GitHub.
 
 ## Open
 - [ ] Developer: check the 10 fresh questions in eval/holdout.json
