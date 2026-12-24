@@ -33,6 +33,8 @@ def test_the_live_site_accepts_files_only_after_the_paid_tier_is_confirmed(monke
     assert Settings.from_env().uploads == "test"
     monkeypatch.setenv("RENDER", "true")
     monkeypatch.setenv("ACCESS_CODE", "sinov-kodi-uzun")
+    assert Settings.from_env().uploads == "samples"
+    monkeypatch.setenv("UPLOADS", "off")
     assert Settings.from_env().uploads == "off"
     monkeypatch.setenv("UPLOADS", "paid")
     assert Settings.from_env().uploads == "on"

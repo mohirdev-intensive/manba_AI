@@ -45,7 +45,7 @@ flowchart LR
 
 Tekshiruv manba haqiqatan mavjudligini kafolatlaydi, lekin javob unga to'liq mosligini emas. Moslik 40 savolli testda o'lchanadi.
 
-### Hujjat yuklash (jonli saytda faqat pullik Gemini rejasida, `UPLOADS=paid`)
+### Hujjat yuklash (bepul rejadagi jonli saytda faqat `documents/namuna-fayllar`, istalgan fayl `UPLOADS=paid` bilan)
 1. Foydalanuvchi ogohlantirishni o'qib, rozilik beradi. Rozilikni server ham tekshiradi.
 2. Server turi, soni (5 tagacha) va hajmini (10 MB gacha) tekshiradi, matnni alohida jarayonda oladi (`app/extract.py`: `pypdf`, `python-docx`; vaqt va xotira chegarasi bor, API kalit berilmaydi). Matn 81 000 belgidan oshsa, o'qish darhol to'xtaydi. Server bir vaqtda bitta faylni qabul qiladi va o'qiydi, bir odam kuniga 30 ta fayl yuklay oladi. Asl fayl saqlanmaydi.
 3. Matn raqamli band, topilmasa sahifa, sarlavha yoki xatboshi bo'yicha bo'linadi (`app/uploads.py`); embeddinglar xotirada turadi. PDF manbasida sahifa, Word'da bo'lim nomi ko'rsatiladi. Savol faqat tanlangan to'plamdan qidiriladi.

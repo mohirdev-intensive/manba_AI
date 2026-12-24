@@ -10,14 +10,14 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import main, uploads
-from app.config import Settings
+from app.config import SAMPLE_FILES, Settings
 from app.limits import RateLimiter
 from app.llm import DIMENSIONS, LLMError, Usage
 from app.uploads import UploadError, UploadStore, clean_title, read_file
 
 FILES = Path(__file__).parent / "files"  # invented documents
-PDF = (FILES / "ijara-shartnomasi.pdf").read_bytes()
-DOCX = (FILES / "bino-qoidalari.docx").read_bytes()
+PDF = (SAMPLE_FILES / "ijara-shartnomasi.pdf").read_bytes()
+DOCX = (SAMPLE_FILES / "bino-qoidalari.docx").read_bytes()
 TEXT = "Kutubxona dushanba kuni yopiq.\n\nKitob 14 kunga beriladi.".encode()
 
 
@@ -248,6 +248,42 @@ def test_a_second_file_is_refused_before_it_is_received():
 
 def test_private_answers_are_not_cached():
     assert TestClient(main.app).get("/api/uploads").headers["cache-control"] == "no-store"
+
+
+def test_on_the_free_tier_only_our_own_files_are_accepted(monkeypatch):
+    monkeypatch.setattr(main, "settings", Settings(uploads="samples"))
+    sent = []
+    monkeypatch.setattr(FakeModel, "embed_documents", lambda self, items: sent.append(items) or np.ones((len(items), DIMENSIONS), dtype=np.float32))
+    client = TestClient(main.app)
+
+    assert send(client).status_code == 403
+    assert send(client, "ijara-shartnomasi.pdf", PDF).status_code == 403
+    assert sent == []
+
+    added = client.post("/api/uploads/samples/ijara-shartnomasi.pdf")
+    assert added.status_code == 200 and added.json()["size"] == "3 sahifa"
+    assert client.post("/api/uploads/samples/ijara-shartnomasi.pdf").json() == added.json()
+    assert len(sent) == len(client.get("/api/uploads").json()) == 1
+    assert ask(client).json()["sources"][0]["place"] == "1-sahifa"
+    assert TestClient(main.app).get("/api/uploads").json() == []
+
+
+@pytest.mark.parametrize("name", ["files.json", "boshqa.pdf", "..%2F..%2FREADME.md", "..%5C..%5C.env"])
+def test_a_sample_name_cannot_reach_other_files(name):
+    assert TestClient(main.app).post(f"/api/uploads/samples/{name}").status_code in (404, 405)
+
+
+def test_samples_follow_the_same_rules(monkeypatch):
+    path = "/api/uploads/samples/bino-qoidalari.docx"
+    monkeypatch.setattr(main, "settings", Settings(uploads="samples", access_code="uzun-maxfiy-kod"))
+    assert TestClient(main.app).post(path).status_code == 401
+    monkeypatch.setattr(main, "settings", Settings(uploads="off"))
+    assert TestClient(main.app).post(path).status_code == 403
+
+
+def test_every_listed_sample_can_be_read():
+    for file in main.sample_files:
+        assert read_file(file["name"], (SAMPLE_FILES / file["name"]).read_bytes())[0]
 
 
 def test_a_sixth_file_is_refused():

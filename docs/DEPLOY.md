@@ -33,7 +33,7 @@ Qiymatlarni faqat Render sahifasiga yozing. Repoga, chatga yoki skrinshotga tush
 | `ACCESS_CODE` | Kirish kodi: kamida 12 ta lotin harfi, raqam yoki belgi, yaxshisi tasodifiy 16 ta. Bo'sh yoki qisqa bo'lsa, server ataylab ishga tushmaydi |
 | `CLIENT_IP_HEADER` | `CF-Connecting-IP` (4-bo'limdagi sinovdan o'tishi kerak) |
 | `DAILY_BUDGET_USD` | Ixtiyoriy, bo'sh bo'lsa 0.30 |
-| `UPLOADS` | Hozir yozilmaydi. `paid` hujjat yuklashni yoqadi, **faqat pullik Gemini rejasi yoqilgandan keyin** |
+| `UPLOADS` | Yozilmasa, saytda faqat ikkita namuna fayl yuklanadi. `off` yuklashni butunlay o'chiradi. `paid` istalgan faylga ruxsat beradi, **faqat pullik Gemini rejasi yoqilgandan keyin** |
 | `PUBLIC_ACCESS` | Hozir yozilmaydi. `true` saytni kodsiz hammaga ochadi, faqat pullik Gemini rejasida |
 
 ## 3. Faqat testlar o'tganda deploy
@@ -66,6 +66,6 @@ Google hujjati bo'yicha, 2026-12-24 da tekshirildi: [billing](https://aistudio.g
 3. https://aistudio.google.com/spend da **Monthly spend cap** ni $5 qiling. U taxminan 10 daqiqa kechikib ishlaydi, shuning uchun kunlik chegara (`DAILY_BUDGET_USD`) ham kerak.
 4. Loyiha yonida "Free" o'rniga pullik daraja (Tier 1) turganini tekshiring.
 5. Render → **Environment** da `UPLOADS` = `paid` qo'shib, qayta deploy qiling.
-6. Faqat o'ylab topilgan fayl bilan sinang: `tests/files/ijara-shartnomasi.pdf`.
+6. Faqat o'ylab topilgan fayl bilan sinang: `documents/namuna-fayllar/ijara-shartnomasi.pdf`.
 
-O'chirish: `UPLOADS` ni o'chirib, qayta deploy qiling. Balans tugasa, shu to'lov hisobiga ulangan hamma kalit to'xtaydi.
+O'chirish: `UPLOADS` ni o'chirib, qayta deploy qiling, shunda faqat namuna fayllar qoladi. Balans tugasa, shu to'lov hisobiga ulangan hamma kalit to'xtaydi.

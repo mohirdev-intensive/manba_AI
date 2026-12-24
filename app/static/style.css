@@ -250,6 +250,11 @@ mark { padding: .1em .05em; background: var(--mark); color: inherit; -webkit-box
 /* Upload window */
 .upload-window { width: min(33rem, calc(100vw - 1.5rem)); padding: 1.4rem; }
 #upload-form { display: grid; gap: .9rem; }
+#upload-form h3 { margin: 0; font-size: 1.05rem; }
+#own-file, #sample-files { display: grid; gap: .7rem; }
+#sample-files ul { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+#sample-files li button { width: 100%; padding: .6rem .9rem; border: 1px solid var(--accent); background: none; color: inherit; text-align: left; }
+#sample-files small { display: block; font-size: .88rem; font-weight: 400; }
 #upload-form .warning { padding: .8rem 1rem; border-radius: 6px; background: var(--quote); }
 #upload-form input[type="file"] { padding: 0; border: 0; font-size: 1rem; }
 .agree { display: flex; gap: .6rem; margin: 0; font-weight: 400; }

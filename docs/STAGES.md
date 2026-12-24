@@ -75,9 +75,11 @@
 - [x] Yuklash oynasi: ogohlantirish, rozilik belgisi, hujjat holati (25–26-dekabr)
 - [x] Katta fayllar bilan kompyuterda xotira va vaqtni o'lchash (Linux serverda hali emas)
 - [x] Aralash tilni tuzatish, inglizcha savol-javob, 40 + 10 + 10 savolni o'lchash
-- [ ] Bepul server xotirasida (512 MB) katta fayl bilan sinash (26-dekabr)
+- [ ] Bepul server xotirasida (512 MB) katta fayl bilan sinash (pullik reja yoqilsa, chunki jonli saytda faqat namuna fayllar bor)
 - [x] Yuklash kodini mustaqil tekshirish (independent review), topilmalar tuzatildi
-- [ ] Dasturchi: pullik reja bo'yicha qaror (26-dekabrgacha)
+- [x] Dasturchi: pullik reja bo'yicha qaror: to'lanmaydi (24-dekabr)
+- [x] Jonli saytda ikkita namuna faylni yuklash (kod va testlar)
+- [ ] Namuna fayllarni jonli saytda sinash
 
 **Tayyor deb hisoblanadi:**
 - [x] O'ylab topilgan PDF va Word fayliga savol berilsa, javob to'g'ri sahifa yoki bo'limni ko'rsatadi

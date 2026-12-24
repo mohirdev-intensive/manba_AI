@@ -5,7 +5,7 @@ import json
 import logging
 import secrets
 import threading
-from collections.abc import AsyncIterator
+from collections.abc import Iterator
 from functools import lru_cache
 from typing import Annotated, Literal
 from urllib.parse import unquote
@@ -19,7 +19,7 @@ from starlette.requests import ClientDisconnect
 
 from app.answer import Model, Status, answer_question
 from app.chunking import load_folder
-from app.config import COLLECTION, DOCUMENTS, INDEX, PROMPT, STATIC, VERSION, Settings
+from app.config import COLLECTION, DOCUMENTS, INDEX, PROMPT, SAMPLE_FILES, STATIC, VERSION, Settings
 from app.limits import DailyBudget, RateLimiter, client_key
 from app.llm import Gemini, LLMError, embedding_cost
 from app.search import load_index
@@ -56,6 +56,7 @@ budget = DailyBudget(settings.daily_budget_usd)
 stats = DailyStats()
 asking = threading.BoundedSemaphore(MAX_QUESTIONS_AT_ONCE)
 uploads = UploadStore()
+sample_files = json.loads((SAMPLE_FILES / "files.json").read_text(encoding="utf-8"))
 uploads_per_client = RateLimiter(UPLOADS_PER_DAY, window=24 * 60 * 60)
 reading = threading.BoundedSemaphore(MAX_UPLOADS_AT_ONCE)
 
@@ -155,6 +156,7 @@ def get_collection() -> dict:
         **collection,
         "code_required": bool(settings.access_code),
         "uploads": settings.uploads,
+        "sample_files": sample_files,
         "documents": [{"id": id, "title": title} for id, title in titles.items()],
     }
 
@@ -241,25 +243,30 @@ def describe(upload: Upload) -> dict[str, str]:
 def uploads_open(x_consent: Annotated[str, Header()] = "") -> None:
     if settings.uploads == "off":
         raise HTTPException(403, "Hujjat yuklash bu saytda hali yoqilmagan.")
+    if settings.uploads == "samples":
+        raise HTTPException(403, "Bu saytda hozircha faqat namuna fayllarni yuklash mumkin.")
     if x_consent != "yes":
         raise HTTPException(400, "Avval matn yuborilishiga rozilik bering.")
 
 
-async def received_file(request: Request) -> AsyncIterator[bytes]:
-    """Takes the only place before the file comes in, so waiting files cannot fill the memory."""
+def place_to_read(request: Request) -> Iterator[None]:
+    """Taken before the file comes in, so waiting files cannot fill the memory."""
     if not reading.acquire(blocking=False):
         raise HTTPException(503, "Hozir boshqa hujjat o'qilmoqda. Bir necha soniyadan keyin urinib ko'ring.")
     try:
         if not uploads_per_client.allow(client_ip(request)):
             raise HTTPException(429, "Bugun juda ko'p hujjat yukladingiz. Ertaga urinib ko'ring.")
-        try:
-            async with asyncio.timeout(RECEIVE_SECONDS):
-                data = await request.body()
-        except (TimeoutError, ClientDisconnect) as error:
-            raise HTTPException(408, "Fayl to'liq kelmadi. Internetni tekshirib, qayta urinib ko'ring.") from error
-        yield data
+        yield
     finally:
         reading.release()
+
+
+async def received_file(request: Request) -> bytes:
+    try:
+        async with asyncio.timeout(RECEIVE_SECONDS):
+            return await request.body()
+    except (TimeoutError, ClientDisconnect) as error:
+        raise HTTPException(408, "Fayl to'liq kelmadi. Internetni tekshirib, qayta urinib ko'ring.") from error
 
 
 def remember_owner(response: Response, owner: str) -> str:
@@ -280,7 +287,7 @@ def list_uploads(response: Response, owner: Owner = "") -> list[dict[str, str]]:
 
 # The file is the whole request body, so no form parser is needed. The checks in the decorator
 # run before the body is read.
-@app.post("/api/uploads", dependencies=[Depends(allowed), Depends(uploads_open)])
+@app.post("/api/uploads", dependencies=[Depends(allowed), Depends(uploads_open), Depends(place_to_read)])
 def add_upload(
     response: Response,
     data: Annotated[bytes, Depends(received_file)],
@@ -288,11 +295,30 @@ def add_upload(
     x_file_name: Annotated[str, Header()] = "",
     owner: Owner = "",
 ) -> dict[str, str]:
+    return describe(read_and_keep(remember_owner(response, owner), unquote(x_file_name), data, model))
+
+
+# The visitor sends only a name from our list, never text, so this is safe on the free tier.
+@app.post("/api/uploads/samples/{name}", dependencies=[Depends(allowed), Depends(place_to_read)])
+def add_sample(
+    name: str, response: Response, model: Annotated[Model, Depends(model_or_503)], owner: Owner = ""
+) -> dict[str, str]:
+    if settings.uploads == "off":
+        raise HTTPException(403, "Hujjat yuklash bu saytda hali yoqilmagan.")
+    if name not in [file["name"] for file in sample_files]:
+        raise HTTPException(404, "Bunday namuna fayl yo'q.")
+    owner = remember_owner(response, owner)
+    for upload in uploads.list(owner):
+        if upload.title == name:
+            return describe(upload)
+    return describe(read_and_keep(owner, name, (SAMPLE_FILES / name).read_bytes(), model))
+
+
+def read_and_keep(owner: str, file_name: str, data: bytes, model: Model) -> Upload:
     if not budget.available():
         raise HTTPException(503, "Bugungi limit tugadi. Ertaga qayta urinib ko'ring.")
-    owner = remember_owner(response, owner)
     try:
-        title = clean_title(unquote(x_file_name))
+        title = clean_title(file_name)
         uploads.check_room(owner)
         found, size = read_file(title, data)
         texts = [f"{p.section}. {p.text}" for p in found]
@@ -305,7 +331,7 @@ def add_upload(
         logger.error("%s", error)
         raise HTTPException(503, "Hujjat matni qabul qilinmadi. Bir daqiqadan keyin qayta urinib ko'ring.") from error
     logger.info("upload passages=%d", len(found))  # not the name: it may be private
-    return describe(upload)
+    return upload
 
 
 @app.delete("/api/uploads/{document_id}")

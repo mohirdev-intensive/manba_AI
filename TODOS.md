@@ -1,15 +1,14 @@
 ## Now
 Phase 4: Stage 4 (0.4.0) is built: document upload, the three-part page and English questions. Deadline: 2026-12-27.
-0.4.0 is live, uploads are switched off there. Next step: the paid Gemini tier decision and a large file on Render.
+Sample files for the live site are coded and tested, not released. Blocked: since the evening of 2026-12-24 Gemini often answers 403 ("eligible paid billing account in a supported region"); find out why, then release 0.4.1.
 
 ## Open
 - [ ] Developer: check the 10 fresh questions in eval/holdout.json
-- [ ] Try a large file on Render after uploads are switched on
+- [ ] Find out why Gemini refuses the key (403), check the live site too
 - [ ] Developer: check the 10 English questions in eval/english.json
 - [ ] Next version: login with roles
 - [ ] Developer: answer questions 15-17 in docs/OPEN_QUESTIONS.md
 - [ ] Developer: open the live site on a real phone and ask one question
-- [ ] Decide on the paid Gemini tier before submission (26-27 December)
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage

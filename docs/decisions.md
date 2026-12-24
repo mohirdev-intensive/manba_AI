@@ -4,6 +4,12 @@ Every decision someone could question later: a library, database, architecture,
 hosting, data format, or an approach tried and rejected. Newest first.
 Never edit an old entry: add a new one that supersedes it and say so.
 
+## 2026-12-24 — No paid Gemini tier: the live site accepts only our two sample files
+Why: Google asked this account for at least $30, not the usual $5, and it is not refundable; a few hundred questions need cents. Our invented files may go to the free tier, so a visitor can still see the main idea live: a file is really read and the answer names its page.
+How it is kept safe: the visitor sends only a name from our list, never text; the server refuses any other file.
+Rejected: paying $30; accepting any file on the free tier, where Google may use the text.
+Revisit when: the minimum drops or the project gets real users.
+
 ## 2026-12-24 — Code checks the language of every answer, and questions may be in English
 Why: 1 to 3 of 50 answers kept a word from another language ("25 000 so'm" in a Russian answer), and one live answer was half Cyrillic. A prompt alone did not stop it. Now code finds such words and asks the model once more; if the second answer is no better, the first one is shown, because its facts are right.
 English was added in the same place. Measured: 10/10 new English questions, 10/10 earlier fresh ones, 39/40 of the main set (the missing one hit the free limit of 15 questions a minute and was right when asked alone).

@@ -154,27 +154,27 @@ async function removeDocument(document) {
 let lastUpload = Promise.resolve();
 
 // The server reads one file at a time, so the next one waits for the one before it.
-function upload(file) {
+function upload(file, sample = false) {
   const row = { title: file.name, state: "Navbatda…" };
   mine.push(row);
   choose("mine");
-  lastUpload = lastUpload.then(() => send(file, row));
+  lastUpload = lastUpload.then(() => send(file, row, sample));
 }
 
-async function send(file, row) {
+async function send(file, row, sample) {
   row.state = "O'qilmoqda…";
   drawDocuments();
   try {
-    const saved = await request("/api/uploads", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/octet-stream",
-        "X-File-Name": encodeURIComponent(file.name),
-        "X-Consent": "yes",
-        "X-Access-Code": accessCode,
-      },
-      body: file,
-    });
+    const headers = { "X-Access-Code": accessCode };
+    const own = {
+      ...headers,
+      "Content-Type": "application/octet-stream",
+      "X-File-Name": encodeURIComponent(file.name),
+      "X-Consent": "yes",
+    };
+    const saved = sample
+      ? await request(`/api/uploads/samples/${encodeURIComponent(file.name)}`, { method: "POST", headers })
+      : await request("/api/uploads", { method: "POST", headers: own, body: file });
     delete row.state;
     Object.assign(row, saved);
   } catch (error) {
@@ -505,6 +505,9 @@ $("upload-open").addEventListener("click", () => {
   if (!$("access-form").hidden) return askForCode("Avval kirish kodini kiriting.");
   $("upload-form").reset();
   $("upload-send").disabled = true;
+  for (const choice of $("sample-files").querySelectorAll("button")) {
+    choice.disabled = mine.some((document) => document.title === choice.dataset.name && !document.bad);
+  }
   $("upload-window").showModal();
 });
 $("upload-cancel").addEventListener("click", () => $("upload-window").close());
@@ -529,6 +532,23 @@ try {
     info.uploads === "test"
       ? "Sinov rejimi: bepul xizmatda Google bu matndan foydalanishi mumkin, shuning uchun faqat o'ylab topilgan hujjat yuklang."
       : "Maxfiy yoki shaxsiy ma'lumotli hujjat yuklamang.";
+  const onlySamples = info.uploads === "samples";
+  $("own-file").hidden = $("upload-send").hidden = onlySamples;
+  $("sample-note").textContent = onlySamples
+    ? "Bu fayllar o'ylab topilgan. O'z faylingizni yuklash bu saytda o'chiq: bepul rejada Google matndan foydalanishi mumkin."
+    : "Bu fayllar o'ylab topilgan.";
+  $("sample-files").querySelector("ul").append(
+    ...info.sample_files.map(({ name, question }) => {
+      const choice = button(name, () => {
+        $("upload-window").close();
+        location.hash = "";
+        upload({ name }, true);
+      });
+      choice.dataset.name = name;
+      choice.append(element("small", "", `Masalan: ${question}`));
+      return listItem(choice);
+    }),
+  );
   $("examples").append(
     ...info.examples.map((question) => listItem(button(question, () => ask(question)))),
   );
