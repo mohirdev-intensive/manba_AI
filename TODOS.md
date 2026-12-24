@@ -1,6 +1,6 @@
 ## Now
 Phase 4: Stage 4 (0.4.0) is built: document upload, the three-part page and English questions. Deadline: 2026-12-27.
-Next step: push 0.4.0 and press Manual Deploy on Render; then the paid Gemini tier decision and a large file on Render.
+0.4.0 is on GitHub. Next step: press Manual Deploy on Render; then the paid Gemini tier decision and a large file on Render.
 
 ## Open
 - [ ] Developer: check the 10 fresh questions in eval/holdout.json
