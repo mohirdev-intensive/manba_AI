@@ -1,16 +1,16 @@
 ## Now
-Phase 4: Stage 3 (0.3.0) is finished; the site is live at https://manba-ai.onrender.com. Deadline: 2026-12-27.
-Next step: Stage 4 (0.4.0), document upload and the three-part page. The page and uploads (PDF, Word, text) work locally and passed an independent review after fixes; mixed languages are fixed and English questions work. Next: release 0.4.0 with new screenshots, then a large file on Render. The tests, uploads included, pass on Linux in GitHub.
+Phase 4: Stage 4 (0.4.0) is built: document upload, the three-part page and English questions. Deadline: 2026-12-27.
+Next step: push 0.4.0 and press Manual Deploy on Render; then the paid Gemini tier decision and a large file on Render.
 
 ## Open
 - [ ] Developer: check the 10 fresh questions in eval/holdout.json
-- [ ] Stage 4: document upload and the three-part page
+- [ ] Try a large file on Render after uploads are switched on
+- [ ] Developer: check the 10 English questions in eval/english.json
 - [ ] Next version: login with roles
 - [ ] Developer: answer questions 15-17 in docs/OPEN_QUESTIONS.md
 - [ ] Developer: press Manual Deploy on Render, the live site still shows 0.2.0
 - [ ] Developer: open the live site on a real phone and ask one question
 - [ ] Decide on the paid Gemini tier before submission (26-27 December)
-- [ ] Known flaw: some answers mix languages or alphabets; on 2026-12-24 half of a conflict answer came in Uzbek Cyrillic
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
@@ -18,6 +18,7 @@ Next step: Stage 4 (0.4.0), document upload and the three-part page. The page an
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 4: document upload, three-part page, independent review, English questions (0.4.0)
 - [x] Stage 3: page, history, limits, independent review and live site (0.3.0)
 - [x] Stage 2: 40-question quality test, search choice and answer language (0.2.0)
 - [x] Stage 1: question-answering core with checked citations (0.1.0)

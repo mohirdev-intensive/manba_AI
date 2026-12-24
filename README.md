@@ -1,13 +1,13 @@
 <h1 align="center">manba_AI</h1>
 
 <p align="center">
-  Tashkilot hujjatlari bo'yicha savollarga javob beradigan va har javobning manbasini ko'rsatadigan AI yordamchi.<br>
-  <sub>Versiya 0.3.0 · veb · Python, FastAPI, Gemini</sub>
+  O'zingiz yuklagan yoki tashkilot hujjatlari bo'yicha savollarga javob beradigan va har javobning manbasini ko'rsatadigan AI yordamchi.<br>
+  <sub>Versiya 0.4.0 · veb · Python, FastAPI, Gemini</sub>
 </p>
 
 <p align="center"><a href="https://manba-ai.onrender.com"><b>Jonli sayt</b></a> · <a href="#2-qism-dasturchilar-uchun">Dasturchilar uchun</a></p>
 
-> Hujjatlarni hamma ko'ra oladi, savol berish uchun kirish kodi kerak. Sayt 15 daqiqa ishlatilmasa uxlaydi, birinchi ochilishi 1 daqiqacha olishi mumkin.
+> Namuna hujjatlarini hamma ko'ra oladi, savol berish uchun kirish kodi kerak. Jonli saytda hujjat yuklash hozircha o'chiq: u pullik Gemini rejasidan keyin yoqiladi. O'z kompyuteringizda ishlaydi. Sayt 15 daqiqa ishlatilmasa uxlaydi, birinchi ochilishi 1 daqiqacha olishi mumkin.
 
 # 1-qism: mahsulot
 
@@ -16,14 +16,19 @@
 Kerakli qoida ko'pincha o'nlab hujjat ichida bo'ladi. Mijoz liniyada kutib turganda yangi operator uni qo'lda qidiradi,
 ikki operator bir savolga ikki xil javob berishi mumkin. Oddiy AI chat esa manbasiz javob beradi yoki o'ylab topadi.
 
-manba_AI bitta umumiy hujjatlar bazasidan javob beradi, hujjat nomi va bandini ko'rsatadi. Javob hujjatda bo'lmasa,
+manba_AI faqat berilgan hujjatlardan javob beradi, hujjat nomi va aniq joyini ko'rsatadi. Javob hujjatda bo'lmasa,
 "topilmadi" deydi, hujjatlar bir-biriga zid bo'lsa, shuni aytadi.
 
 ## Javob va uning manbasi
 
-<img src="docs/readme/javob.jpg" alt="Ikki hujjat bir-biriga zid bo'lgan savolga javob va ikkala band" width="100%">
+<img src="docs/readme/javob.jpg" alt="Yuklangan ikki hujjat bir-biriga zid bo'lgan savolga javob va ikkala manba" width="100%">
 
-Har javob ostida hujjat nomi, bandi va asl matni turadi, "Hujjatda ko'rish" shu bandni ochadi. Rasmda ikki hujjat turli limit aytgan: tizim bittasini tanlamaydi, ikkalasini ko'rsatadi.
+"Manbalar" bosilsa, o'ngda hujjat nomi, sahifasi yoki bo'limi va asl matni ochiladi. Rasmda yuklangan ikki fayl turli vaqt aytgan: tizim bittasini tanlamaydi, ikkalasini ko'rsatadi. Fayllar o'ylab topilgan.
+
+## O'z hujjatingiz
+
+PDF, Word (.docx) yoki matn fayli: 5 tagacha, har biri 10 MB va taxminan 30 betgacha. Skaner qilingan rasm o'qilmaydi.
+Hujjat matni Google xizmatiga yuboriladi, shuning uchun yuklashdan oldin rozilik so'raladi. Faylni faqat yuklagan odam ko'radi, u ko'pi bilan 24 soat saqlanadi.
 
 ## Telefonda
 
@@ -34,8 +39,8 @@ Savol o'zbekcha, ruscha yoki inglizcha yoziladi. Savollar tarixi faqat shu brauz
 ## Nimasi bilan farq qiladi
 
 Bir kishi va bir necha hujjat uchun ChatGPT yoki NotebookLM yetadi: buni o'zimiz [sinab ko'rdik](docs/RESEARCH.md).
-Bu loyiha tashkilot uchun: umumiy baza, 40 savolda o'lchanadigan sifat, nazorat qilinadigan narx.
-40 savollik testda hammasiga, prompt moslanmagan 10 ta yangi savolda birinchi urinishda 9 tasiga to'g'ri javob berdi. Hujjat va savollarni AI yozgan, shuning uchun haqiqiy hujjatlarda natija pastroq bo'lishi mumkin: [natijalar va cheklovlar](eval/README.md).
+Bu loyihada aniq joyi ko'rsatilgan manba, zidlikni aytish, o'lchanadigan sifat va nazorat qilinadigan narx bor.
+Oxirgi o'lchovda 40 savoldan 39 tasiga (bittasida xizmat javob bermadi) va 10 ta yangi inglizcha savolning hammasiga to'g'ri javob berdi. Namuna hujjatlarida o'lchangan, yuklangan fayllarda faqat qo'lda sinalgan. Hujjat va savollarni AI yozgan, shuning uchun haqiqiy hujjatlarda natija pastroq bo'lishi mumkin: [natijalar va cheklovlar](eval/README.md).
 
 ## Namuna
 

@@ -17,6 +17,21 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-24 — Answers from your own documents (0.4.0)
+Source: developer, 2026-12-24 ("the main idea is that people get answers from their own document")
+
+### Added
+- Upload PDF, Word or text files and ask about them; the source shows the page, section or line.
+- Uploaded files are visible only to the person who sent them and are deleted within 24 hours.
+- Questions and answers in English; the page itself stays in Uzbek.
+- 10 English test questions; results are in `eval/README.md`.
+### Changed
+- The page has three parts: documents, chat, and a source pane that opens on demand.
+- On the live site uploads stay switched off until the paid Gemini tier is on (`UPLOADS=paid`).
+### Fixed
+- An answer that mixes languages or alphabets is written once more.
+- Problems found by an independent review of uploads, such as one small file blocking the whole site.
+
 ## 2026-12-24 — Web page and live site (0.3.0)
 Source: developer, 2026-12-24 (chose design 5, then confirmed that answers and history work on the live site)
 
