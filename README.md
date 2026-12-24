@@ -2,12 +2,12 @@
 
 <p align="center">
   O'zingiz yuklagan yoki tashkilot hujjatlari bo'yicha savollarga javob beradigan va har javobning manbasini ko'rsatadigan AI yordamchi.<br>
-  <sub>Versiya 0.4.0 · veb · Python, FastAPI, Gemini</sub>
+  <sub>Versiya 0.4.1 · veb · Python, FastAPI, Gemini</sub>
 </p>
 
 <p align="center"><a href="https://manba-ai.onrender.com"><b>Jonli sayt</b></a> · <a href="#2-qism-dasturchilar-uchun">Dasturchilar uchun</a></p>
 
-> Namuna hujjatlarini hamma ko'ra oladi, savol berish uchun kirish kodi kerak. Jonli saytda hujjat yuklash hozircha o'chiq: u pullik Gemini rejasidan keyin yoqiladi. O'z kompyuteringizda ishlaydi. Sayt 15 daqiqa ishlatilmasa uxlaydi, birinchi ochilishi 1 daqiqacha olishi mumkin.
+> Namuna hujjatlarini hamma ko'ra oladi, savol berish uchun kirish kodi kerak. Jonli saytda faqat ikkita tayyor namuna faylni yuklab ko'rish mumkin, chunki bepul Gemini rejasida Google matndan foydalanishi mumkin. O'z kompyuteringizda boshqa o'ylab topilgan fayllarni ham yuklash mumkin. Sayt 15 daqiqa ishlatilmasa uxlaydi, birinchi ochilishi 1 daqiqacha olishi mumkin.
 
 # 1-qism: mahsulot
 

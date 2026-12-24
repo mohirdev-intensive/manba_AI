@@ -17,6 +17,14 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-25 — Sample files on the live site (0.4.1)
+Source: developer, 2026-12-24 ("let us take the free way, add the sample files")
+
+### Added
+- Two invented files, a PDF and a Word document, can be uploaded with one click in the upload window.
+### Changed
+- The live site accepts these two files; other files still need the paid Gemini tier.
+
 ## 2026-12-24 — Answers from your own documents (0.4.0)
 Source: developer, 2026-12-24 ("the main idea is that people get answers from their own document")
 
