@@ -61,8 +61,8 @@ Kalit sizib chiqsa, avval AI Studio'da eski kalitni o'chiring, keyin yangisini R
 ## 6. Pullik Gemini rejasi va hujjat yuklash
 Google hujjati bo'yicha, 2026-12-24 da tekshirildi: [billing](https://aistudio.google.com/docs/billing), [shartlar](https://aistudio.google.com/docs/terms). Tartib muhim: `UPLOADS` eng oxirida yoziladi.
 
-1. https://aistudio.google.com/projects da sayt kaliti turgan loyihani topib, **Set up billing** ni bosing. Birinchi to'lov odatda kamida $5, qaytarilmaydi va 12 oy amal qiladi.
-2. Billing sahifasidagi **auto-reload** o'chiq bo'lsin: balans tugasa, kartadan yana pul yechilmaydi.
+1. https://aistudio.google.com/projects da sayt kaliti turgan loyihani topib, **Set up billing** ni bosing. Birinchi to'lov odatda kamida $5, lekin Google ba'zi hisoblardan ko'proq so'raydi (2026-12-24 da bizga $30 chiqdi). U qaytarilmaydi va 12 oy amal qiladi.
+2. To'lov oynasida **Auto-reload** boshidan yoqilgan turadi, uni o'chiring: balans tugasa, kartadan yana pul yechilmaydi.
 3. https://aistudio.google.com/spend da **Monthly spend cap** ni $5 qiling. U taxminan 10 daqiqa kechikib ishlaydi, shuning uchun kunlik chegara (`DAILY_BUDGET_USD`) ham kerak.
 4. Loyiha yonida "Free" o'rniga pullik daraja (Tier 1) turganini tekshiring.
 5. Render → **Environment** da `UPLOADS` = `paid` qo'shib, qayta deploy qiling.
