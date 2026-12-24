@@ -39,6 +39,8 @@ Qiymatlarni faqat Render sahifasiga yozing. Repoga, chatga yoki skrinshotga tush
 ## 3. Faqat testlar o'tganda deploy
 Servis **Settings → Auto-Deploy → After CI Checks Pass**. Shunda GitHub'dagi testlar yiqilsa, yangi versiya chiqmaydi.
 
+Bu sozlama ko'rinmasa, servis repo havolasi orqali ochilgan bo'lishi mumkin: Render bunday servisni [faqat qo'lda deploy qiladi](https://render.com/docs/deploys) (2026-12-24 da tekshirildi). Hozirgi sayt o'zi yangilanmaydi, shuning uchun har push'dan keyin GitHub'da testlar o'tganini ko'ring, **Manual Deploy → Deploy latest commit** ni bosing va `/health` dagi versiyani tekshiring.
+
 ## 4. Har deploydan keyin tekshirish
 1. `https://<manzil>/health` `VERSION` faylidagi raqamni qaytaradi.
 2. Noto'g'ri kirish kodi o'tmaydi, to'g'ri kod bilan savolga manbali javob keladi.
