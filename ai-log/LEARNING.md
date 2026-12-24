@@ -156,3 +156,11 @@
 - **Muqobil:** Promptni yana kuchaytirish. Arzon, lekin xato kamayadi, yo'qolmaydi.
 - **Tekshiruv savoli:** Eski test 40/40 ko'rsatgan, lekin aralash javoblar bor edi. Test nega buni sezmagan?
 - **Holat:** needs review
+
+## 2026-12-24 — Teg nima uchun kerak
+- **Faza / stage:** 4 / 4-bosqich
+- **Qaror / vaziyat:** Har versiyaga teg qo'yiladi (`v0.4.0`).
+- **Nega:** Teg bitta commitga doimiy nom beradi. Orqaga qaytarish kerak bo'lsa, "ishlagan versiya"ni commitlar orasidan qidirmaymiz.
+- **Muqobil:** Faqat commit. Texnik jihatdan yetadi, lekin qaysi biri chiqarilgan versiya ekani ko'rinmaydi.
+- **Tekshiruv savoli:** Nega har versiyaga teg qo'yamiz, commitning o'zi yetmaydimi?
+- **Holat:** understood (dasturchi: "teg unga ishora qiladi, ya'ni commitga nom bergandek")
