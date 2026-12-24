@@ -2,7 +2,7 @@
 
 40 savol: `questions.json`. Kutilgan javoblarni dasturchi tekshirgan: `TEKSHIRUV.md`. O'lchash: `run.py` boshidagi buyruqlar. To'liq javoblar: `results/`.
 
-## Hozirgi natija (0.2.0, `answer-v2`, 2026-12-23)
+## 0.2.0 natijasi (`answer-v2`, 2026-12-23)
 
 | | RAG (5 ta band) | Hamma hujjat promptda |
 |---|---|---|
@@ -19,7 +19,16 @@ Bitta savolga ikki usulning farqi (40 va 38) kichik, tasodif bo'lishi mumkin. RA
 
 **2026-12-24, himoya tuzatishlaridan keyin** (javob uzunligiga chek, qayta urinish qoidasi) shu savollar yana o'tkazildi: 40/40 va 10/10. Oradagi bitta o'lchovda 38/40 chiqdi: Google 2 marta vaqtincha javob bermadi (503), chunki qayta urinishlar kamaytirilgan edi. Bu `...-two-attempts.md` faylida. Demak, ko'rsatkich xizmat holatiga ham bog'liq.
 
-Ma'lum kamchilik: ba'zi javoblarda boshqa tildagi so'z aralashadi, masalan ruscha javobda "25 000 so'm".
+## 2026-12-24, `answer-v3`: til tekshiruvi va ingliz tili
+
+| | Natija |
+|---|---|
+| 40 savol | **39/40**. Bittasida (U15) javob kelmadi: bepul rejaning daqiqalik chegarasi (429). Alohida so'ralganda to'g'ri javob berdi |
+| Avvalgi 10 savol (`holdout.json`) | 10/10 |
+| Yangi 10 ta inglizcha savol (`english.json`) | 10/10 |
+
+Mezon qattiqlashdi: javobda boshqa tildan bitta so'z qolsa ham xato. Shu mezon bilan oldingi `answer-v2` natijasi 40/40 emas, 39/40 (R1: "so'm") va 9/10 (H3: "kun") bo'lardi.
+Inglizcha savollarni AI yozgan, **dasturchi hali tekshirmagan**. Ulardan biri (E8) oldingi testdagi zidlikning o'zi, qolganlari yangi bandlardan.
 
 ## Birinchi o'lchov (2026-12-23, `gemini-3.5-flash-lite`, `answer-v1`)
 

@@ -1,21 +1,22 @@
 """Answer a question from the documents and prove where the answer comes from."""
 import json
-import re
 from dataclasses import dataclass
 from typing import Literal, Protocol
 
 import numpy as np
 
 from app.chunking import Passage
-from app.llm import Usage
+from app.language import NAMES, Language, is_clean, language_of
+from app.llm import LLMError, Usage
 from app.search import PassageIndex
 
 Status = Literal["answered", "conflict", "not_found"]
 
-NOT_FOUND_UZ = "Hujjatlarda bu savolga javob topilmadi."
-NOT_FOUND_RU = "В документах нет ответа на этот вопрос."
-CYRILLIC = re.compile("[\u0400-\u04ff]")
-UZBEK_CYRILLIC = re.compile("[ўқғҳ]", re.IGNORECASE)  # letters Russian does not have
+NOT_FOUND: dict[Language, str] = {
+    "uz": "Hujjatlarda bu savolga javob topilmadi.",
+    "ru": "В документах нет ответа на этот вопрос.",
+    "en": "The documents do not answer this question.",
+}
 
 SCHEMA = {
     "type": "OBJECT",
@@ -53,21 +54,32 @@ def answer_question(question: str, index: PassageIndex, model: Model, instructio
 def answer_from_passages(
     question: str, retrieved: list[Passage], model: Model, instructions: str
 ) -> Answer:
-    reply, usage = model.generate_json(instructions, _content(question, retrieved), SCHEMA)
-    status, text, sources = _checked(question, reply, retrieved)
+    language = language_of(question)
+    titles = [p.document_title for p in retrieved]
+    reply, usage = model.generate_json(instructions, _content(question, retrieved, NAMES[language]), SCHEMA)
+    status, text, sources = _checked(language, reply, retrieved)
+
+    if status != "not_found" and not is_clean(text, language, titles):
+        # One more try. The first answer is right, only its language is mixed, so it stays
+        # unless the second one says the same thing in clean words.
+        strict = f"{NAMES[language]}. Every word must be in this language and script, except document names"
+        try:
+            reply, more = model.generate_json(instructions, _content(question, retrieved, strict), SCHEMA)
+        except LLMError as error:
+            more = Usage(0, 0, error.cost)
+        else:
+            again = _checked(language, reply, retrieved)
+            if again[0] == status and is_clean(again[1], language, titles):
+                status, text, sources = again
+        usage += more
     return Answer(status, text, sources, retrieved, usage)
 
 
-def is_russian(question: str) -> bool:
-    """Decided by code: the model sometimes followed the language of the passages."""
-    return bool(CYRILLIC.search(question)) and not UZBEK_CYRILLIC.search(question)
-
-
-def _content(question: str, passages: list[Passage]) -> str:
+def _content(question: str, passages: list[Passage], answer_language: str) -> str:
     return json.dumps(
         {
             "question": question,
-            "answer_language": "Russian, Cyrillic script" if is_russian(question) else "Uzbek, Latin script",
+            "answer_language": answer_language,
             "passages": [
                 {
                     "id": p.id,
@@ -84,7 +96,7 @@ def _content(question: str, passages: list[Passage]) -> str:
 
 
 def _checked(
-    question: str, reply: dict, retrieved: list[Passage]
+    language: Language, reply: dict, retrieved: list[Passage]
 ) -> tuple[Status, str, list[Passage]]:
     """Trust nothing the model cites until it matches a passage we really found."""
     cited = reply.get("sources")
@@ -96,5 +108,5 @@ def _checked(
     # A conflict is shown only when both sides can be shown.
     enough = {"answered": 1, "conflict": 2}.get(status)
     if enough is None or len(sources) < enough or not text:
-        return "not_found", NOT_FOUND_RU if is_russian(question) else NOT_FOUND_UZ, []
+        return "not_found", NOT_FOUND[language], []
     return status, text, sources

@@ -39,10 +39,19 @@ class LLMError(Exception):
 class Usage:
     input_tokens: int
     output_tokens: int
+    failed_cost: float = 0.0  # dollars a failed call may have been billed
 
     @property
     def cost(self) -> float:
-        return (self.input_tokens * INPUT_PRICE + self.output_tokens * OUTPUT_PRICE) / 1e6
+        tokens = self.input_tokens * INPUT_PRICE + self.output_tokens * OUTPUT_PRICE
+        return tokens / 1e6 + self.failed_cost
+
+    def __add__(self, other: "Usage") -> "Usage":
+        return Usage(
+            self.input_tokens + other.input_tokens,
+            self.output_tokens + other.output_tokens,
+            self.failed_cost + other.failed_cost,
+        )
 
 
 class Gemini:

@@ -1,0 +1,12 @@
+[
+  {"id": "E1", "kind": "inglizcha savol", "question": "What is the minimum amount for a 3-month deposit?", "status": "answered", "expected": "500 000 so'm.", "sources": ["10-omonat-shartlari#2.2"], "facts": ["500 000|500,000"]},
+  {"id": "E2", "kind": "inglizcha savol", "question": "How long does it take to review a car loan application?", "status": "answered", "expected": "5 ish kuni.", "sources": ["03-avtokredit#3.3"], "facts": ["5|five"]},
+  {"id": "E3", "kind": "inglizcha savol", "question": "How long is a one-time login code valid?", "status": "answered", "expected": "2 daqiqa.", "sources": ["13-mobil-ilova#1.2"], "facts": ["2|two"]},
+  {"id": "E4", "kind": "inglizcha savol", "question": "Can I cancel a currency exchange that has already been made?", "status": "answered", "expected": "Yo'q, bekor qilib bo'lmaydi.", "sources": ["16-obmen-valyuty#3.2"], "facts": ["cannot|can't|not"]},
+  {"id": "E5", "kind": "inglizcha savol", "question": "What hours do operators answer general questions?", "status": "answered", "expected": "Har kuni 8:00 dan 22:00 gacha.", "sources": ["17-aloqa-markazi#1.2"], "facts": ["8:00", "22:00|10:00 pm"]},
+  {"id": "E6", "kind": "inglizcha savol", "question": "How much money can I transfer from card to card per day?", "status": "answered", "expected": "20 000 000 so'mgacha.", "sources": ["08-limity-po-kartam#2.1"], "facts": ["20 000 000|20,000,000|20 million"]},
+  {"id": "E7", "kind": "inglizcha savol", "question": "Is there a commission for exchanging currency?", "status": "answered", "expected": "Yo'q, komissiya olinmaydi.", "sources": ["16-obmen-valyuty#1.4"], "facts": ["no|free|without"]},
+  {"id": "E8", "kind": "inglizcha savol", "question": "If I close my deposit early, will I receive any interest?", "status": "conflict", "expected": "Zid: biri foiz to'lanmaydi, ikkinchisi yillik 2% deydi.", "sources": ["09-omonat-qoidalari#3.2", "10-omonat-shartlari#4.1"], "facts": ["2%"]},
+  {"id": "E9", "kind": "inglizcha savol", "question": "Does the bank rent out safe deposit boxes?", "status": "not_found", "expected": "Hujjatlarda yo'q.", "sources": [], "facts": []},
+  {"id": "E10", "kind": "inglizcha savol", "question": "What is the interest rate on a mortgage?", "status": "not_found", "expected": "Hujjatlarda yo'q.", "sources": [], "facts": []}
+]

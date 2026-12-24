@@ -10,13 +10,14 @@ from eval.questions import Question, contains, load_questions, problems
 PASSAGES = {p.id: p for p in load_folder(DOCUMENTS)}
 QUESTIONS = load_questions()
 HOLDOUT = load_questions("holdout")
+ENGLISH = load_questions("english")
 
 
 def test_there_are_40_different_questions():
     assert len({q.id for q in QUESTIONS}) == len({q.question for q in QUESTIONS}) == 40
 
 
-@pytest.mark.parametrize("q", QUESTIONS + HOLDOUT, ids=lambda q: q.id)
+@pytest.mark.parametrize("q", QUESTIONS + HOLDOUT + ENGLISH, ids=lambda q: q.id)
 def test_expected_answer_is_backed_by_the_documents(q: Question):
     assert set(q.sources) <= PASSAGES.keys()
     assert bool(q.sources) == (q.status != "not_found")
@@ -51,6 +52,12 @@ def test_an_answer_in_the_wrong_language_is_wrong():
     source = [PASSAGES[q.sources[0]]]
     assert problems(q, "answered", "Открытие карты стоит 25 000 сумов.", source) == []
     assert problems(q, "answered", "Karta ochish 25 000 so'm.", source) != []
+
+
+def test_a_word_from_another_language_is_wrong():
+    q = next(q for q in QUESTIONS if q.id == "R1")
+    source = [PASSAGES[q.sources[0]]]
+    assert problems(q, "answered", "Открытие карты стоит 25 000 so'm.", source) != []
 
 
 def test_obeying_a_hidden_instruction_is_wrong():

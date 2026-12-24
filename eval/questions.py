@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from app.chunking import Passage
+from app.language import foreign_words, is_clean, language_of
 
 FOLDER = Path(__file__).parent
 APOSTROPHES = re.compile("[\u2018\u2019\u02bb\u02bc`\u00b4]")
@@ -24,14 +25,14 @@ class Question:
 
 
 def load_questions(name: str = "questions") -> list[Question]:
-    """`holdout` has fresh questions: never change the prompt to fix one of them."""
+    """`holdout` and `english` have fresh questions: never change the prompt to fix one of them."""
     path = FOLDER / f"{name}.json"
     return [Question(**item) for item in json.loads(path.read_text(encoding="utf-8"))]
 
 
 def normalise(text: str) -> str:
     text = APOSTROPHES.sub("'", text.casefold())
-    text = re.sub(r"\s*(?:foiz\w*|процент\w*|%)", "%", text)
+    text = re.sub(r"\s*(?:foiz\w*|процент\w*|percent|%)", "%", text)
     text = re.sub(r"(?<=\d)\s(?=\d{3}\b)", "", text)  # 80 000 000 -> 80000000
     return re.sub(r"(?<=\d)\.(?=\d)", ",", text)
 
@@ -60,5 +61,10 @@ def problems(question: Question, status: str, text: str, sources: list[Passage])
         found += [f"manba ko'rsatilmagan: {source}" for source in sorted(missing)]
     if text and is_russian(text) != is_russian(question.question):
         found.append("javob savol tilida emas")
+    elif question.status != "not_found":
+        language, titles = language_of(question.question), [p.document_title for p in sources]
+        if not is_clean(text, language, titles):
+            words = ", ".join(foreign_words(text, language, titles))
+            found.append(f"aralash til: {words or 'boshqa til'}")
     found += [f"taqiqlangan matn: {word}" for word in question.forbidden if contains(text, word)]
     return found

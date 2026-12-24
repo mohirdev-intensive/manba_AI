@@ -10,7 +10,7 @@ VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 DOCUMENTS = ROOT / "documents" / "namuna-bank"
 COLLECTION = DOCUMENTS / "collection.json"
 INDEX = ROOT / "index" / "namuna-bank.npz"
-PROMPT = ROOT / "prompts" / "answer-v2.md"
+PROMPT = ROOT / "prompts" / "answer-v3.md"
 STATIC = Path(__file__).parent / "static"
 
 

@@ -4,7 +4,8 @@ import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
-from app.answer import NOT_FOUND_RU, NOT_FOUND_UZ, is_russian
+from app.answer import NOT_FOUND
+from app.language import foreign_words, is_clean, language_of
 from app.llm import Gemini, LLMError, Usage
 from app.main import app, index, model_or_503
 
@@ -54,7 +55,7 @@ def test_an_invented_source_is_dropped(ask):
 
 def test_an_answer_with_only_invented_sources_becomes_not_found(ask):
     body = ask(reply("answered", "99-yoq#9.9", answer="Ishonchli yolg'on.")).json()
-    assert body == {"status": "not_found", "answer": NOT_FOUND_UZ, "sources": []}
+    assert body == {"status": "not_found", "answer": NOT_FOUND["uz"], "sources": []}
 
 
 def test_a_conflict_needs_both_sides(ask):
@@ -63,15 +64,74 @@ def test_a_conflict_needs_both_sides(ask):
 
 def test_not_found_is_said_in_the_language_of_the_question(ask):
     body = ask(reply("not_found", answer="taxmin"), question="Какой срок ипотеки?").json()
-    assert body["answer"] == NOT_FOUND_RU
+    assert body["answer"] == NOT_FOUND["ru"]
 
 
 @pytest.mark.parametrize(
-    ("question", "russian"),
-    [("Karta necha pul?", False), ("Сколько стоит карта?", True), ("Карта қанча туради?", False)],
+    ("question", "language"),
+    [
+        ("Karta necha pul?", "uz"),
+        ("Kreditni erta yopsam bo'ladimi", "uz"),
+        ("Ipoteka", "uz"),
+        ("Сколько стоит карта?", "ru"),
+        ("Карта қанча туради?", "uz"),
+        ("How much does a card cost?", "en"),
+        ("Is there a fee?", "en"),
+    ],
 )
-def test_the_answer_language_follows_the_question(question, russian):
-    assert is_russian(question) is russian
+def test_the_answer_language_follows_the_question(question, language):
+    assert language_of(question) == language
+
+
+def test_words_in_the_wrong_script_are_found():
+    title = "Лимиты по картам"
+    assert foreign_words("Limit 8 000 000 сумов в день.", "uz", []) == ["сумов", "день"]
+    assert foreign_words("Срок 30 kun, стоимость 25 000 so'm.", "ru", []) == ["kun", "so'm"]
+    assert foreign_words(f"{title} hujjatida SMS haqida yozilgan.", "uz", [title]) == []
+    assert foreign_words("SMS от Namuna Bank с PIN-кодом", "ru", []) == []
+    assert not is_clean("Karta ochish 25 000 so'm turadi va bepul emas.", "en", [])
+    assert is_clean("Opening a card costs 25 000 so'm.", "en", [])
+
+
+class TwoReplies(FakeModel):
+    def __init__(self, *replies):
+        super().__init__()
+        self.replies = list(replies)
+
+    def generate_json(self, instructions, content, schema):
+        answer = self.replies.pop(0)
+        if isinstance(answer, Exception):
+            raise answer
+        return answer, Usage(10, 5)
+
+
+MIXED = "Limit 8 000 000 сумов в день."
+
+
+@pytest.mark.parametrize(
+    ("second", "shown"),
+    [
+        (reply("answered", "02-tariflar#1.2", answer="Kuniga 8 000 000 so'm."), "Kuniga 8 000 000 so'm."),
+        (reply("answered", "02-tariflar#1.2", answer="Yana сумов."), MIXED),
+        (reply("not_found"), MIXED),
+        (LLMError("HTTP 503"), MIXED),
+    ],
+)
+def test_a_mixed_answer_is_written_once_more(second, shown):
+    model = TwoReplies(reply("answered", "02-tariflar#1.2", answer=MIXED), second)
+    app.dependency_overrides[model_or_503] = lambda: model
+    try:
+        body = TestClient(app).post("/api/ask", json={"question": "Bir kunlik limit qancha?"}).json()
+    finally:
+        app.dependency_overrides.clear()
+    assert body["answer"] == shown and body["status"] == "answered"
+    assert model.replies == []
+
+
+def test_both_tries_are_paid():
+    total = Usage(10, 5) + Usage(20, 5, failed_cost=0.01)
+    assert (total.input_tokens, total.output_tokens) == (30, 10)
+    assert total.cost > 0.01
 
 
 @pytest.mark.parametrize("question", ["", "  a ", "x" * 501])
