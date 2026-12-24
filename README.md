@@ -29,7 +29,7 @@ Har javob ostida hujjat nomi, bandi va asl matni turadi, "Hujjatda ko'rish" shu 
 
 <img src="docs/readme/telefon.jpg" alt="Shu javobning telefon o'lchamidagi ko'rinishi" width="300">
 
-Savol o'zbekcha yoki ruscha yoziladi. Savollar tarixi faqat shu brauzerda saqlanadi, serverga yuborilmaydi.
+Savol o'zbekcha, ruscha yoki inglizcha yoziladi. Savollar tarixi faqat shu brauzerda saqlanadi, serverga yuborilmaydi.
 
 ## Nimasi bilan farq qiladi
 

@@ -148,3 +148,11 @@
 - **Muqobil:** Faqat o'z testlarimizga ishonish. Tezroq, lekin bu muammolar jonli saytda chiqardi.
 - **Tekshiruv savoli:** Hamma test o'tsa, kod xavfsiz degani bo'ladimi? Nega?
 - **Holat:** needs review
+
+## 2026-12-24 — Promptga ishonma, natijani kod bilan tekshir
+- **Faza / stage:** 4 / 4-bosqich
+- **Qaror / vaziyat:** Modelga "faqat bitta tilda yoz" deyilgan edi, lekin u ba'zan boshqa tildagi so'zni qoldirardi. Endi kod javobni tekshiradi va kerak bo'lsa qayta yozdiradi.
+- **Nega:** Prompt iltimos, kafolat emas. Kod esa har safar bir xil ishlaydi. Xuddi shu usul bilan manbalar ham tekshiriladi.
+- **Muqobil:** Promptni yana kuchaytirish. Arzon, lekin xato kamayadi, yo'qolmaydi.
+- **Tekshiruv savoli:** Eski test 40/40 ko'rsatgan, lekin aralash javoblar bor edi. Test nega buni sezmagan?
+- **Holat:** needs review

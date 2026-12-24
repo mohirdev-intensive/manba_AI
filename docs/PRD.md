@@ -44,7 +44,7 @@ Bular maqsad, natija emas. O'lchangan raqam past chiqsa, o'shasi yoziladi.
 ## 5. Funksional talablar
 | ID | Talab | Muhimlik |
 |---|---|---|
-| F1 | Hujjatlar bo'yicha o'zbekcha va ruscha savolga qisqa javob | Must |
+| F1 | Hujjatlar bo'yicha o'zbekcha, ruscha va inglizcha savolga shu tilda qisqa javob | Must |
 | F2 | Har javobda hujjat nomi va bandi; bosilsa asl matn ochiladi | Must |
 | F3 | Javob hujjatda bo'lmasa, "topilmadi" deydi, taxmin qilmaydi | Must |
 | F4 | Ikki hujjat bir-biriga zid bo'lsa, shuni aytadi va ikkala manbani ko'rsatadi | Must |

@@ -4,6 +4,14 @@ Every decision someone could question later: a library, database, architecture,
 hosting, data format, or an approach tried and rejected. Newest first.
 Never edit an old entry: add a new one that supersedes it and say so.
 
+## 2026-12-24 — Code checks the language of every answer, and questions may be in English
+Why: 1 to 3 of 50 answers kept a word from another language ("25 000 so'm" in a Russian answer), and one live answer was half Cyrillic. A prompt alone did not stop it. Now code finds such words and asks the model once more; if the second answer is no better, the first one is shown, because its facts are right.
+English was added in the same place. Measured: 10/10 new English questions, 10/10 earlier fresh ones, 39/40 of the main set (the missing one hit the free limit of 15 questions a minute and was right when asked alone).
+Cost: a mixed answer is paid for twice. The page itself stays in Uzbek; translating it waits for the next version.
+Rejected: changing letters by code (it cannot translate Russian words), a language-detection library (short questions confuse it, a word list is enough for three languages).
+Limit: a very short English question without words like "how" or "is" is answered in Uzbek.
+Revisit when: a fourth language is needed.
+
 ## 2026-12-24 — Upload limits are applied before the work, not after it (independent review)
 Why: a fresh reviewer found no way to see another visitor's document, but one small file could stop the site. A 37 KB Word file with a huge heading would have spent $1.20 against the $0.30 daily budget, a 10 MB text file kept the server busy for 44 seconds, and ten unfinished uploads held 100 MB.
 Changed: the reader stops at 81,000 characters (about 30 pages), a heading is cut to 200 characters, one file is received and read at a time, a visitor may upload 30 files a day, and the cookie is set before the first upload. The same attacks were repeated after the fix: every oversized file is refused in under 2 seconds, and ten unfinished uploads take 13 MB. Word text that was silently lost (tracked insertions, form fields, headings with nothing under them) is now read, and text files show line ranges.
