@@ -1,6 +1,6 @@
 ## Now
-Phase 4, deadline 2026-12-27. 0.4.2 is ready and tagged locally, not pushed: the sample files upload and are answered without the embedding model.
-Next: push and deploy with the developer's permission, then test both samples and about 5 Namuna Bank questions live.
+Phase 4, deadline 2026-12-27. 0.4.2 is pushed, not deployed yet: the sample files upload and are answered without the embedding model.
+Next: the developer deploys it in Render, then tests both samples and about 5 Namuna Bank questions live.
 
 ## Open
 - [ ] Developer: check the 8 questions in eval/samples.json
