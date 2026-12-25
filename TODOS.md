@@ -1,13 +1,13 @@
 ## Now
-Phase 4, deadline 2026-12-27. 0.5.0 is ready and tagged locally, not pushed: phone layout C, page language switch, own files with a warning. 0.4.2 is live and works.
-Next: push and deploy with the developer's permission, check it on the real phone, then PORTFOLIO.md.
+Phase 5, deadline 2026-12-27. 0.5.0 is live with UPLOADS=free: phone layout C, page language switch, own files with a warning.
+Next: the developer checks it on the real phone (own PDF or Word file, keyboard), then PORTFOLIO.md.
 
 ## Open
 - [ ] Developer: check the 8 questions in eval/samples.json
 - [ ] Russian answers sometimes say "сом" instead of "сум"
 - [ ] Developer: check the 10 fresh questions in eval/holdout.json
 - [ ] Find out why Gemini refuses the embedding model from the developer's computer (403)
-- [ ] Developer: add UPLOADS=free in Render, then check 0.5.0 on the real phone
+- [ ] Developer: check 0.5.0 on the real phone, with an own PDF or Word file
 - [ ] Developer: read the Russian and English page texts in app/static/texts.js
 - [ ] Developer: check the 10 English questions in eval/english.json
 - [ ] Next version: login with roles
