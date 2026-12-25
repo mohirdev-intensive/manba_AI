@@ -348,7 +348,9 @@ def read_and_keep(owner: str, file_name: str, data: bytes, model: Model) -> Uplo
         title = clean_title(file_name)
         uploads.check_room(owner)
         found, size = read_file(title, data)
-        upload = uploads.add(owner, title, size, found, embed(title, found, model))
+        # A short file may never need a search, so it uploads even when the provider refuses us.
+        vectors = embed(title, found, model) if len(found) > FEW_PASSAGES else None
+        upload = uploads.add(owner, title, size, found, vectors)
     except UploadError as error:
         raise HTTPException(422, str(error)) from error
     except LLMError as error:

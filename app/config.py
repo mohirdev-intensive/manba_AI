@@ -17,10 +17,10 @@ STATIC = Path(__file__).parent / "static"
 
 MIN_CODE_LENGTH = 12
 
-# The free Gemini tier may use the text it is sent, so other people's files need the paid tier.
-# "on": the paid tier is active, visitors upload their own files. "samples": the live site on the
-# free tier, only our invented files. "test": the developer's computer, any invented file.
-UploadMode = Literal["on", "samples", "test", "off"]
+# The free Gemini tier may use the text it is sent, so visitors must be told before they upload.
+# "on": the paid tier is active. "free": own files on the free tier, with a warning to accept.
+# "samples": only our invented files, the live site's default. "test": the developer's computer.
+UploadMode = Literal["on", "free", "samples", "test", "off"]
 
 
 @dataclass(frozen=True)
@@ -43,7 +43,7 @@ class Settings:
             raise ValueError("Set ACCESS_CODE, or PUBLIC_ACCESS=true to let anyone ask")
         on_host = bool(os.environ.get("RENDER"))
         choice = os.environ.get("UPLOADS", "").strip()
-        modes: dict[str, UploadMode] = {"paid": "on", "off": "off"}
+        modes: dict[str, UploadMode] = {"paid": "on", "free": "free", "off": "off"}
         return cls(
             gemini_api_key=os.environ.get("GEMINI_API_KEY", "").strip(),
             access_code=code,

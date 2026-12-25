@@ -6,7 +6,7 @@ export default {
     "Eng ko'p so'ralgan bandlar": "Самые частые пункты",
     "Eng ko'p so'ralgan mavzular": "Самые частые темы",
     "Faqat shu brauzerda saqlanadi, boshqalar ko'rmaydi. O'z hujjatlaringizdan olingan javoblar 24 soatdan keyin o'chadi.": "Хранится только в этом браузере, другие этого не видят. Ответы по вашим документам удаляются через 24 часа.",
-    "Fayl 24 soatdan keyin yoki server qayta ishga tushganda o'chadi. Uni faqat siz ko'rasiz.": "Файл удаляется через 24 часа или при перезапуске сервера. Его видите только вы.",
+    "Fayl 24 soatdan keyin yoki server qayta ishga tushganda o'chadi. Bu saytda uni faqat siz ko'rasiz.": "Файл удаляется через 24 часа или при перезапуске сервера. На этом сайте его видите только вы.",
     "Fayl tanlash": "Выбрать файл",
     "Hali savol bermagansiz.": "Вы ещё не задавали вопросов.",
     "Har savol alohida tushuniladi. Savol Google xizmatiga yuboriladi va uni odamlar o'qishi mumkin: shaxsiy ma'lumot yozmang.": "Каждый вопрос рассматривается отдельно. Вопрос отправляется в сервис Google, и его могут прочитать люди: не пишите личные данные.",
@@ -116,7 +116,8 @@ export default {
     "Savollar juda tez-tez yuborildi. Bir daqiqadan keyin urinib ko'ring.": "Вопросы отправляются слишком часто. Попробуйте через минуту.",
     "Serverda hozir joy yo'q. Keyinroq urinib ko'ring.": "На сервере сейчас нет места. Попробуйте позже.",
     "So'rov juda katta.": "Слишком большой запрос.",
-    "Xizmat hozircha sozlanmagan.": "Сервис пока не настроен."
+    "Xizmat hozircha sozlanmagan.": "Сервис пока не настроен.",
+    "Sayt bepul rejada ishlaydi: Google bu matndan o'z mahsulotlarini yaxshilash uchun foydalanishi va uni odamlar o'qishi mumkin. Maxfiy yoki shaxsiy ma'lumotli hujjat yuklamang.": "Сайт работает на бесплатном тарифе: Google может использовать этот текст для улучшения своих продуктов, и его могут прочитать люди. Не загружайте документы с секретными или личными данными."
   },
   "en": {
     "+ Hujjat yuklash": "+ Upload a document",
@@ -125,7 +126,7 @@ export default {
     "Eng ko'p so'ralgan bandlar": "Most asked clauses",
     "Eng ko'p so'ralgan mavzular": "Most asked topics",
     "Faqat shu brauzerda saqlanadi, boshqalar ko'rmaydi. O'z hujjatlaringizdan olingan javoblar 24 soatdan keyin o'chadi.": "Kept only in this browser, nobody else can see it. Answers from your own documents are deleted after 24 hours.",
-    "Fayl 24 soatdan keyin yoki server qayta ishga tushganda o'chadi. Uni faqat siz ko'rasiz.": "The file is deleted after 24 hours or when the server restarts. Only you can see it.",
+    "Fayl 24 soatdan keyin yoki server qayta ishga tushganda o'chadi. Bu saytda uni faqat siz ko'rasiz.": "The file is deleted after 24 hours or when the server restarts. On this site only you can see it.",
     "Fayl tanlash": "Choose a file",
     "Hali savol bermagansiz.": "You have not asked anything yet.",
     "Har savol alohida tushuniladi. Savol Google xizmatiga yuboriladi va uni odamlar o'qishi mumkin: shaxsiy ma'lumot yozmang.": "Each question is answered on its own. It is sent to a Google service and people may read it: do not write personal data.",
@@ -235,6 +236,7 @@ export default {
     "Savollar juda tez-tez yuborildi. Bir daqiqadan keyin urinib ko'ring.": "Questions were sent too quickly. Try again in a minute.",
     "Serverda hozir joy yo'q. Keyinroq urinib ko'ring.": "The server has no room right now. Try again later.",
     "So'rov juda katta.": "The request is too large.",
-    "Xizmat hozircha sozlanmagan.": "The service is not set up yet."
+    "Xizmat hozircha sozlanmagan.": "The service is not set up yet.",
+    "Sayt bepul rejada ishlaydi: Google bu matndan o'z mahsulotlarini yaxshilash uchun foydalanishi va uni odamlar o'qishi mumkin. Maxfiy yoki shaxsiy ma'lumotli hujjat yuklamang.": "The site runs on a free plan: Google may use this text to improve its products, and people may read it. Do not upload documents with confidential or personal data."
   }
 }

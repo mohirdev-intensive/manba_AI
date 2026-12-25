@@ -28,7 +28,7 @@ def test_a_short_or_cyrillic_code_is_refused_without_showing_it(monkeypatch, cod
     assert code not in str(failure.value)
 
 
-def test_the_live_site_accepts_files_only_after_the_paid_tier_is_confirmed(monkeypatch):
+def test_the_live_site_accepts_own_files_only_when_the_owner_switches_it_on(monkeypatch):
     monkeypatch.delenv("UPLOADS", raising=False)
     assert Settings.from_env().uploads == "test"
     monkeypatch.setenv("RENDER", "true")
@@ -38,3 +38,7 @@ def test_the_live_site_accepts_files_only_after_the_paid_tier_is_confirmed(monke
     assert Settings.from_env().uploads == "off"
     monkeypatch.setenv("UPLOADS", "paid")
     assert Settings.from_env().uploads == "on"
+    monkeypatch.setenv("UPLOADS", "free")
+    assert Settings.from_env().uploads == "free"
+    monkeypatch.setenv("UPLOADS", "fre")  # a typing mistake must not open it
+    assert Settings.from_env().uploads == "samples"

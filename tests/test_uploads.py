@@ -15,6 +15,8 @@ from app.limits import DailyBudget, RateLimiter
 from app.llm import DIMENSIONS, LLMError, Usage
 from app.uploads import UploadError, UploadStore, clean_title, read_file
 
+# More passages than fit in one question, so this file has to be embedded.
+LONG = "\n".join(f"1.{n}. Band matni." for n in range(1, uploads.FEW_PASSAGES + 2)).encode()
 FILES = Path(__file__).parent / "files"  # invented documents
 PDF = (SAMPLE_FILES / "ijara-shartnomasi.pdf").read_bytes()
 DOCX = (SAMPLE_FILES / "bino-qoidalari.docx").read_bytes()
@@ -293,12 +295,22 @@ def test_samples_work_when_the_provider_refuses_embeddings(monkeypatch):
     answer = FakeModel.generate_json
     monkeypatch.setattr(FakeModel, "generate_json", lambda self, rules, content, schema: seen.append(content) or answer(self, rules, content, schema))
     client = TestClient(main.app)
-    assert send(client).status_code == 503  # other files still need the provider
+    assert send(client, "uzun.txt", LONG).status_code == 503  # a long file needs a search
 
     for file in main.sample_files:
         assert client.post(f"/api/uploads/samples/{file['name']}").status_code == 200
     assert ask(client).status_code == 200
     assert "5-sanasigacha" in seen[0] and "18:00" in seen[0]  # the model saw both files whole
+
+
+def test_a_short_own_file_works_when_the_provider_refuses_embeddings(monkeypatch):
+    monkeypatch.setattr(main, "settings", Settings(uploads="free"))
+    monkeypatch.setattr(FakeModel, "embed_documents", refused)
+    monkeypatch.setattr(FakeModel, "embed_query", refused)
+    client = TestClient(main.app)
+    assert send(client, consent="").status_code == 400  # the warning still has to be accepted
+    assert send(client).status_code == 200
+    assert ask(client).json()["sources"][0]["document"] == "qoida.txt"
 
 
 def test_uploading_a_sample_is_free(monkeypatch):
@@ -316,11 +328,11 @@ def test_many_passages_are_searched_and_a_sample_is_embedded_once(monkeypatch):
     clauses = uploads.FEW_PASSAGES - 4  # with the 4 of the sample: exactly the limit
     send(client, "a.txt", "\n".join(f"1.{n}. Band matni." for n in range(1, clauses + 1)).encode())
     assert ask(client).status_code == 200
-    assert (embedded, seen) == ([clauses], [uploads.FEW_PASSAGES])
+    assert (embedded, seen) == ([], [uploads.FEW_PASSAGES])
 
     send(client, "b.txt")
     assert ask(client).status_code == ask(client).status_code == 200
-    assert embedded == [clauses, 1, 4]
+    assert embedded == [4, clauses, 1]
     assert seen[1:] == [5, 5]
 
 
@@ -351,7 +363,7 @@ def test_a_failed_embedding_keeps_nothing_and_frees_the_place():
 
     main.app.dependency_overrides[main.model_or_503] = Failing
     client = TestClient(main.app)
-    assert [send(client).status_code for _ in range(3)] == [503] * 3
+    assert [send(client, data=LONG).status_code for _ in range(3)] == [503] * 3
     assert client.get("/api/uploads").json() == []
 
 

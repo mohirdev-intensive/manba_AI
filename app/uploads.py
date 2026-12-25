@@ -55,7 +55,7 @@ class Upload:
     title: str
     size: str  # "8 sahifa"
     passages: list[Passage]
-    vectors: np.ndarray | None  # None: a sample file, embedded only when a search needs it
+    vectors: np.ndarray | None  # None: a sample or short file, embedded only when a search needs it
     expires: float
 
 

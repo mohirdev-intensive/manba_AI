@@ -145,21 +145,21 @@
   <dialog id="upload-window" class="upload-window" aria-labelledby="upload-title">
     <form id="upload-form">
       <h2 id="upload-title">Hujjat yuklash</h2>
+      <div id="own-file">
+        <h3>O'z faylingiz</h3>
+        <p class="hint">PDF, Word (.docx) yoki matn (.txt). 5 tagacha fayl, har biri 10 MB va taxminan 30 betgacha. Skaner qilingan rasm o'qilmaydi.</p>
+        <input id="upload-file" type="file" accept=".pdf,.docx,.txt" aria-label="Fayl tanlash">
+        <p class="warning"><strong>Hujjat matni Google xizmatiga yuboriladi.</strong> <span id="upload-notice"></span> Fayl 24 soatdan keyin yoki server qayta ishga tushganda o'chadi. Bu saytda uni faqat siz ko'rasiz.</p>
+        <label class="agree"><input id="upload-agree" type="checkbox"> Tushundim, hujjat matni yuborilishiga roziman</label>
+        <button id="upload-send" type="submit" disabled>Yuklash</button>
+      </div>
       <div id="sample-files">
         <h3>Namuna fayl bilan sinash</h3>
         <p id="sample-note" class="hint"></p>
         <ul></ul>
       </div>
-      <div id="own-file">
-      <h3>O'z faylingiz</h3>
-      <p class="hint">PDF, Word (.docx) yoki matn (.txt). 5 tagacha fayl, har biri 10 MB va taxminan 30 betgacha. Skaner qilingan rasm o'qilmaydi.</p>
-      <input id="upload-file" type="file" accept=".pdf,.docx,.txt" aria-label="Fayl tanlash">
-      <p class="warning"><strong>Hujjat matni Google xizmatiga yuboriladi.</strong> <span id="upload-notice"></span> Fayl 24 soatdan keyin yoki server qayta ishga tushganda o'chadi. Uni faqat siz ko'rasiz.</p>
-      <label class="agree"><input id="upload-agree" type="checkbox"> Tushundim, hujjat matni yuborilishiga roziman</label>
-      </div>
       <div class="actions">
         <button id="upload-cancel" type="button" class="quiet">Bekor qilish</button>
-        <button id="upload-send" type="submit" disabled>Yuklash</button>
       </div>
     </form>
   </dialog>

@@ -572,6 +572,8 @@ function drawUploadWindow() {
   $("upload-notice").textContent = t(
     info.uploads === "test"
       ? "Sinov rejimi: bepul xizmatda Google bu matndan foydalanishi mumkin, shuning uchun faqat o'ylab topilgan hujjat yuklang."
+      : info.uploads === "free"
+      ? "Sayt bepul rejada ishlaydi: Google bu matndan o'z mahsulotlarini yaxshilash uchun foydalanishi va uni odamlar o'qishi mumkin. Maxfiy yoki shaxsiy ma'lumotli hujjat yuklamang."
       : "Maxfiy yoki shaxsiy ma'lumotli hujjat yuklamang.",
   );
   const onlySamples = info.uploads === "samples";
