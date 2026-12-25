@@ -22,6 +22,8 @@ MAX_FILES = 5
 PASSAGE_LENGTH = 900
 # One batch for the provider: its free tier takes 100 texts a minute. About 30 pages.
 MAX_PASSAGES = 90
+# So few passages all fit in one question: nothing to search, so no embeddings are needed.
+FEW_PASSAGES = 15
 MAX_TOTAL_PASSAGES = 5_000  # of all visitors together, about 20 MB of vectors
 LIFETIME_SECONDS = 24 * 60 * 60
 READ_TIMEOUT_SECONDS = 15
@@ -47,13 +49,13 @@ class UploadError(Exception):
         self.code = code
 
 
-@dataclass(frozen=True)
+@dataclass
 class Upload:
     id: str
     title: str
     size: str  # "8 sahifa"
     passages: list[Passage]
-    vectors: np.ndarray
+    vectors: np.ndarray | None  # None: a sample file, embedded only when a search needs it
     expires: float
 
 
@@ -160,7 +162,7 @@ class UploadStore:
         self._owners: dict[str, dict[str, Upload]] = {}
         self._lock = Lock()
 
-    def add(self, owner: str, title: str, size: str, passages: list[Passage], vectors: np.ndarray) -> Upload:
+    def add(self, owner: str, title: str, size: str, passages: list[Passage], vectors: np.ndarray | None) -> Upload:
         with self._lock:
             self._forget_old()
             self._check_room(owner, len(passages))
@@ -186,15 +188,6 @@ class UploadStore:
         with self._lock:
             return self._owners.get(_hash(owner), {}).pop(document_id, None) is not None
 
-    def index(self, owner: str) -> PassageIndex | None:
-        uploads = self.list(owner)
-        if not uploads:
-            return None
-        return PassageIndex(
-            [p for upload in uploads for p in upload.passages],
-            np.concatenate([upload.vectors for upload in uploads]),
-        )
-
     def forget_old(self) -> None:
         with self._lock:
             self._forget_old()
@@ -213,6 +206,13 @@ class UploadStore:
                 del uploads[upload.id]
             if not uploads:
                 del self._owners[owner]
+
+
+def index_of(uploads: list[Upload]) -> PassageIndex:
+    return PassageIndex(
+        [p for upload in uploads for p in upload.passages],
+        np.concatenate([upload.vectors for upload in uploads]),
+    )
 
 
 def _hash(owner: str) -> str:

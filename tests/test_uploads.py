@@ -11,7 +11,7 @@ from fastapi.testclient import TestClient
 
 from app import main, uploads
 from app.config import SAMPLE_FILES, Settings
-from app.limits import RateLimiter
+from app.limits import DailyBudget, RateLimiter
 from app.llm import DIMENSIONS, LLMError, Usage
 from app.uploads import UploadError, UploadStore, clean_title, read_file
 
@@ -263,8 +263,9 @@ def test_on_the_free_tier_only_our_own_files_are_accepted(monkeypatch):
     added = client.post("/api/uploads/samples/ijara-shartnomasi.pdf")
     assert added.status_code == 200 and added.json()["size"] == "3 sahifa"
     assert client.post("/api/uploads/samples/ijara-shartnomasi.pdf").json() == added.json()
-    assert len(sent) == len(client.get("/api/uploads").json()) == 1
+    assert len(client.get("/api/uploads").json()) == 1
     assert ask(client).json()["sources"][0]["place"] == "1-sahifa"
+    assert sent == []
     assert TestClient(main.app).get("/api/uploads").json() == []
 
 
@@ -279,6 +280,48 @@ def test_samples_follow_the_same_rules(monkeypatch):
     assert TestClient(main.app).post(path).status_code == 401
     monkeypatch.setattr(main, "settings", Settings(uploads="off"))
     assert TestClient(main.app).post(path).status_code == 403
+
+
+def refused(self, *_):
+    raise LLMError("HTTP 403")
+
+
+def test_samples_work_when_the_provider_refuses_embeddings(monkeypatch):
+    monkeypatch.setattr(FakeModel, "embed_documents", refused)
+    monkeypatch.setattr(FakeModel, "embed_query", refused)
+    seen = []
+    answer = FakeModel.generate_json
+    monkeypatch.setattr(FakeModel, "generate_json", lambda self, rules, content, schema: seen.append(content) or answer(self, rules, content, schema))
+    client = TestClient(main.app)
+    assert send(client).status_code == 503  # other files still need the provider
+
+    for file in main.sample_files:
+        assert client.post(f"/api/uploads/samples/{file['name']}").status_code == 200
+    assert ask(client).status_code == 200
+    assert "5-sanasigacha" in seen[0] and "18:00" in seen[0]  # the model saw both files whole
+
+
+def test_uploading_a_sample_is_free(monkeypatch):
+    monkeypatch.setattr(main, "budget", DailyBudget(0))
+    assert TestClient(main.app).post("/api/uploads/samples/bino-qoidalari.docx").status_code == 200
+
+
+def test_many_passages_are_searched_and_a_sample_is_embedded_once(monkeypatch):
+    embedded, seen = [], []
+    monkeypatch.setattr(FakeModel, "embed_documents", lambda self, items: embedded.append(len(items)) or np.ones((len(items), DIMENSIONS), dtype=np.float32))
+    answer = FakeModel.generate_json
+    monkeypatch.setattr(FakeModel, "generate_json", lambda self, rules, content, schema: seen.append(len(json.loads(content)["passages"])) or answer(self, rules, content, schema))
+    client = TestClient(main.app)
+    client.post("/api/uploads/samples/bino-qoidalari.docx")
+    clauses = uploads.FEW_PASSAGES - 4  # with the 4 of the sample: exactly the limit
+    send(client, "a.txt", "\n".join(f"1.{n}. Band matni." for n in range(1, clauses + 1)).encode())
+    assert ask(client).status_code == 200
+    assert (embedded, seen) == ([clauses], [uploads.FEW_PASSAGES])
+
+    send(client, "b.txt")
+    assert ask(client).status_code == ask(client).status_code == 200
+    assert embedded == [clauses, 1, 4]
+    assert seen[1:] == [5, 5]
 
 
 def test_every_listed_sample_can_be_read():
@@ -296,9 +339,9 @@ def test_files_disappear_after_a_day():
     store = UploadStore(clock=lambda: now[0])
     passages, size = read_file("a.txt", TEXT)
     store.add("egasi", "a.txt", size, passages, np.ones((len(passages), DIMENSIONS)))
-    assert store.index("egasi")
+    assert store.list("egasi")
     now[0] = uploads.LIFETIME_SECONDS
-    assert store.index("egasi") is None
+    assert store.list("egasi") == []
 
 
 def test_a_failed_embedding_keeps_nothing_and_frees_the_place():

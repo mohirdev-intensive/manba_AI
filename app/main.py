@@ -10,6 +10,7 @@ from functools import lru_cache
 from typing import Annotated, Literal
 from urllib.parse import unquote
 
+import numpy as np
 from fastapi import Cookie, Depends, FastAPI, Header, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
@@ -17,14 +18,17 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, StringConstraints
 from starlette.requests import ClientDisconnect
 
-from app.answer import Model, Status, answer_question
-from app.chunking import load_folder
+from app.answer import Answer, Model, Status, answer_from_passages, answer_question
+from app.chunking import Passage, load_folder
 from app.config import COLLECTION, DOCUMENTS, INDEX, PROMPT, SAMPLE_FILES, STATIC, VERSION, Settings
 from app.limits import DailyBudget, RateLimiter, client_key
 from app.llm import Gemini, LLMError, embedding_cost
 from app.search import load_index
 from app.stats import DailyStats
-from app.uploads import LIFETIME_SECONDS, MAX_FILE_BYTES, Upload, UploadError, UploadStore, clean_title, read_file
+from app.uploads import (
+    FEW_PASSAGES, LIFETIME_SECONDS, MAX_FILE_BYTES, Upload, UploadError, UploadStore, clean_title,
+    index_of, read_file,
+)
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -191,8 +195,8 @@ def check_access() -> dict[str, bool]:
 def ask(
     request: AskRequest, model: Annotated[Model, Depends(model_or_503)], owner: Owner = ""
 ) -> AskResponse:
-    searched = index if request.collection == "sample" else uploads.index(owner)
-    if searched is None:
+    mine = uploads.list(owner) if request.collection == "mine" else []
+    if request.collection == "mine" and not mine:
         raise HTTPException(409, "Avval hujjat yuklang. Eski hujjatlaringiz 24 soatdan keyin yoki server qayta ishga tushganda o'chgan bo'lishi mumkin.")
     if not budget.available():
         raise HTTPException(503, "Bugungi savollar limiti tugadi. Ertaga qayta urinib ko'ring.")
@@ -201,7 +205,10 @@ def ask(
     if not asking.acquire(blocking=False):
         raise HTTPException(503, "Hozir savollar ko'p. Bir necha soniyadan keyin urinib ko'ring.")
     try:
-        result = answer_question(request.question, searched, model, instructions)
+        if mine:
+            result = answer_from_uploads(request.question, mine, model)
+        else:
+            result = answer_question(request.question, index, model, instructions)
     except LLMError as error:
         budget.spend(error.cost)
         logger.error("%s", error)
@@ -234,6 +241,22 @@ def ask(
             for p in result.sources
         ],
     )
+
+
+def answer_from_uploads(question: str, mine: list[Upload], model: Model) -> Answer:
+    everything = [p for upload in mine for p in upload.passages]
+    if len(everything) <= FEW_PASSAGES:
+        return answer_from_passages(question, everything, model, instructions)
+    for upload in mine:
+        if upload.vectors is None:
+            upload.vectors = embed(upload.title, upload.passages, model)
+    return answer_question(question, index_of(mine), model, instructions)
+
+
+def embed(title: str, found: list[Passage], model: Model) -> np.ndarray:
+    texts = [f"{p.section}. {p.text}" for p in found]
+    budget.spend(embedding_cost(texts))
+    return model.embed_documents([(title, text) for text in texts])
 
 
 def describe(upload: Upload) -> dict[str, str]:
@@ -299,10 +322,9 @@ def add_upload(
 
 
 # The visitor sends only a name from our list, never text, so this is safe on the free tier.
+# The file is really read, but the provider is not called, so its refusal cannot stop the upload.
 @app.post("/api/uploads/samples/{name}", dependencies=[Depends(allowed), Depends(place_to_read)])
-def add_sample(
-    name: str, response: Response, model: Annotated[Model, Depends(model_or_503)], owner: Owner = ""
-) -> dict[str, str]:
+def add_sample(name: str, response: Response, owner: Owner = "") -> dict[str, str]:
     if settings.uploads == "off":
         raise HTTPException(403, "Hujjat yuklash bu saytda hali yoqilmagan.")
     if name not in [file["name"] for file in sample_files]:
@@ -311,7 +333,12 @@ def add_sample(
     for upload in uploads.list(owner):
         if upload.title == name:
             return describe(upload)
-    return describe(read_and_keep(owner, name, (SAMPLE_FILES / name).read_bytes(), model))
+    try:
+        uploads.check_room(owner)
+        found, size = read_file(name, (SAMPLE_FILES / name).read_bytes())
+        return describe(uploads.add(owner, name, size, found, None))
+    except UploadError as error:
+        raise HTTPException(422, str(error)) from error
 
 
 def read_and_keep(owner: str, file_name: str, data: bytes, model: Model) -> Upload:
@@ -321,10 +348,7 @@ def read_and_keep(owner: str, file_name: str, data: bytes, model: Model) -> Uplo
         title = clean_title(file_name)
         uploads.check_room(owner)
         found, size = read_file(title, data)
-        texts = [f"{p.section}. {p.text}" for p in found]
-        budget.spend(embedding_cost(texts))
-        vectors = model.embed_documents([(title, text) for text in texts])
-        upload = uploads.add(owner, title, size, found, vectors)
+        upload = uploads.add(owner, title, size, found, embed(title, found, model))
     except UploadError as error:
         raise HTTPException(422, str(error)) from error
     except LLMError as error:

@@ -19,8 +19,8 @@ TEMPORARY_ERRORS = {500, 502, 503, 504}
 MAX_OUTPUT_TOKENS = 2000  # stops a rambling answer from becoming an expensive one
 TIMEOUT_SECONDS = 20
 ATTEMPTS = 3  # only for quick failures; a timeout is not repeated, it would hold a thread too long
-# Most expensive question possible: about 5,000 tokens in, the longest answer out.
-WORST_CASE_USD = (5_000 * INPUT_PRICE + MAX_OUTPUT_TOKENS * OUTPUT_PRICE) / 1e6
+# Most expensive question possible: about 10,000 tokens in, the longest answer out.
+WORST_CASE_USD = (10_000 * INPUT_PRICE + MAX_OUTPUT_TOKENS * OUTPUT_PRICE) / 1e6
 
 
 def embedding_cost(texts: list[str]) -> float:
