@@ -1,4 +1,4 @@
-# Portfolio: <loyiha nomi>
+# Portfolio: manba_AI
 
 > Bu faylni **o'zingiz** yozasiz. AI faqat savol beradi va matnni silliqlashga yordam beradi.
 > Ish beruvchi "nima qurdingiz?" emas, "**nimani o'rgandingiz va qanday fikrlaysiz?**" deb qiziqadi.
@@ -7,9 +7,9 @@
 <Kim uchun, qanday muammoni hal qiladi.>
 
 ## 2. Havolalar
-- Jonli sayt: <URL>
-- Repo: <URL>
-- Dizayn (Figma va h.k.): <URL>
+- Jonli sayt: https://manba-ai.onrender.com
+- Repo: https://github.com/mohirdev-intensive/manba_AI
+- Dizayn: [docs/design/](docs/design/)
 - Demo video (1–2 daqiqa): <URL>
 
 ## 3. Mening rolim va jarayon
