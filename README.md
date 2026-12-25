@@ -2,7 +2,7 @@
 
 <p align="center">
   O'zingiz yuklagan yoki tashkilot hujjatlari bo'yicha savollarga javob beradigan va har javobning manbasini ko'rsatadigan AI yordamchi.<br>
-  <sub>Versiya 0.4.1 · veb · Python, FastAPI, Gemini</sub>
+  <sub>Versiya 0.4.2 · veb · Python, FastAPI, Gemini</sub>
 </p>
 
 <p align="center"><a href="https://manba-ai.onrender.com"><b>Jonli sayt</b></a> · <a href="#2-qism-dasturchilar-uchun">Dasturchilar uchun</a></p>
@@ -40,7 +40,7 @@ Savol o'zbekcha, ruscha yoki inglizcha yoziladi. Savollar tarixi faqat shu brauz
 
 Bir kishi va bir necha hujjat uchun ChatGPT yoki NotebookLM yetadi: buni o'zimiz [sinab ko'rdik](docs/RESEARCH.md).
 Bu loyihada aniq joyi ko'rsatilgan manba, zidlikni aytish, o'lchanadigan sifat va nazorat qilinadigan narx bor.
-Oxirgi o'lchovda 40 savoldan 39 tasiga (bittasida xizmat javob bermadi) va 10 ta yangi inglizcha savolning hammasiga to'g'ri javob berdi. Namuna hujjatlarida o'lchangan, yuklangan fayllarda faqat qo'lda sinalgan. Hujjat va savollarni AI yozgan, shuning uchun haqiqiy hujjatlarda natija pastroq bo'lishi mumkin: [natijalar va cheklovlar](eval/README.md).
+Oxirgi o'lchovda 40 savoldan 39 tasiga (bittasida xizmat javob bermadi) va 10 ta yangi inglizcha savolning hammasiga to'g'ri javob berdi. Namuna hujjatlarida o'lchangan, ikkita namuna faylda esa 8 savoldan 7 tasiga to'g'ri javob berdi (bittasida valyuta nomi xato). Hujjat va savollarni AI yozgan, shuning uchun haqiqiy hujjatlarda natija pastroq bo'lishi mumkin: [natijalar va cheklovlar](eval/README.md).
 
 ## Namuna
 

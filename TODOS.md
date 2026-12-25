@@ -1,11 +1,13 @@
 ## Now
-Phase 4: Stage 4 (0.4.0) is built: document upload, the three-part page and English questions. Deadline: 2026-12-27.
-0.4.1 is live. The PDF sample works there; the Word sample did not upload. Its reading works locally, and Gemini answers the same request with 200 or 403 in turn, and the live page shows the message for a refused provider request. Questions are answered. Next: store the vectors of the two sample files in advance, so uploading them needs no Gemini call (0.4.2).
+Phase 4, deadline 2026-12-27. 0.4.2 is ready and tagged locally, not pushed: the sample files upload and are answered without the embedding model.
+Next: push and deploy with the developer's permission, then test both samples and about 5 Namuna Bank questions live.
 
 ## Open
+- [ ] Developer: check the 8 questions in eval/samples.json
+- [ ] Russian answers sometimes say "сом" instead of "сум"
 - [ ] Developer: check the 10 fresh questions in eval/holdout.json
 - [ ] Find out why Gemini refuses the embedding model from the developer's computer (403)
-- [ ] Live site: upload bino-qoidalari.docx and ask about it (the PDF sample is done)
+- [ ] Live site: test both sample files on 0.4.2, and count how many of 5 Namuna Bank questions are answered
 - [ ] Developer: check the 10 English questions in eval/english.json
 - [ ] Next version: login with roles
 - [ ] Developer: answer questions 15-17 in docs/OPEN_QUESTIONS.md
@@ -17,6 +19,7 @@ Phase 4: Stage 4 (0.4.0) is built: document upload, the three-part page and Engl
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Sample files work without the embedding model (0.4.2)
 - [x] Sample files on the live site (0.4.1)
 - [x] Stage 4: document upload, three-part page, independent review, English questions (0.4.0)
 - [x] Stage 3: page, history, limits, independent review and live site (0.3.0)

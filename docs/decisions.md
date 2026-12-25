@@ -4,6 +4,13 @@ Every decision someone could question later: a library, database, architecture,
 hosting, data format, or an approach tried and rejected. Newest first.
 Never edit an old entry: add a new one that supersedes it and say so.
 
+## 2026-12-25 — Few uploaded passages are answered without search
+Why: chosen by the developer. Gemini refused 6 of 6 embedding requests from the developer's computer that day (403), while the answer model worked. The two sample files have 13 passages together, so there is nothing to search: all of them go to the answer model. Up to 15 passages this way; more are searched as before.
+Measured: 7 of 8 questions about the sample files right, at $0.0006 per question on the paid tier. The wrong one names the Kyrgyz som instead of the Uzbek one.
+Consequence: a sample file is embedded only when a search is needed. Other uploads are still embedded at once, and Namuna Bank questions still need the embedding model.
+Rejected: sample vectors stored in the repo (they need the refused requests, and every question would need one too); keyword search (22 of 34 on the main test); retrying on 403 to push past the refusal.
+Revisit when: Namuna Bank questions are refused on the live site too; then choose another embedding provider.
+
 ## 2026-12-24 — No paid Gemini tier: the live site accepts only our two sample files
 Why: Google asked this account for at least $30, not the usual $5, and it is not refundable; a few hundred questions need cents. Our invented files may go to the free tier, so a visitor can still see the main idea live: a file is really read and the answer names its page.
 How it is kept safe: the visitor sends only a name from our list, never text; the server refuses any other file.

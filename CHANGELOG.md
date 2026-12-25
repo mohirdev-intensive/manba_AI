@@ -17,6 +17,14 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-25 — Sample files work without the search model (0.4.2)
+Source: developer, 2026-12-25 ("the second file does not upload"; chose to answer without search)
+
+### Changed
+- Questions about a few short documents (up to 15 passages in total) go to the answer model with the whole text, without a search.
+### Fixed
+- The sample files upload even when Gemini refuses the embedding model, as it did on the live site.
+
 ## 2026-12-25 — Sample files on the live site (0.4.1)
 Source: developer, 2026-12-24 ("let us take the free way, add the sample files")
 

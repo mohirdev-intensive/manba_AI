@@ -164,3 +164,11 @@
 - **Muqobil:** Faqat commit. Texnik jihatdan yetadi, lekin qaysi biri chiqarilgan versiya ekani ko'rinmaydi.
 - **Tekshiruv savoli:** Nega har versiyaga teg qo'yamiz, commitning o'zi yetmaydimi?
 - **Holat:** understood (dasturchi: "teg unga ishora qiladi, ya'ni commitga nom bergandek")
+
+## 2026-12-25 — Qidiruv qachon kerak emas
+- **Faza / stage:** 4 / 0.4.2
+- **Qaror / vaziyat:** Yuklangan hujjatlarda jami 15 tagacha bo'lak bo'lsa, hammasi javob modeliga beriladi, qidiruv ishlatilmaydi.
+- **Nega:** Qidiruv ko'p matndan keraklisini ajratadi. Matn oz bo'lsa, ajratadigan narsa yo'q, qidiruv esa yana bitta tashqi xizmatga bog'lab qo'yadi. U rad etsa, hammasi to'xtaydi.
+- **Muqobil:** Vektorlarni oldindan hisoblab saqlash. Hujjat ko'p bo'lsa shu to'g'ri, lekin har savolga baribir embedding kerak.
+- **Tekshiruv savoli:** Nega Namuna Bank uchun ham shunday qilib, hamma hujjatni modelga bermaymiz?
+- **Holat:** needs review
