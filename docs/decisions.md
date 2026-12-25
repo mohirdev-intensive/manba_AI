@@ -4,6 +4,13 @@ Every decision someone could question later: a library, database, architecture,
 hosting, data format, or an approach tried and rejected. Newest first.
 Never edit an old entry: add a new one that supersedes it and say so.
 
+## 2026-12-25 — Own files are allowed on the free Gemini tier, with a warning (supersedes 2026-12-24, only two sample files)
+Why: the developer asked for it ("yangi fayl ham yuklanadigan qil"): a visitor who can only try our two files does not see the product. Google may still use text sent on the free tier and people may read it, so the upload window says exactly that and asks not to upload confidential or personal documents. The visitor must tick a box, and the server checks it.
+How: a new setting, `UPLOADS=free`. Without it the live site still accepts only the two sample files, so the owner opens it on purpose. The access code stays. A file of up to 15 passages is no longer embedded at upload, so it works even when Gemini refuses the embedding model; a longer one still needs it.
+Risk accepted: a visitor may ignore the warning and upload a private document. We cannot take that text back from Google.
+Rejected: the paid tier ($30, not refundable); opening uploads without naming the risk.
+Revisit when: the paid tier is on (`UPLOADS=paid`), or the site opens without an access code.
+
 ## 2026-12-25 — Page translations use the Uzbek text as the key
 Why: asked for by the developer (a language button). All texts are in one file, `app/static/texts.js`, and the key is the Uzbek text itself, so messages from the server are translated in the browser and the server did not change. A test fails when any visible text has no Russian or English version.
 Limit: changing an Uzbek text breaks its translation until the file is updated; the test catches that. The AI wrote the translations, a native speaker has not checked them. Answers are not translated: they are in the language of the question.

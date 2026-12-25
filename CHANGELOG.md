@@ -22,8 +22,10 @@ Source: developer, 2026-12-25 (tested on a real phone: "the question and answer 
 
 ### Added
 - The page itself can be switched to Russian or English, including error messages. Uzbek stays the default.
+- Visitors can upload their own files on the free Gemini tier when the owner sets `UPLOADS=free`; a warning says Google may use the text.
 ### Changed
 - On a phone the chat takes almost the whole screen. The document list opens from the bottom; a file is uploaded from there or with "+" next to the question.
+- A short own file (up to 15 passages) uploads even when the search model is refused.
 - On a phone the privacy note under the question is one short line.
 
 ## 2026-12-25 — Sample files work without the search model (0.4.2)

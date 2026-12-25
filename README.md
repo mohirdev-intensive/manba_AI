@@ -7,7 +7,7 @@
 
 <p align="center"><a href="https://manba-ai.onrender.com"><b>Jonli sayt</b></a> · <a href="#2-qism-dasturchilar-uchun">Dasturchilar uchun</a></p>
 
-> Namuna hujjatlarini hamma ko'ra oladi, savol berish uchun kirish kodi kerak. Jonli saytda faqat ikkita tayyor namuna faylni yuklab ko'rish mumkin, chunki bepul Gemini rejasida Google matndan foydalanishi mumkin. O'z kompyuteringizda boshqa o'ylab topilgan fayllarni ham yuklash mumkin. Sayt 15 daqiqa ishlatilmasa uxlaydi, birinchi ochilishi 1 daqiqacha olishi mumkin.
+> Namuna hujjatlarini hamma ko'ra oladi, savol berish uchun kirish kodi kerak. Ikkita tayyor namuna faylni yuklab sinash mumkin. O'z faylini yuklashni sayt egasi `UPLOADS=free` bilan ochadi: bepul Gemini rejasida Google matndan foydalanishi mumkin, shuning uchun maxfiy yoki shaxsiy hujjat yuklamang. Sayt 15 daqiqa ishlatilmasa uxlaydi, birinchi ochilishi 1 daqiqacha olishi mumkin.
 
 # 1-qism: mahsulot
 

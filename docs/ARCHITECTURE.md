@@ -45,10 +45,10 @@ flowchart LR
 
 Tekshiruv manba haqiqatan mavjudligini kafolatlaydi, lekin javob unga to'liq mosligini emas. Moslik 40 savolli testda o'lchanadi.
 
-### Hujjat yuklash (bepul rejadagi jonli saytda faqat `documents/namuna-fayllar`, istalgan fayl `UPLOADS=paid` bilan)
+### Hujjat yuklash (jonli saytda sozlamasiz faqat `documents/namuna-fayllar`; o'z fayli `UPLOADS=free` yoki `UPLOADS=paid` bilan)
 1. Foydalanuvchi ogohlantirishni o'qib, rozilik beradi. Rozilikni server ham tekshiradi.
 2. Server turi, soni (5 tagacha) va hajmini (10 MB gacha) tekshiradi, matnni alohida jarayonda oladi (`app/extract.py`: `pypdf`, `python-docx`; vaqt va xotira chegarasi bor, API kalit berilmaydi). Matn 81 000 belgidan oshsa, o'qish darhol to'xtaydi. Server bir vaqtda bitta faylni qabul qiladi va o'qiydi, bir odam kuniga 30 ta fayl yuklay oladi. Asl fayl saqlanmaydi.
-3. Matn raqamli band, topilmasa sahifa, sarlavha yoki xatboshi bo'yicha bo'linadi (`app/uploads.py`); embeddinglar xotirada turadi (namuna faylniki faqat qidiruv kerak bo'lganda hisoblanadi). PDF manbasida sahifa, Word'da bo'lim nomi ko'rsatiladi. Savol faqat tanlangan to'plamdan qidiriladi.
+3. Matn raqamli band, topilmasa sahifa, sarlavha yoki xatboshi bo'yicha bo'linadi (`app/uploads.py`); embeddinglar xotirada turadi (namuna va 15 tagacha bo'lakli faylniki faqat qidiruv kerak bo'lganda hisoblanadi). PDF manbasida sahifa, Word'da bo'lim nomi ko'rsatiladi. Savol faqat tanlangan to'plamdan qidiriladi.
    Egasi tasodifiy kalitli cookie bilan aniqlanadi (`HttpOnly`, `SameSite=Strict`).
 4. 24 soatdan keyin o'chadi. Bepul Render uxlasa yoki qayta ishga tushsa, **undan oldin ham o'chadi**: sahifada shu yoziladi.
 

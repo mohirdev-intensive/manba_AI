@@ -180,3 +180,11 @@
 - **Muqobil:** Alohida mobil sahifa yoki ilova. Telefonda butunlay boshqa vazifa bajarilsa, shu to'g'ri bo'ladi.
 - **Tekshiruv savoli:** Avvalgi dizayn ham telefonga moslangan edi va testlar o'tgan edi. Nega noqulayligi faqat haqiqiy telefonda bilindi?
 - **Holat:** needs review
+
+## 2026-12-25 — Xavfsiz standart sozlama (safe default)
+- **Faza / stage:** 4 / 0.5.0
+- **Qaror / vaziyat:** O'z faylini yuklash `UPLOADS=free` yozilgandagina ochiladi. Yozilmasa yoki xato yozilsa, faqat namuna fayllar qoladi.
+- **Nega:** Sozlamani unutish yoki imlo xatosi odamlarning matnini Google'ga ochib qo'ymasligi kerak. Xavfli holatni egasi ataylab yoqadi.
+- **Muqobil:** Hammasi ochiq turib, xavflisini egasi o'chiradi. Unutilsa, zarar ko'riladi.
+- **Tekshiruv savoli:** Serverda `UPLOADS=fre` deb xato yozilsa nima bo'ladi va nega shunday qildik?
+- **Holat:** needs review
