@@ -83,7 +83,7 @@ button.quiet { background: transparent; color: var(--accent); }
 .sets { display: flex; margin: 0 1.25rem .5rem; border-bottom: 1px solid var(--navy-line); }
 .sets button { flex: 1; padding: .4rem .2rem; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: var(--navy-soft); font-size: .92rem; }
 .sets [aria-pressed="true"] { border-color: #ffffff; color: #ffffff; }
-.picker, .plus, #ask-button svg, #sheet-note, .short { display: none; }
+.picker, .plus, .sheet-upload, #ask-button svg, #sheet-note, .short { display: none; }
 .sheet { position: static; display: flex; flex: 1; flex-direction: column; width: auto; height: auto; min-height: 0; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }
 #documents { flex: 1; min-height: 0; overflow-y: auto; }
 #documents li { display: flex; align-items: center; padding-right: .6rem; }
@@ -357,7 +357,8 @@ dialog::backdrop { background: rgb(8 20 32 / .6); }
   #documents .bad small { color: var(--bad); }
   #documents .cited, #documents .cited:hover { background: var(--quote); color: inherit; }
   #documents .cited .name { padding-inline: .6rem; }
-  .to-history { margin: .4rem 0 0; border-color: var(--accent); color: var(--accent); }
+  .sheet-upload { display: block; margin-top: .4rem; }
+  .to-history { margin: .6rem 0 0; border-color: var(--accent); color: var(--accent); }
 
   #ask-view, #history-view { grid-column: 1 / -1; }
   #ask-view { grid-row: 3; }

@@ -550,6 +550,10 @@ function openUploadWindow() {
 }
 $("upload-open").addEventListener("click", openUploadWindow);
 $("upload-plus").addEventListener("click", openUploadWindow);
+$("upload-sheet").addEventListener("click", () => {
+  sheet.hidePopover(); // first, so that a request for the access code is not hidden behind it
+  openUploadWindow();
+});
 $("upload-cancel").addEventListener("click", () => $("upload-window").close());
 $("upload-form").addEventListener("change", () => {
   $("upload-send").disabled = !($("upload-agree").checked && $("upload-file").files.length);
