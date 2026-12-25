@@ -1,15 +1,14 @@
 ## Now
-Phase 4, deadline 2026-12-27. 0.4.2 is live: both sample files upload there and are answered without the embedding model.
-On 2026-12-25 the developer tested it on a real phone: 5 of 5 Namuna Bank questions right, but the phone layout leaves too little room for the chat.
-Next: the developer picks a phone layout in docs/design/telefon.html; then build it.
+Phase 4, deadline 2026-12-27. 0.5.0 is ready and tagged locally, not pushed: phone layout C and the page language switch. 0.4.2 is live and works.
+Next: push and deploy with the developer's permission, check it on the real phone, then PORTFOLIO.md.
 
 ## Open
 - [ ] Developer: check the 8 questions in eval/samples.json
 - [ ] Russian answers sometimes say "сом" instead of "сум"
 - [ ] Developer: check the 10 fresh questions in eval/holdout.json
 - [ ] Find out why Gemini refuses the embedding model from the developer's computer (403)
-- [ ] Phone layout: developer picks A, B or C in docs/design/telefon.html
-- [ ] Language switch for the page (Uzbek, Russian, English), asked for by the developer
+- [ ] Developer: check 0.5.0 on the real phone after the deploy
+- [ ] Developer: read the Russian and English page texts in app/static/texts.js
 - [ ] Developer: check the 10 English questions in eval/english.json
 - [ ] Next version: login with roles
 - [ ] Developer: answer questions 15-17 in docs/OPEN_QUESTIONS.md
@@ -20,6 +19,7 @@ Next: the developer picks a phone layout in docs/design/telefon.html; then build
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Phone layout C and page language switch (0.5.0)
 - [x] Live test on a real phone (0.4.2)
 - [x] Sample files work without the embedding model (0.4.2)
 - [x] Sample files on the live site (0.4.1)

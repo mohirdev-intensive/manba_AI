@@ -17,6 +17,15 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-25 — New phone layout and page language (0.5.0)
+Source: developer, 2026-12-25 (tested on a real phone: "the question and answer part is very small"; chose sample C)
+
+### Added
+- The page itself can be switched to Russian or English, including error messages. Uzbek stays the default.
+### Changed
+- On a phone the chat takes almost the whole screen. The document list opens from the bottom, and "+" next to the question uploads a file.
+- On a phone the privacy note under the question is one short line.
+
 ## 2026-12-25 — Sample files work without the search model (0.4.2)
 Source: developer, 2026-12-25 ("the second file does not upload"; chose to answer without search)
 

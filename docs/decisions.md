@@ -4,6 +4,18 @@ Every decision someone could question later: a library, database, architecture,
 hosting, data format, or an approach tried and rejected. Newest first.
 Never edit an old entry: add a new one that supersedes it and say so.
 
+## 2026-12-25 — Page translations use the Uzbek text as the key
+Why: asked for by the developer (a language button). All texts are in one file, `app/static/texts.js`, and the key is the Uzbek text itself, so messages from the server are translated in the browser and the server did not change. A test fails when any visible text has no Russian or English version.
+Limit: changing an Uzbek text breaks its translation until the file is updated; the test catches that. The AI wrote the translations, a native speaker has not checked them. Answers are not translated: they are in the language of the question.
+Rejected: a translation library (one more package for about 110 short texts); separate pages per language (three copies to keep equal).
+Revisit when: a fourth language or long texts are added.
+
+## 2026-12-25 — Phone layout C: the documents open from the bottom
+Why: chosen by the developer from three samples (`docs/design/telefon.html`), with the logo kept on the left. On a real phone the document block took most of the screen. Now the bar is 56 pixels high, one line names the chosen documents and also shows how an upload is going. The computer layout stays, only the language button is new.
+How: the same HTML for both, moved by CSS; the sheet is the browser's own popover, so Escape and a tap outside close it without extra code.
+Rejected: sample A, a side menu (upload takes two taps); sample B, a bottom menu (takes room from the chat and gets in the way of the keyboard).
+Revisit when: visitors do not find the document list.
+
 ## 2026-12-25 — Few uploaded passages are answered without search
 Why: chosen by the developer. Gemini refused 6 of 6 embedding requests from the developer's computer that day (403), while the answer model worked. The two sample files have 13 passages together, so there is nothing to search: all of them go to the answer model. Up to 15 passages this way; more are searched as before.
 Measured: 7 of 8 questions about the sample files right, at $0.0006 per question on the paid tier. The wrong one names the Kyrgyz som instead of the Uzbek one.

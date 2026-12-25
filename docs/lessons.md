@@ -20,3 +20,4 @@ that prevents it next time. Newest first.
 - 2026-12-24 — A limit was checked only after the whole file was read, so refusing a huge file was itself the attack → Rule: stop at the limit while reading, and test how long a refusal takes.
 - 2026-12-24 — The provider suddenly refused our key with 403 while nothing in the code had changed → Rule: log and read the provider's own error text first, and do not leave the live demo for the last day.
 - 2026-12-25 — The script passed an answer with the wrong currency ("сомов", the Kyrgyz som), and an older result has it too → Rule: a money fact in a test includes the currency, and passed answers are read as well.
+- 2026-12-25 — The phone layout passed our checks with the document list closed; on a real phone, with the list open, the chat had almost no room → Rule: check a phone layout in every state, and on a real phone before the release.

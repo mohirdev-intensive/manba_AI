@@ -84,7 +84,7 @@ app/
   answer.py        # oqim va manbani tekshirish
   limits.py        # so'rov va xarajat cheklovi
   stats.py         # kunlik statistika (savol matnisiz)
-  static/          # HTML, CSS, JavaScript
+  static/          # HTML, CSS, JavaScript; texts.js: sahifa matnlarining ruscha va inglizchasi
 prompts/           # versiyalangan promptlar
 documents/namuna-bank/   # o'ylab topilgan namuna hujjatlar
 index/             # tayyor indeks; server ishga tushganda qayta hisoblanmaydi

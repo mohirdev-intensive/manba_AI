@@ -2,7 +2,7 @@
 
 <p align="center">
   O'zingiz yuklagan yoki tashkilot hujjatlari bo'yicha savollarga javob beradigan va har javobning manbasini ko'rsatadigan AI yordamchi.<br>
-  <sub>Versiya 0.4.2 · veb · Python, FastAPI, Gemini</sub>
+  <sub>Versiya 0.5.0 · veb · Python, FastAPI, Gemini</sub>
 </p>
 
 <p align="center"><a href="https://manba-ai.onrender.com"><b>Jonli sayt</b></a> · <a href="#2-qism-dasturchilar-uchun">Dasturchilar uchun</a></p>
@@ -34,7 +34,7 @@ Hujjat matni Google xizmatiga yuboriladi, shuning uchun yuklashdan oldin rozilik
 
 <img src="docs/readme/telefon.jpg" alt="Shu javobning telefon o'lchamidagi ko'rinishi" width="300">
 
-Savol o'zbekcha, ruscha yoki inglizcha yoziladi. Savollar tarixi faqat shu brauzerda saqlanadi, serverga yuborilmaydi.
+Hujjatlar ro'yxati tepadagi qatordan ochiladi, yangi hujjat **+** tugmasi bilan yuklanadi. Sahifa tili (o'zbek, rus, ingliz) va tungi rejim o'ng yuqorida. Savol ham shu uch tilda yoziladi, javob savol tilida keladi. Savollar tarixi faqat shu brauzerda saqlanadi, serverga yuborilmaydi.
 
 ## Nimasi bilan farq qiladi
 

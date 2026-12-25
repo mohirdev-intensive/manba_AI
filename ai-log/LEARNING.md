@@ -172,3 +172,11 @@
 - **Muqobil:** Vektorlarni oldindan hisoblab saqlash. Hujjat ko'p bo'lsa shu to'g'ri, lekin har savolga baribir embedding kerak.
 - **Tekshiruv savoli:** Nega Namuna Bank uchun ham shunday qilib, hamma hujjatni modelga bermaymiz?
 - **Holat:** needs review
+
+## 2026-12-25 — Bitta HTML, ikki xil ko'rinish (responsive dizayn)
+- **Faza / stage:** 4 / 0.5.0
+- **Qaror / vaziyat:** Telefon uchun alohida sahifa yozilmadi. HTML bitta, joylashuvni CSS `@media (max-width: 52rem)` qoidasi o'zgartiradi.
+- **Nega:** Ikki sahifa bo'lsa, har o'zgarishni ikki joyda qilish kerak va biri esdan chiqadi.
+- **Muqobil:** Alohida mobil sahifa yoki ilova. Telefonda butunlay boshqa vazifa bajarilsa, shu to'g'ri bo'ladi.
+- **Tekshiruv savoli:** Avvalgi dizayn ham telefonga moslangan edi va testlar o'tgan edi. Nega noqulayligi faqat haqiqiy telefonda bilindi?
+- **Holat:** needs review
