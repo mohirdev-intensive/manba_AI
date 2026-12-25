@@ -1,11 +1,11 @@
 ## Now
 Phase 4: Stage 4 (0.4.0) is built: document upload, the three-part page and English questions. Deadline: 2026-12-27.
-0.4.1 (sample files on the live site) is ready to push. From the developer's computer Gemini refuses the embedding model with 403, the live site still answers. Next: deploy 0.4.1 and try the sample files there.
+0.4.1 is live. The PDF sample works there; the Word sample did not upload. Its reading works locally, and Gemini answers the same request with 200 or 403 in turn, so that is the likely cause, not confirmed on the live site. Next: read the error text on the page or in the Render log.
 
 ## Open
 - [ ] Developer: check the 10 fresh questions in eval/holdout.json
 - [ ] Find out why Gemini refuses the embedding model from the developer's computer (403)
-- [ ] After the deploy: upload both sample files on the live site and ask about them
+- [ ] Live site: upload bino-qoidalari.docx and ask about it (the PDF sample is done)
 - [ ] Developer: check the 10 English questions in eval/english.json
 - [ ] Next version: login with roles
 - [ ] Developer: answer questions 15-17 in docs/OPEN_QUESTIONS.md
