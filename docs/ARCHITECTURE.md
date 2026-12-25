@@ -1,6 +1,6 @@
 # Arxitektura
 
-> Faza 3, dasturchi 2026-12-23 da tasdiqladi. Savol-javob 0.1.0 da, sahifa va cheklovlar 3-bosqichda qurildi; hujjat yuklash hali reja. Tanlovlar sababi `decisions.md` da, faktlar `RESEARCH.md` da.
+> Faza 3, dasturchi 2026-12-23 da tasdiqladi. Savol-javob 0.1.0 da, sahifa va cheklovlar 3-bosqichda qurildi, hujjat yuklash 0.4.0 da qo'shildi. Tanlovlar sababi `decisions.md` da, faktlar `RESEARCH.md` da.
 > Sonlar (**ASSUMPTION**) testda yoki deployda tekshiriladi.
 
 ## 1. Umumiy ko'rinish
