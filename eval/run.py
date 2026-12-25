@@ -5,6 +5,7 @@ python -m eval.run answers              are the answers right? uses the search t
 python -m eval.run answers --all-docs   the simple method: every document in the prompt
 python -m eval.run answers --holdout    10 fresh questions the prompt was not written for
 python -m eval.run answers --english    10 questions in English
+python -m eval.run answers --samples    8 questions about the two sample files, without search
 python -m eval.run answers --only U1,C2 try a few questions, nothing is saved
 """
 import argparse
@@ -19,9 +20,10 @@ import numpy as np
 
 from app.answer import answer_from_passages
 from app.chunking import Passage, load_folder
-from app.config import DOCUMENTS, INDEX, PROMPT
+from app.config import DOCUMENTS, INDEX, PROMPT, SAMPLE_FILES
 from app.llm import ANSWER_MODEL, EMBEDDING_MODEL, Gemini, LLMError
 from app.search import PassageIndex, load_index
+from app.uploads import read_file
 from eval.questions import Question, load_questions, problems
 
 FOLDER = Path(__file__).parent
@@ -93,6 +95,16 @@ def ask(q: Question, passages: list[Passage], gemini: Gemini, instructions: str)
     return Result(q, a.status, a.text, [p.id for p in a.sources], wrong, seconds, a.usage.cost)
 
 
+def sample_passages() -> list[Passage]:
+    """Both sample files, as the app reads them, with ids that stay the same: "a.pdf#5"."""
+    return [
+        replace(p, id=f"{path.name}#{p.clause}")
+        for path in sorted(SAMPLE_FILES.glob("*.*"))
+        if path.suffix != ".json"
+        for p in read_file(path.name, path.read_bytes())[0]
+    ]
+
+
 def report(results: list[Result], title: str) -> str:
     asked = [r for r in results if r.status != "error"]
     right = [r for r in asked if not r.problems]
@@ -132,22 +144,27 @@ def main() -> None:
     parser.add_argument("--all-docs", action="store_true")
     parser.add_argument("--holdout", action="store_true")
     parser.add_argument("--english", action="store_true")
+    parser.add_argument("--samples", action="store_true")
     parser.add_argument("--only", default="")
     args = parser.parse_args()
+    if args.samples and args.what == "retrieval":
+        parser.error("the sample files are answered without search")
 
-    chosen = "english" if args.english else "holdout" if args.holdout else "questions"
+    chosen = "samples" if args.samples else "english" if args.english else "holdout" if args.holdout else "questions"
     questions = load_questions(chosen)
     passages = load_folder(DOCUMENTS)
     index = load_index(INDEX, passages)
     gemini = Gemini.from_env()
     if args.only:
         questions = [q for q in questions if q.id in args.only.split(",")]
-    vectors = [] if args.all_docs else query_vectors(questions, gemini)
+    vectors = [] if args.all_docs or args.samples else query_vectors(questions, gemini)
 
     if args.what == "retrieval":
         name, text = "retrieval", "# Qidiruv natijalari\n\n" + retrieval(questions, index, vectors) + "\n"
     else:
-        if args.all_docs:
+        if args.samples:
+            found = [sample_passages()] * len(questions)
+        elif args.all_docs:
             found = [passages] * len(questions)
         else:
             found = [index.search(q.question, v) for q, v in zip(questions, vectors)]
@@ -156,9 +173,9 @@ def main() -> None:
             results = list(
                 pool.map(lambda pair: ask(*pair, gemini, instructions), zip(questions, found))
             )
-        name = "answers-all-docs" if args.all_docs else "answers-rag"
+        name = "answers-no-search" if args.samples else "answers-all-docs" if args.all_docs else "answers-rag"
         name += f"-{PROMPT.stem}" + (f"-{chosen}" if chosen != "questions" else "")
-        text = report(results, "Hamma hujjat promptda" if args.all_docs else "RAG javoblari")
+        text = report(results, "Hamma hujjat promptda" if args.all_docs or args.samples else "RAG javoblari")
 
     print(text)
     if not args.only:

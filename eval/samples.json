@@ -1,0 +1,10 @@
+[
+  {"id": "S1", "kind": "namuna fayllar, qidiruvsiz", "question": "Ijara haqini qachongacha to'lash kerak?", "status": "answered", "expected": "Har oyning 5-sanasigacha.", "sources": ["ijara-shartnomasi.pdf#5"], "facts": ["5"]},
+  {"id": "S2", "kind": "namuna fayllar, qidiruvsiz", "question": "Uy hayvoni boqsa bo'ladimi?", "status": "answered", "expected": "Bitta uy hayvoni mumkin.", "sources": ["bino-qoidalari.docx#3"], "facts": ["bitta|1"]},
+  {"id": "S3", "kind": "namuna fayllar, qidiruvsiz", "question": "Ta'mirlash ishlarini soat nechagacha qilsa bo'ladi?", "status": "conflict", "expected": "Zid: shartnomada 20:00, bino qoidalarida 18:00.", "sources": ["ijara-shartnomasi.pdf#8", "bino-qoidalari.docx#2"], "facts": ["20:00", "18:00"]},
+  {"id": "S4", "kind": "namuna fayllar, qidiruvsiz", "question": "Сколько стоит парковочное место во дворе?", "status": "answered", "expected": "150 000 сумов.", "sources": ["bino-qoidalari.docx#4"], "facts": ["150 000 сум"]},
+  {"id": "S5", "kind": "namuna fayllar, qidiruvsiz", "question": "What is the penalty for a late rent payment?", "status": "answered", "expected": "0,1% per day.", "sources": ["ijara-shartnomasi.pdf#6"], "facts": ["0,1%"]},
+  {"id": "S6", "kind": "namuna fayllar, qidiruvsiz", "question": "Shartnomani bekor qilishdan necha kun oldin xabar berish kerak?", "status": "answered", "expected": "30 kun oldin, yozma.", "sources": ["ijara-shartnomasi.pdf#9"], "facts": ["30"]},
+  {"id": "S7", "kind": "namuna fayllar, qidiruvsiz", "question": "Hovuz soat nechada ochiladi?", "status": "not_found", "expected": "Hujjatlarda yo'q.", "sources": [], "facts": []},
+  {"id": "S8", "kind": "namuna fayllar, qidiruvsiz", "question": "Internet uchun oyiga qancha to'lanadi?", "status": "not_found", "expected": "Hujjatlarda yo'q.", "sources": [], "facts": []}
+]

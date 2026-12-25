@@ -30,6 +30,12 @@ Bitta savolga ikki usulning farqi (40 va 38) kichik, tasodif bo'lishi mumkin. RA
 Mezon qattiqlashdi: javobda boshqa tildan bitta so'z qolsa ham xato. Shu mezon bilan oldingi `answer-v2` natijasi 40/40 emas, 39/40 (R1: "so'm") va 9/10 (H3: "kun") bo'lardi.
 Inglizcha savollarni AI yozgan, **dasturchi hali tekshirmagan**. Ulardan biri (E8) oldingi testdagi zidlikning o'zi, qolganlari yangi bandlardan.
 
+## 2026-12-25: namuna fayllar, qidiruvsiz
+
+`samples.json`: ikkala namuna fayl bo'yicha 8 savol, hamma bo'lak (13 ta) modelga berilgan. Natija: **7/8**.
+Skript 8/8 deb yozgan, lekin S4 da valyuta xato: "сомов" (qirg'iz so'mi), to'g'risi "сумов". Shundan keyin test qat'iylashtirildi: valyuta nomi ham tekshiriladi. Shu xato 2026-12-24 dagi `answer-v2` natijasida ham bor (C5), u yerda to'g'ri deb sanalgan.
+Savollarni AI yozgan, dasturchi hali tekshirmagan. Savollar oz, natija faqat shu ikki kichik faylga tegishli.
+
 ## Birinchi o'lchov (2026-12-23, `gemini-3.5-flash-lite`, `answer-v1`)
 
 Hech narsa sozlanmasdan oldingi natija.
