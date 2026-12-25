@@ -79,7 +79,7 @@
 - [x] Yuklash kodini mustaqil tekshirish (independent review), topilmalar tuzatildi
 - [x] Dasturchi: pullik reja bo'yicha qaror: to'lanmaydi (24-dekabr)
 - [x] Jonli saytda ikkita namuna faylni yuklash (kod va testlar)
-- [ ] Namuna fayllarni jonli saytda sinash
+- [x] Namuna fayllarni jonli saytda sinash (25-dekabr, 0.4.2)
 
 **Tayyor deb hisoblanadi:**
 - [x] O'ylab topilgan PDF va Word fayliga savol berilsa, javob to'g'ri sahifa yoki bo'limni ko'rsatadi

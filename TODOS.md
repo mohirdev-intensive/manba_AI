@@ -1,13 +1,13 @@
 ## Now
-Phase 4, deadline 2026-12-27. 0.4.2 is pushed, not deployed yet: the sample files upload and are answered without the embedding model.
-Next: the developer deploys it in Render, then tests both samples and about 5 Namuna Bank questions live.
+Phase 4, deadline 2026-12-27. 0.4.2 is live: both sample files upload there and are answered without the embedding model.
+Next: the developer asks 5 Namuna Bank questions live; they still need the embedding model.
 
 ## Open
 - [ ] Developer: check the 8 questions in eval/samples.json
 - [ ] Russian answers sometimes say "сом" instead of "сум"
 - [ ] Developer: check the 10 fresh questions in eval/holdout.json
 - [ ] Find out why Gemini refuses the embedding model from the developer's computer (403)
-- [ ] Live site: test both sample files on 0.4.2, and count how many of 5 Namuna Bank questions are answered
+- [ ] Live site: count how many of 5 Namuna Bank questions are answered
 - [ ] Developer: check the 10 English questions in eval/english.json
 - [ ] Next version: login with roles
 - [ ] Developer: answer questions 15-17 in docs/OPEN_QUESTIONS.md
