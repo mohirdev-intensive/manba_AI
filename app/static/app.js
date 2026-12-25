@@ -1,3 +1,5 @@
+import { language, place, setLanguage, t } from "./language.js";
+
 // All text from the server goes in through textContent, so a document can never add HTML.
 const $ = (id) => document.getElementById(id);
 const CODE_KEY = "manba-access-code";
@@ -12,9 +14,11 @@ const STATUS = {
   waiting: "Qidirilmoqda…",
 };
 
+const sheet = $("sheet");
 let info; // the sample collection, from the server
 let chosen = "sample"; // which documents answer: "sample" or "mine"
 let mine = []; // { id, title, size } or, while a file is read or refused, { title, state, bad }
+// Messages stay in Uzbek in these objects and are translated when they are drawn.
 let cited = [];
 let accessCode = sessionStorage.getItem(CODE_KEY) ?? "";
 
@@ -74,7 +78,7 @@ function askForCode(message = "") {
   $("ask-form").hidden = true;
   $("examples-block").hidden = $("empty-mine").hidden = true;
   $("access-form").hidden = false;
-  $("access-error").textContent = message;
+  $("access-error").textContent = t(message);
   $("access-code").focus();
 }
 
@@ -101,26 +105,38 @@ function markCited(sources) {
   $("documents").querySelector(".cited")?.scrollIntoView({ block: "nearest" });
 }
 
+function stateText({ state, bad, size }) {
+  if (bad) return t("Xato: {n}", { n: t(state) });
+  if (state) return t(state);
+  return size ? t("Tayyor, {n}", { n: place(size) }) : t("Tayyor");
+}
+
 function drawDocuments() {
   const own = chosen === "mine";
   const list = own ? mine : info?.documents ?? [];
   $("set-mine").setAttribute("aria-pressed", own);
   $("set-sample").setAttribute("aria-pressed", !own);
-  $("documents-toggle").textContent = `Hujjatlar (${list.length})`;
-  $("collection-name").textContent = own ? "Mening hujjatlarim." : `${info?.name ?? ""}.`;
-  $("collection-note").textContent = own ? "Javob faqat siz yuklagan hujjatlardan olinadi." : info?.note ?? "";
+  const name = own ? t("Mening hujjatlarim") : info?.name ?? "";
+  const note = t(own ? "Javob faqat siz yuklagan hujjatlardan olinadi." : info?.note ?? "");
+  $("collection-name").textContent = `${name}.`;
+  $("collection-note").textContent = $("sheet-note").textContent = note;
+  // The list is closed on a phone, so this line also tells how an upload is going.
+  const busy = own ? mine.findLast((document) => document.state) : undefined;
+  $("picker-name").textContent = name;
+  $("picker-count").textContent = busy ? stateText(busy) : t("{n} ta hujjat", { n: list.length });
+  $("picker-count").classList.toggle("bad", Boolean(busy?.bad));
   $("documents").replaceChildren(
     ...list.map((document) => {
-      const { id, title, size, state, bad } = document;
+      const { id, title, bad } = document;
       const name = button(own ? title : readable(title), () => openDocument(id), "name");
       name.disabled = !id;
-      name.append(element("small", "", state ?? (size ? `Tayyor, ${size}` : "Tayyor")));
+      name.append(element("small", "", stateText(document)));
       const item = listItem(name);
       item.classList.toggle("cited", cited.includes(id));
       item.classList.toggle("bad", Boolean(bad));
       if (own && (id || bad)) {
         const remove = button("×", () => removeDocument(document), "remove");
-        remove.title = id ? "Hujjatni o'chirish" : "Xabarni yopish";
+        remove.title = t(id ? "Hujjatni o'chirish" : "Xabarni yopish");
         remove.setAttribute("aria-label", `${remove.title}: ${title}`);
         item.append(remove);
       }
@@ -137,11 +153,11 @@ function choose(collection) {
 
 async function removeDocument(document) {
   if (document.id) {
-    if (!confirm(`"${document.title}" o'chirilsinmi?`)) return;
+    if (!confirm(t("\"{n}\" o'chirilsinmi?", { n: document.title }))) return;
     try {
       await request(`/api/uploads/${encodeURIComponent(document.id)}`, { method: "DELETE" });
     } catch (error) {
-      if (error.status !== 404) return alert(error.message); // 404: it is gone already
+      if (error.status !== 404) return alert(t(error.message)); // 404: it is gone already
     }
   }
   // Its text must not stay in the history of this browser or in the open source pane either.
@@ -182,7 +198,7 @@ async function send(file, row, sample) {
       mine = mine.filter((other) => other !== row);
       askForCode(error.message);
     }
-    Object.assign(row, { state: `Xato: ${error.message}`, bad: true });
+    Object.assign(row, { state: error.message, bad: true });
   }
   drawDocuments();
   showHints();
@@ -197,10 +213,10 @@ function sourceItem(source) {
   cited.append(element("mark", "", keepSums(source.text)));
   quote.append(cited);
 
-  const around = button("Atrofidagi matnni ko'rsatish", async () => {
+  const around = button(t("Atrofidagi matnni ko'rsatish"), async () => {
     if (quote.children.length > 1) {
       quote.replaceChildren(cited);
-      around.textContent = "Atrofidagi matnni ko'rsatish";
+      around.textContent = t("Atrofidagi matnni ko'rsatish");
       return;
     }
     around.disabled = true;
@@ -212,9 +228,9 @@ function sourceItem(source) {
       quote.replaceChildren(
         ...neighbour(clauses[place - 1]), cited, ...neighbour(clauses[place + 1]),
       );
-      around.textContent = "Faqat kerakli joyni ko'rsatish";
+      around.textContent = t("Faqat kerakli joyni ko'rsatish");
     } catch (error) {
-      around.textContent = error.message;
+      around.textContent = t(error.message);
     } finally {
       around.disabled = false;
     }
@@ -222,7 +238,7 @@ function sourceItem(source) {
 
   box.append(
     element("h3", "", source.place ? source.document : readable(source.document)),
-    element("p", "place", source.place || `${source.clause}-band, ${source.effective_date} dan kuchda`),
+    element("p", "place", source.place ? place(source.place) : t("{n}-band, {date} dan kuchda", { n: source.clause, date: source.effective_date })),
     quote,
     around,
   );
@@ -237,7 +253,7 @@ function closeSources() {
 
 function openSources({ question, status, sources }, show) {
   closeSources();
-  $("sources-title").textContent = status === "conflict" ? "Zid manbalar" : "Manbalar";
+  $("sources-title").textContent = t(status === "conflict" ? "Zid manbalar" : "Manbalar");
   $("sources-for").textContent = question;
   $("sources").replaceChildren(...sources.map(sourceItem));
   show.setAttribute("aria-pressed", "true");
@@ -247,13 +263,21 @@ function openSources({ question, status, sources }, show) {
 }
 
 function drawTurn(turn, entry) {
+  fillTurn(turn, entry);
+  closeSources();
+  markCited(entry.sources ?? []);
+  turn.scrollIntoView({ block: "start" });
+}
+
+function fillTurn(turn, entry) {
+  turn.entry = entry; // drawn again when the page language changes
   const { question, status, answer = "", sources = [] } = entry;
   const box = element("div", "answer-box");
-  box.append(element("p", `status ${status}`, STATUS[status]));
-  if (answer) box.append(element("p", "answer", keepSums(answer)));
+  box.append(element("p", `status ${status}`, t(STATUS[status])));
+  if (answer) box.append(element("p", "answer", keepSums(status === "failed" ? t(answer) : answer)));
   turn.replaceChildren(element("p", "asked", question), box);
   if (sources.length) {
-    const label = `Manbalar: ${sources.length} ta`;
+    const label = t("Manbalar: {n} ta", { n: sources.length });
     const show = button(label, () => {
       if (show.getAttribute("aria-pressed") === "true") closeSources();
       else openSources(entry, show);
@@ -266,9 +290,6 @@ function drawTurn(turn, entry) {
     turn.append(inline);
   }
   if (entry.time) turn.dataset.time = entry.time;
-  closeSources();
-  markCited(sources);
-  turn.scrollIntoView({ block: "start" });
 }
 
 function addTurn(entry) {
@@ -333,7 +354,7 @@ function formatTime(milliseconds) {
   const time = new Date(milliseconds);
   const two = (number) => String(number).padStart(2, "0");
   const clock = `${two(time.getHours())}:${two(time.getMinutes())}`;
-  if (time.toDateString() === new Date().toDateString()) return `Bugun, ${clock}`;
+  if (time.toDateString() === new Date().toDateString()) return t("Bugun, {n}", { n: clock });
   return `${two(time.getDate())}.${two(time.getMonth() + 1)}.${time.getFullYear()}, ${clock}`;
 }
 
@@ -351,7 +372,7 @@ function showHistory() {
       item.append(
         element("span", "", entry.question),
         element("time", "", formatTime(entry.time)),
-        element("span", `status ${entry.status}`, STATUS[entry.status]),
+        element("span", `status ${entry.status}`, t(STATUS[entry.status])),
       );
       return listItem(item);
     }),
@@ -360,7 +381,7 @@ function showHistory() {
 
 function rankingItem(text, count, onClick) {
   const item = listItem(button(text, onClick));
-  item.append(element("strong", "", `${count} ta`));
+  item.append(element("strong", "", t("{n} ta", { n: count })));
   return item;
 }
 
@@ -369,8 +390,10 @@ async function showStats() {
     const { total, statuses, documents, clauses } = await request("/api/stats");
     const count = (status) => statuses[status] ?? 0;
     $("stats-total").textContent = total
-      ? `Jami ${total} ta savol: ${count("answered")} tasiga javob topildi, ${count("conflict")} tasida hujjatlar zid, ${count("not_found")} tasi hujjatlarda yo'q.`
-      : "Bugun hali savol berilmagan.";
+      ? t("Jami {n} ta savol: {answered} tasiga javob topildi, {conflict} tasida hujjatlar zid, {missing} tasi hujjatlarda yo'q.", {
+          n: total, answered: count("answered"), conflict: count("conflict"), missing: count("not_found"),
+        })
+      : t("Bugun hali savol berilmagan.");
     $("stats-tops").hidden = documents.length === 0;
     $("stats-documents").replaceChildren(
       ...documents.map((d) => rankingItem(readable(d.title), d.count, () => openDocument(d.id))),
@@ -382,7 +405,7 @@ async function showStats() {
     );
   } catch (error) {
     $("stats-tops").hidden = true;
-    $("stats-total").textContent = error.message;
+    $("stats-total").textContent = t(error.message);
   }
 }
 
@@ -390,6 +413,8 @@ function showView() {
   const history = location.hash === "#tarix";
   $("ask-view").hidden = history;
   $("history-view").hidden = !history;
+  document.body.classList.toggle("history-open", history);
+  if (sheet.matches(":popover-open")) sheet.hidePopover();
   document.querySelector(".to-history").setAttribute("aria-current", history ? "page" : "false");
   if (!history) return;
   closeSources();
@@ -401,7 +426,7 @@ function showView() {
 
 async function openDocument(id, citedClause) {
   const body = $("document-body");
-  $("document-title").textContent = "Hujjat ochilmoqda…";
+  $("document-title").textContent = t("Hujjat ochilmoqda…");
   $("document-date").textContent = "";
   body.replaceChildren();
   $("document").showModal();
@@ -409,7 +434,7 @@ async function openDocument(id, citedClause) {
     const { title, effective_date, clauses } = await loadDocument(id);
     const own = !effective_date;
     $("document-title").textContent = own ? title : readable(title);
-    $("document-date").textContent = own ? "Hujjatdan o'qilgan matn" : `${effective_date} dan kuchda`;
+    $("document-date").textContent = own ? t("Hujjatdan o'qilgan matn") : t("{date} dan kuchda", { date: effective_date });
     let section;
     let cited;
     for (const item of clauses) {
@@ -426,8 +451,8 @@ async function openDocument(id, citedClause) {
     }
     cited?.scrollIntoView({ block: "center" });
   } catch (error) {
-    $("document-title").textContent = "Hujjat ochilmadi";
-    body.append(element("p", "clause", error.message));
+    $("document-title").textContent = t("Hujjat ochilmadi");
+    body.append(element("p", "clause", t(error.message)));
   }
 }
 
@@ -441,7 +466,7 @@ $("access-form").addEventListener("submit", async (event) => {
     showAskForm();
     $("question").focus();
   } catch (error) {
-    $("access-error").textContent = error.message;
+    $("access-error").textContent = t(error.message);
   }
 });
 
@@ -470,7 +495,7 @@ $("sources-close").addEventListener("click", () => {
 
 function labelThemeButton() {
   const dark = document.documentElement.dataset.theme === "dark";
-  $("theme").title = dark ? "Yorug' rejimga o'tish" : "Qorong'i rejimga o'tish";
+  $("theme").title = t(dark ? "Yorug' rejimga o'tish" : "Qorong'i rejimga o'tish");
   $("theme").setAttribute("aria-label", $("theme").title);
 }
 
@@ -484,15 +509,28 @@ $("theme").addEventListener("click", () => {
     // The choice lasts until the page is closed.
   }
 });
-labelThemeButton();
 
-$("documents-toggle").addEventListener("click", () => {
-  const expanded = document.querySelector(".side").classList.toggle("expanded");
-  $("documents-toggle").setAttribute("aria-expanded", expanded);
+// Answers are not translated: they are in the language of the question.
+$("language").addEventListener("change", () => {
+  setLanguage($("language").value);
+  drawTexts();
 });
 
+function drawTexts() {
+  labelThemeButton();
+  closeSources();
+  drawUploadWindow();
+  drawDocuments();
+  for (const turn of $("turns").children) fillTurn(turn, turn.entry);
+  $("access-error").textContent = "";
+  if (!$("history-view").hidden) {
+    showHistory();
+    showStats();
+  }
+}
+
 $("history-clear").addEventListener("click", () => {
-  if (!confirm("Shu brauzerdagi savollar tarixi o'chirilsinmi?")) return;
+  if (!confirm(t("Shu brauzerdagi savollar tarixi o'chirilsinmi?"))) return;
   localStorage.removeItem(HISTORY_KEY);
   showHistory();
 });
@@ -500,8 +538,8 @@ $("history-clear").addEventListener("click", () => {
 $("set-mine").addEventListener("click", () => choose("mine"));
 $("set-sample").addEventListener("click", () => choose("sample"));
 
-$("upload-open").addEventListener("click", () => {
-  if (info?.uploads === "off") return alert("Hujjat yuklash bu saytda hali yoqilmagan.");
+function openUploadWindow() {
+  if (info?.uploads === "off") return alert(t("Hujjat yuklash bu saytda hali yoqilmagan."));
   if (!$("access-form").hidden) return askForCode("Avval kirish kodini kiriting.");
   $("upload-form").reset();
   $("upload-send").disabled = true;
@@ -509,7 +547,9 @@ $("upload-open").addEventListener("click", () => {
     choice.disabled = mine.some((document) => document.title === choice.dataset.name && !document.bad);
   }
   $("upload-window").showModal();
-});
+}
+$("upload-open").addEventListener("click", openUploadWindow);
+$("upload-plus").addEventListener("click", openUploadWindow);
 $("upload-cancel").addEventListener("click", () => $("upload-window").close());
 $("upload-form").addEventListener("change", () => {
   $("upload-send").disabled = !($("upload-agree").checked && $("upload-file").files.length);
@@ -523,21 +563,21 @@ $("upload-form").addEventListener("submit", (event) => {
   upload(file);
 });
 
-addEventListener("hashchange", showView);
-
-try {
-  [info, mine] = await Promise.all([request("/api/collection"), request("/api/uploads")]);
-  $("set-sample").textContent = info.name;
-  $("upload-notice").textContent =
+function drawUploadWindow() {
+  if (!info) return;
+  $("upload-notice").textContent = t(
     info.uploads === "test"
       ? "Sinov rejimi: bepul xizmatda Google bu matndan foydalanishi mumkin, shuning uchun faqat o'ylab topilgan hujjat yuklang."
-      : "Maxfiy yoki shaxsiy ma'lumotli hujjat yuklamang.";
+      : "Maxfiy yoki shaxsiy ma'lumotli hujjat yuklamang.",
+  );
   const onlySamples = info.uploads === "samples";
   $("own-file").hidden = $("upload-send").hidden = onlySamples;
-  $("sample-note").textContent = onlySamples
-    ? "Bu fayllar o'ylab topilgan. O'z faylingizni yuklash bu saytda o'chiq: bepul rejada Google matndan foydalanishi mumkin."
-    : "Bu fayllar o'ylab topilgan.";
-  $("sample-files").querySelector("ul").append(
+  $("sample-note").textContent = t(
+    onlySamples
+      ? "Bu fayllar o'ylab topilgan. O'z faylingizni yuklash bu saytda o'chiq: bepul rejada Google matndan foydalanishi mumkin."
+      : "Bu fayllar o'ylab topilgan.",
+  );
+  $("sample-files").querySelector("ul").replaceChildren(
     ...info.sample_files.map(({ name, question }) => {
       const choice = button(name, () => {
         $("upload-window").close();
@@ -545,13 +585,23 @@ try {
         upload({ name }, true);
       });
       choice.dataset.name = name;
-      choice.append(element("small", "", `Masalan: ${question}`));
+      choice.append(element("small", "", t("Masalan: {n}", { n: question })));
       return listItem(choice);
     }),
   );
+}
+
+addEventListener("hashchange", showView);
+
+$("language").value = language;
+labelThemeButton();
+try {
+  [info, mine] = await Promise.all([request("/api/collection"), request("/api/uploads")]);
+  $("set-sample").textContent = info.name;
   $("examples").append(
     ...info.examples.map((question) => listItem(button(question, () => ask(question)))),
   );
+  drawUploadWindow();
   choose(mine.length ? "mine" : "sample");
   saveHistory(loadHistory()); // forgets expired answers from uploaded documents
   if (info.code_required && !accessCode) askForCode();

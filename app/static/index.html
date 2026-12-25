@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <title>manba_AI: hujjatlardan manbali javob</title>
   <meta name="description" content="Hujjatlar bo'yicha savol bering, javobni aniq bandi bilan oling.">
   <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
@@ -13,22 +13,36 @@
   <aside class="side">
     <h1 class="brand"><img src="/static/icon.svg" alt="" width="30" height="30"> manba_AI</h1>
     <button id="upload-open" class="upload" type="button">+ Hujjat yuklash</button>
-    <button id="documents-toggle" class="toggle" type="button" aria-expanded="false" aria-controls="documents">Hujjatlar</button>
-    <div class="sets" role="group" aria-label="Qaysi hujjatlardan javob olinsin">
-      <button id="set-mine" type="button" aria-pressed="false">Mening</button>
-      <button id="set-sample" type="button" aria-pressed="true"></button>
+    <button class="picker" type="button" popovertarget="sheet">
+      <strong id="picker-name"></strong> <small id="picker-count"></small>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <!-- Part of the left column on a computer, a sheet from the bottom on a phone. -->
+    <div id="sheet" class="sheet" popover>
+      <div class="sets" role="group" aria-label="Qaysi hujjatlardan javob olinsin">
+        <button id="set-mine" type="button" aria-pressed="false">Mening</button>
+        <button id="set-sample" type="button" aria-pressed="true"></button>
+      </div>
+      <p id="sheet-note" class="hint"></p>
+      <ul id="documents" aria-label="Hujjatlar"></ul>
+      <a class="to-history" href="#tarix">Savollar tarixi</a>
     </div>
-    <ul id="documents" aria-label="Hujjatlar"></ul>
-    <a class="to-history" href="#tarix">Savollar tarixi</a>
   </aside>
 
   <main>
     <div class="head">
       <p class="hint"><strong id="collection-name"></strong> <span id="collection-note"></span></p>
+      <div class="controls">
+      <select id="language" aria-label="Sahifa tili">
+        <option value="uz">UZ</option>
+        <option value="ru">RU</option>
+        <option value="en">EN</option>
+      </select>
       <button id="theme" class="icon-button" type="button">
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
       </button>
+      </div>
     </div>
 
     <div id="ask-view">
@@ -59,11 +73,17 @@
       <form id="ask-form" class="ask" hidden>
         <label for="question">Savolingizni yozing, o'zbekcha, ruscha yoki inglizcha</label>
         <div class="row">
+          <button id="upload-plus" class="plus" type="button" aria-label="Hujjat yuklash">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
           <textarea id="question" rows="1" minlength="3" maxlength="500" required
-            aria-describedby="privacy"></textarea>
-          <button id="ask-button" type="submit">Yuborish</button>
+            placeholder="Savolingizni yozing" aria-describedby="privacy"></textarea>
+          <button id="ask-button" type="submit">
+            <span>Yuborish</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+          </button>
         </div>
-        <p id="privacy" class="hint">Har savol alohida tushuniladi. Savol Google xizmatiga yuboriladi va uni odamlar o'qishi mumkin: shaxsiy ma'lumot yozmang.</p>
+        <p id="privacy" class="hint"><span class="long">Har savol alohida tushuniladi. Savol Google xizmatiga yuboriladi va uni odamlar o'qishi mumkin: shaxsiy ma'lumot yozmang.</span> <span class="short">Savol Google'ga yuboriladi. Shaxsiy ma'lumot yozmang.</span></p>
       </form>
     </div>
 
