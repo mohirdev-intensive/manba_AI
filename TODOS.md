@@ -1,6 +1,6 @@
 ## Now
 Phase 4: Stage 4 (0.4.0) is built: document upload, the three-part page and English questions. Deadline: 2026-12-27.
-0.4.1 is live. The PDF sample works there; the Word sample did not upload. Its reading works locally, and Gemini answers the same request with 200 or 403 in turn, so that is the likely cause, not confirmed on the live site. Next: read the error text on the page or in the Render log.
+0.4.1 is live. The PDF sample works there; the Word sample did not upload. Its reading works locally, and Gemini answers the same request with 200 or 403 in turn, and the live page shows the message for a refused provider request. Questions are answered. Next: store the vectors of the two sample files in advance, so uploading them needs no Gemini call (0.4.2).
 
 ## Open
 - [ ] Developer: check the 10 fresh questions in eval/holdout.json
