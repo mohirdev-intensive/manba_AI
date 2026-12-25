@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telefon uchun 3 ta namuna</title>
+<style>
+:root { --page:#fff; --ink:#1f2a37; --soft:#4c5c6b; --line:#d3dce4; --navy:#15324b; --navy-soft:#a9c0d2; --quote:#eaf1f6; --good:#1d6b3c; }
+* { box-sizing:border-box; margin:0; }
+body { padding:1.5rem; background:#f4f6f8; color:var(--ink); font:1rem/1.45 "Segoe UI",system-ui,Roboto,sans-serif; }
+section { margin-bottom:2.5rem; }
+h2 { margin-bottom:.2rem; }
+.lead { max-width:47rem; margin-bottom:1rem; color:var(--soft); }
+.pair { display:flex; flex-wrap:wrap; gap:1.5rem; }
+figcaption { margin-bottom:.4rem; font-weight:600; }
+.phone { position:relative; display:flex; flex-direction:column; width:360px; height:700px; overflow:hidden; border:1px solid #9fb0bf; border-radius:22px; background:var(--page); }
+.bar { display:flex; align-items:center; gap:.35rem; height:56px; padding:0 .5rem; background:var(--navy); color:#fff; }
+.bar .t { flex:1; min-width:0; padding-left:.2rem; line-height:1.2; }
+.bar small { display:block; color:var(--navy-soft); font-size:.8rem; }
+.ib { display:grid; place-items:center; width:44px; height:44px; color:inherit; font-size:.9rem; font-weight:700; }
+svg { width:23px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+.chat { flex:1; overflow:hidden; padding:1rem; }
+.q { width:fit-content; max-width:85%; margin:0 0 .7rem auto; padding:.55rem .9rem; border:1px solid var(--line); border-radius:6px; }
+.a { margin-bottom:1.3rem; padding:.85rem 1rem; border-radius:6px; background:var(--quote); }
+.a b { color:var(--good); } .a p { font-size:1.12rem; font-weight:600; }
+.src { display:inline-block; margin-top:.6rem; padding:.4rem .75rem; border:1px solid var(--navy); border-radius:4px; background:#fff; color:var(--navy); font-size:.9rem; }
+.ask { padding:.6rem .75rem .5rem; border-top:1px solid var(--line); background:#fff; }
+.field { display:flex; align-items:center; border:2px solid var(--navy); border-radius:8px; color:var(--soft); }
+.field span { flex:1; padding-left:.8rem; }
+.send { display:grid; place-items:center; width:44px; height:44px; margin:3px; border-radius:6px; background:var(--navy); color:#fff; }
+.note { margin-top:.35rem; color:var(--soft); font-size:.76rem; }
+.shade { position:absolute; inset:0; background:rgb(8 20 32 / .55); }
+.btn { display:block; padding:.65rem; border:1px solid var(--navy); border-radius:4px; font-weight:600; text-align:center; }
+.tabs { display:flex; border-bottom:1px solid var(--line); text-align:center; font-weight:600; }
+.tabs span { flex:1; padding:.6rem 0; color:var(--soft); } .tabs .on { border-bottom:3px solid var(--navy); color:var(--navy); }
+.docs { flex:1; overflow:hidden; } .docs div { padding:.7rem 0; border-bottom:1px solid var(--line); }
+.drawer { position:absolute; inset:0 56px 0 0; display:flex; flex-direction:column; gap:.7rem; padding:1rem; background:var(--navy); color:#fff; }
+.drawer .btn { border-color:var(--navy-soft); } .drawer .white { background:#fff; color:var(--navy); }
+.drawer .tabs, .drawer .docs div { border-color:#315069; } .drawer .tabs span { color:var(--navy-soft); } .drawer .tabs .on { border-color:#fff; color:#fff; }
+.full { flex:1; display:flex; flex-direction:column; gap:.7rem; min-height:0; padding:1rem; } .dark { background:var(--navy); color:#fff; }
+.nav { display:flex; height:60px; border-top:1px solid var(--line); background:#fff; color:var(--soft); }
+.nav div { flex:1; display:grid; place-items:center; align-content:center; font-size:.8rem; } .nav .on { color:var(--navy); font-weight:700; box-shadow:inset 0 3px var(--navy); }
+.pick { display:flex; justify-content:space-between; align-items:center; margin:.6rem .75rem 0; padding:.55rem .85rem; border:1px solid var(--line); border-radius:6px; background:var(--quote); font-weight:600; }
+.pick small { color:var(--soft); font-weight:400; }
+.sheet { position:absolute; inset:auto 0 0; height:72%; display:flex; flex-direction:column; gap:.7rem; padding:1rem; border-radius:16px 16px 0 0; background:#fff; }
+.grip { width:42px; height:4px; margin:0 auto; border-radius:2px; background:var(--line); }
+</style>
+</head>
+<body>
+<script>
+const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const I = {
+  menu: icon("M4 7h16M4 12h16M4 17h16"), moon: icon("M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"),
+  send: icon("M12 19V5M6 11l6-6 6 6"), chat: icon("M4 5h16v11H9l-5 4z"), file: icon("M6 3h8l4 4v14H6zM14 3v4h4"),
+  time: icon("M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18"), down: icon("M6 9l6 6 6-6"), plus: icon("M12 5v14M5 12h14"),
+};
+const right = `<span class="ib">UZ</span><span class="ib">${I.moon}</span>`;
+const bar = (left, small = "") => `<div class="bar">${left}<div class="t"><strong>manba_AI</strong>${small && `<small>${small}</small>`}</div>${right}</div>`;
+const turns = `<div class="chat">
+  <div class="q">Karta yo'qoldi, yangisi qancha turadi?</div>
+  <div class="a"><b>Javob topildi</b><p>Bloklash bepul, yangi karta 30 000 so'm.</p><span class="src">Manbalar: 2 ta</span></div>
+  <div class="q">Jamg'arma omonatining foizi qancha?</div>
+  <div class="a"><b>Javob topildi</b><p>Yillik 20 foiz.</p><span class="src">Manbalar: 1 ta</span></div></div>`;
+const ask = (plus = "") => `<div class="ask"><div class="field">${plus}<span>Savolingizni yozing</span><div class="send">${I.send}</div></div><p class="note">Savol Google'ga yuboriladi. Shaxsiy ma'lumot yozmang.</p></div>`;
+const names = ["Iste'mol krediti berish qoidalari", "Jismoniy shaxslar uchun tariflar", "Avtokredit berish qoidalari", "Kechikkan kredit to'lovlari", "Правила по кредитной карте", "Debet kartadan foydalanish", "Karta yo'qolganda", "Лимиты по дебетовым картам", "Omonat qoidalari"];
+const docs = (n) => `<div class="tabs"><span>Mening (2)</span><span class="on">Namuna Bank (17)</span></div><div class="docs">${names.slice(0, n).map((x) => `<div>${x}</div>`).join("")}</div>`;
+const nav = (on) => `<div class="nav">${[["Savol", I.chat], ["Hujjatlar", I.file], ["Tarix", I.time]].map(([t, i], n) => `<div class="${n === on ? "on" : ""}">${i}${t}</div>`).join("")}</div>`;
+const menu = `<span class="ib">${I.menu}</span>`;
+const plus = `<div class="ib">${I.plus}</div>`;
+const chip = `<div class="pick"><div>Namuna Bank <small>17 ta hujjat</small></div>${I.down}</div>`;
+const pair = (id, title, lead, a, b, second) => `<section id="${id}"><h2>${title}</h2><p class="lead">${lead}</p><div class="pair">
+  <figure><figcaption>Savol-javob</figcaption><div class="phone">${a}</div></figure>
+  <figure><figcaption>${second}</figcaption><div class="phone">${b}</div></figure></div></section>`;
+const A = bar(menu, "Namuna Bank · 17 ta hujjat") + turns + ask();
+const C = bar("") + chip + turns + ask(plus);
+document.body.innerHTML =
+  pair("a", "A. Yon menyu", "Hujjatlar, yuklash va tarix ☰ tugmasi ichida, chapdan ochiladi. Kompyuterdagi chap ustunning o'zi. Suhbatga eng ko'p joy qoladi.",
+    A, A + `<div class="shade"></div><div class="drawer"><div class="btn white">+ Hujjat yuklash</div>${docs(9)}<div class="btn">Savollar tarixi</div></div>`, "☰ bosilganda") +
+  pair("b", "B. Pastki menyu", "Uchta bo'lim pastda doim ko'rinadi, bosh barmoq bilan bosish oson. Lekin menyu suhbatdan 60 piksel joy oladi, klaviatura ochilganda esa yashirilishi kerak.",
+    bar("", "Namuna Bank · 17 ta hujjat") + turns + ask() + nav(0), bar("", "Hujjatlar") + `<div class="full">${docs(8)}<div class="btn">+ Hujjat yuklash</div></div>` + nav(1), "“Hujjatlar” bosilganda") +
+  pair("c", "C. Pastdan ochiladigan oyna", "Tepadagi qatorda qaysi hujjatlardan javob olinayotgani turadi, bosilsa ro'yxat pastdan chiqadi. Yuklash + tugmasida. Tarix ro'yxat oynasining ichida.",
+    C, C + `<div class="shade"></div><div class="sheet"><div class="grip"></div>${docs(6)}<div class="btn">Savollar tarixi</div></div>`, "Hujjatlar qatori bosilganda");
+</script>
+</body>
+</html>

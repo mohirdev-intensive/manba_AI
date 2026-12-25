@@ -60,7 +60,7 @@
 
 **Tayyor deb hisoblanadi:**
 - [x] Jonli havola ishlaydi: dasturchi javob va tarixni tekshirdi, `/health` versiyani qaytaradi
-- [ ] Haqiqiy telefonda ham sinaldi
+- [x] Haqiqiy telefonda ham sinaldi (25-dekabr: ishlaydi, lekin ko'rinishi noqulay)
 - [x] Cheklovdan oshgan so'rov rad etilishi tekshirildi
 
 ## Stage 4 — Hujjat yuklash va uch qismli sahifa · 0.4.0
