@@ -10,5 +10,6 @@
 | 2026-12-21 – 2026-12-22 | Claude Code (desktop) / Claude Opus | 1–2 | unknown (jurnal: 21-dek 00:09–01:37 va 12:11; 22-dek 13:13–17:07, tanaffuslar bilan) | unknown | unknown | `/cost` natijasi olinmadi; raqam o'ylab topilmadi |
 | 2026-12-23 | Claude Code (desktop) / Claude Opus | 2–4 | ~8 (jurnal: 15:34–23:50, tanaffuslar bilan) | unknown | unknown | Gemini bepul rejada: $0 |
 | 2026-12-24 | Claude Code (desktop) / Claude Opus | 4 | ~3,5 (jurnal: 00:03–02:45, 12:14–13:05, 22:55–23:00) | unknown | unknown | Gemini bepul rejada: $0 |
+| 2026-12-25 | Claude Code (desktop) / Claude Opus | 4–6 | ~1,8 (jurnal: 00:05–00:13, 14:24–14:47, 17:21–18:35) | unknown | unknown | Gemini bepul rejada: $0 |
 
-**Jami:** ~11,5 soat (23–24-dekabr) · token unknown · narx unknown
+**Jami:** ~13,3 soat (23–25-dekabr) · token unknown · narx unknown
