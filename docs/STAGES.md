@@ -10,7 +10,8 @@
 | 3. Sahifa va jonli sayt | 0.3.0 | 26-dekabr | F2, F5, F7 |
 | 4. Hujjat yuklash va uch qismli sahifa | 0.4.0 | 24–26-dekabr | F9–F11, F16–F18 |
 | 5. Topshirish | 1.0.0 | 27-dekabr | — |
-| 6. Login va rollar | 1.1.0 | keyingi versiya | F15 |
+| 6. Yuklangan hujjatlar bazada | 1.1.0 | topshirishdan keyin | F9, F10 |
+| 7. Login va rollar | 1.2.0 | keyingi versiya | F15 |
 
 **Vaqt yetmasa** shu tartibda qisqartiramiz: F12 → Word fayllar (faqat PDF qoladi). 26-dekabr kechgacha 4-bosqich tayyor bo'lmasa, 0.3.0 topshiriladi.
 
@@ -97,11 +98,24 @@
 **Tayyor deb hisoblanadi:**
 - [ ] `SUBMISSION.md` dagi hamma band belgilangan
 
-## Stage 6 — Login va rollar · 1.1.0 (keyingi versiya)
+## Stage 6 — Yuklangan hujjatlar bazada · 1.1.0
+**Maqsad:** server qayta ishga tushsa ham yuklangan hujjat yo'qolmaydi. `feat/neon-uploads` branch'ida quriladi.
+
+**Vazifalar:**
+- [x] Neon PostgreSQL + pgvector: ikki jadval, saqlash, qidirish, o'chirish
+- [x] Testlar: qayta ishga tushish, begona hujjat, muddat
+- [x] Bazasi bor GitHub testi va saytni har soatda uyg'otish
+- [ ] Haqiqiy Neon bazasida sinash (dasturchi loyiha ochadi)
+- [ ] main'ga qo'shish, versiya, deploy
+
+**Tayyor deb hisoblanadi:**
+- [ ] Jonli saytda yuklangan hujjat Render qayta ishga tushgandan keyin ham ro'yxatda turadi
+
+## Stage 7 — Login va rollar · 1.2.0 (keyingi versiya)
 **Boshlash sharti:** 1.0.0 topshirildi.
 
 **Vazifalar:**
-- [ ] Doimiy bepul baza tanlash (tadqiqot va solishtirish)
+- [ ] Foydalanuvchilar jadvali (baza 1.1.0 da tanlandi: Neon)
 - [ ] Username va parol bilan kirish; parol hash qilinadi, urinishlar cheklanadi
 - [ ] Xodim faqat o'z tarixini ko'radi; admin statistikani va javobi topilmagan savollarni (ismsiz) ko'radi
 - [ ] Login kodini alohida sessiyada tekshirish (independent review)

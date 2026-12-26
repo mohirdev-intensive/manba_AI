@@ -4,6 +4,32 @@ Every decision someone could question later: a library, database, architecture,
 hosting, data format, or an approach tried and rejected. Newest first.
 Never edit an old entry: add a new one that supersedes it and say so.
 
+## 2026-12-26 — Uploaded documents live in Neon PostgreSQL with pgvector (supersedes 2026-12-23, No database, for uploads only)
+Why: asked for by the developer: when the server restarts or sleeps, uploaded files are lost. The old entry said to look again when documents must outlive the server, and now they must, for 24 hours. Namuna Bank stays in the `.npz` file.
+How: two tables, `documents` and `passages`. Stored: title, passage text, page or section, vector (empty for a short file), a hash of the owner's cookie, the deadline. The original file is not stored. Every query names the owner and the deadline. PostgreSQL does the search among one visitor's passages, exactly and without a vector index: there are at most 450.
+Limits, checked 2026-12-26 (https://neon.com/docs/introduction/plans): the free plan gives 1 GB and 100 CU-hours a month, about 400 hours of the smallest server, and it sleeps after 5 minutes. So `/health`, which the host asks for all the time, never touches the database.
+Consequence: Neon now holds the text too, and can restore deleted data for up to 6 hours. The upload window names the database.
+Rejected: Supabase and Qdrant (free projects pause after a week without use); a disk on Render (not on the free plan); keeping the original files (not needed for answers, more to lose).
+Revisit when: login arrives, Namuna Bank also moves to the database, or the free hours run out.
+
+## 2026-12-26 — Expired documents are deleted at the start, every hour, and with the help of an hourly ping
+Why: an expired document is hidden at once, because every query checks the deadline. Deleting it needs a running server, and the free host sleeps. A GitHub workflow opens `/health` every hour; that starts the server, and it deletes at the start. The workflow needs no secret. Usually the row is gone within 1–2 hours after the deadline.
+Limit: GitHub may run it late, and turns it off after 60 days without activity in the repository.
+Rejected: `pg_cron` in the database (runs only while the database is awake); a GitHub job with `DATABASE_URL` (the developer wants the address only in `.env` and on Render).
+Revisit when: the server runs all the time.
+
+## 2026-12-26 — A slow database may hold only five threads (independent review)
+Why: a fresh reviewer read the code before release and found no way to see another person's document and no leak of the address. It did find that a hanging database stopped the whole site, because all pages share about 40 threads. Measured with 55 waiting visitors: the page opened in 7.6 s before the fix and in 0.2 s after.
+How: at most 5 connections at once, the rest are refused after a second; a silently dead connection is noticed in about 15 seconds; the page no longer waits for the list of uploads. Reading is limited to 60 requests a minute per visitor. Tests refuse to run on the live database or on one without "test" in its name.
+Risk accepted: someone who opens the site every few minutes all month can use up the free database hours. Then uploads stop until the next month; nothing is charged. A database that stays connected but never replies can still block uploads for a while, not the site.
+Rejected: a connection pool (one more package; a new connection per request is simple and lets the database sleep); an async rewrite.
+Revisit when: many people upload at the same time, or the free hours run out.
+
+## 2026-12-26 — Without DATABASE_URL uploads stay in memory
+Why: anyone can still clone and run the project without a Neon account, and the older tests need no database. On the host an empty address writes a warning to the log. When the database does not answer, only uploads stop, Namuna Bank questions still work.
+Rejected: a required database (harder first run); falling back to memory when the database fails (a visitor's files would seem to vanish later).
+Revisit when: something else also needs the database.
+
 ## 2026-12-25 — Own files are allowed on the free Gemini tier, with a warning (supersedes 2026-12-24, only two sample files)
 Why: the developer asked for it ("yangi fayl ham yuklanadigan qil"): a visitor who can only try our two files does not see the product. Google may still use text sent on the free tier and people may read it, so the upload window says exactly that and asks not to upload confidential or personal documents. The visitor must tick a box, and the server checks it.
 How: a new setting, `UPLOADS=free`. Without it the live site still accepts only the two sample files, so the owner opens it on purpose. The access code stays. A file of up to 15 passages is no longer embedded at upload, so it works even when Gemini refuses the embedding model; a longer one still needs it.

@@ -188,3 +188,19 @@
 - **Muqobil:** Hammasi ochiq turib, xavflisini egasi o'chiradi. Unutilsa, zarar ko'riladi.
 - **Tekshiruv savoli:** Serverda `UPLOADS=fre` deb xato yozilsa nima bo'ladi va nega shunday qildik?
 - **Holat:** needs review
+
+## 2026-12-26 — Ma'lumot xotirada yoki bazada
+- **Faza / stage:** 4 / 1.1.0
+- **Qaror / vaziyat:** Yuklangan hujjatlar server xotirasidan Neon PostgreSQL bazasiga o'tdi.
+- **Nega:** Xotira dastur bilan birga yo'qoladi, baza esa alohida serverda turadi. Bepul Render uxlaganda ham dastur to'xtaydi.
+- **Muqobil:** Xotirada qoldirish: tez va sodda, lekin qayta ishga tushganda hammasi yo'qoladi.
+- **Tekshiruv savoli:** Nega hujjat egasini cookie'ning o'zi bilan emas, uning hash'i bilan saqlaymiz?
+- **Holat:** needs review
+
+## 2026-12-26 — Yashirish va o'chirish bir narsa emas
+- **Faza / stage:** 4 / 1.1.0
+- **Qaror / vaziyat:** Muddati o'tgan hujjat so'rovdagi `expires_at` sharti bilan darhol yashiriladi, keyin alohida o'chiriladi.
+- **Nega:** O'chirish uchun server uyg'oq bo'lishi kerak. Faqat o'chirishga tayansak, server uxlaganda eski hujjat keyin ko'rinib qolardi.
+- **Muqobil:** Faqat jadval bo'yicha o'chirish: kechiksa, muddati o'tgan hujjat ko'rinadi.
+- **Tekshiruv savoli:** Nega `/health` bazaga murojaat qilmasligi kerak?
+- **Holat:** needs review

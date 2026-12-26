@@ -31,7 +31,7 @@ manba_AI faqat berilgan hujjatlardan javob beradi, hujjat nomi va aniq joyini ko
 
 PDF, Word (.docx) yoki matn fayli: 5 tagacha, har biri 10 MB va taxminan 30 betgacha. Skaner qilingan rasm o'qilmaydi. Tayyor ikkita namuna fayl bilan ham sinash mumkin.
 
-**Maxfiy yoki shaxsiy hujjat yuklamang.** Sayt bepul Gemini rejasida ishlaydi: Google matndan foydalanishi va uni odamlar o'qishi mumkin. Shuning uchun yuklashdan oldin rozilik so'raladi. Saytning o'zida faylni faqat yuklagan odam ko'radi, u ko'pi bilan 24 soat saqlanadi.
+**Maxfiy yoki shaxsiy hujjat yuklamang.** Sayt bepul Gemini rejasida ishlaydi: Google matndan foydalanishi va uni odamlar o'qishi mumkin. Shuning uchun yuklashdan oldin rozilik so'raladi. Saytning o'zida hujjatni faqat yuklagan odam ko'radi. Asl fayl saqlanmaydi, uning matni ma'lumotlar bazasida (Neon) 24 soat turadi va keyin o'chiriladi.
 
 ## Telefonda va uch tilda
 
@@ -58,7 +58,7 @@ Bu loyihada aniq joyi ko'rsatilgan manba, zidlikni aytish, o'lchanadigan sifat v
 
 - Har savol alohida tushuniladi, oldingi savol eslab qolinmaydi.
 - Foydalanuvchi hisobi (login) yo'q, hamma bitta kirish kodi bilan kiradi.
-- Yuklangan fayllar server xotirasida turadi: sayt uxlasa yoki qayta ishga tushsa, 24 soatdan oldin ham o'chadi.
+- Yuklangan hujjat 24 soatdan keyin darhol ko'rinmay qoladi, bazadan esa odatda yana 1–2 soat ichida o'chiriladi. Neon o'chirilgan ma'lumotni 6 soatgacha tiklay oladi.
 - Ruscha javobda "сум" o'rniga ba'zan "сом" chiqadi.
 
 "Namuna Bank" va buyurtmachi **o'ylab topilgan**, faqat test va namoyish uchun. Haqiqiy bank hujjatlari ishlatilmaydi.
@@ -81,6 +81,7 @@ Bu usul RAG deyiladi: model butun hujjatni emas, savolga yaqin bandlarni oladi. 
 | `app/main.py` | API va sahifani tarqatish |
 | `app/chunking.py`, `app/search.py`, `app/answer.py` | Bandlarga bo'lish, qidiruv, javob va manbani tekshirish |
 | `app/uploads.py`, `app/extract.py` | Yuklangan fayl; matni alohida jarayonda o'qiladi |
+| `app/database.py` | Yuklangan hujjatlar PostgreSQL'da: saqlash, qidirish, muddatida o'chirish |
 | `app/limits.py` | So'rovlar soni va kunlik xarajat chegarasi |
 | `app/static/` | Sahifa: HTML, CSS, JavaScript va tarjimalar |
 | `prompts/` | Modelga beriladigan ko'rsatmalar |
@@ -101,7 +102,7 @@ Copy-Item .env.example .env   # keyin .env ga GEMINI_API_KEY ni yozing
 .venv\Scripts\python -m uvicorn app.main:app --reload
 ```
 
-Keyin http://localhost:8000 ni oching va savol bering. `.env` da `ACCESS_CODE` yozilgan bo'lsa, sahifa avval shu kodni so'raydi. Testlarga kalit kerak emas, ular har push'da GitHub'da ham ishlaydi.
+Keyin http://localhost:8000 ni oching va savol bering. `.env` da `ACCESS_CODE` yozilgan bo'lsa, sahifa avval shu kodni so'raydi. Testlarga kalit kerak emas, ular har push'da GitHub'da ham ishlaydi. `DATABASE_URL` bo'sh bo'lsa, yuklangan hujjatlar xotirada turadi va server to'xtasa yo'qoladi; baza testlari `TEST_DATABASE_URL` bo'lsa ishlaydi.
 
 Hujjat o'zgarsa, indeksni yangilang: `.venv\Scripts\python -m app.build_index`. Boshqa sozlamalar [.env.example](.env.example) da izohlangan.
 
