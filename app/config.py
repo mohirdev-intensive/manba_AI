@@ -1,5 +1,5 @@
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Literal
 
@@ -31,6 +31,8 @@ class Settings:
     client_ip_header: str = ""  # set only behind a proxy that overwrites this header
     uploads: UploadMode = "test"
     secure_cookies: bool = False
+    # Holds a password, so a printed Settings leaves it out. Empty: uploads stay in memory.
+    database_url: str = field(default="", repr=False)
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -51,4 +53,5 @@ class Settings:
             client_ip_header=os.environ.get("CLIENT_IP_HEADER", "").strip(),
             uploads=modes.get(choice, "samples" if on_host else "test"),
             secure_cookies=on_host,
+            database_url=os.environ.get("DATABASE_URL", "").strip(),
         )

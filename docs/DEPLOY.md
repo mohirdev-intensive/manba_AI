@@ -34,6 +34,7 @@ Qiymatlarni faqat Render sahifasiga yozing. Repoga, chatga yoki skrinshotga tush
 | `CLIENT_IP_HEADER` | `CF-Connecting-IP` (4-bo'limdagi sinovdan o'tishi kerak) |
 | `DAILY_BUDGET_USD` | Ixtiyoriy, bo'sh bo'lsa 0.30 |
 | `UPLOADS` | Yozilmasa, saytda faqat ikkita namuna fayl yuklanadi. `free` bepul rejada o'z faylini yuklashni ochadi: odam avval Google matndan foydalanishi mumkinligi haqidagi ogohlantirishga rozi bo'ladi. `off` yuklashni butunlay o'chiradi. `paid` istalgan faylga ruxsat beradi, **faqat pullik Gemini rejasi yoqilgandan keyin** |
+| `DATABASE_URL` | Neon bazasining manzili (7-bo'lim). Ichida parol bor. Yozilmasa, yuklangan hujjatlar xotirada turadi va server qayta ishga tushsa yo'qoladi |
 | `PUBLIC_ACCESS` | Hozir yozilmaydi. `true` saytni kodsiz hammaga ochadi, faqat pullik Gemini rejasida |
 
 ## 3. Faqat testlar o'tganda deploy
@@ -69,3 +70,19 @@ Google hujjati bo'yicha, 2026-12-24 da tekshirildi: [billing](https://aistudio.g
 6. Faqat o'ylab topilgan fayl bilan sinang: `documents/namuna-fayllar/ijara-shartnomasi.pdf`.
 
 O'chirish: `UPLOADS` ni o'chirib, qayta deploy qiling, shunda faqat namuna fayllar qoladi. Balans tugasa, shu to'lov hisobiga ulangan hamma kalit to'xtaydi.
+
+## 7. Baza: Neon PostgreSQL
+Rasmiy sahifalardan 2026-12-26 da tekshirildi: [rejalar](https://neon.com/docs/introduction/plans), [ulanish](https://neon.com/docs/connect/connection-pooling).
+
+1. https://neon.com da bepul loyiha oching. Region: **AWS Europe (Frankfurt)**, Render bilan bir joyda.
+2. **Connect** oynasida **Connection pooling** yoqilgan holda manzilni nusxalang (ichida `-pooler` bor).
+3. Render → **Environment** da `DATABASE_URL` ga yozing va qayta deploy qiling. Manzilda parol bor: repoga, chatga yoki skrinshotga tushmasin.
+4. Testlar uchun shu loyihada **alohida, bo'sh baza** (database) oching, nomida `test` bo'lsin (masalan, `manba_test`), va manzilini faqat kompyuterdagi `.env` ga `TEST_DATABASE_URL` deb yozing. Testlar undagi hamma narsani o'chiradi.
+
+Jadvallarni server o'zi yaratadi. Tekshirish: o'ylab topilgan fayl yuklang, Render'da **Manual Deploy → Restart service** bosing, sahifani yangilang: hujjat ro'yxatda turishi kerak.
+
+**Soatlik uyg'otish:** `.github/workflows/wake.yml` faqat `main` da ishlaydi. Repoda 60 kun o'zgarish bo'lmasa, GitHub uni o'chiradi: **Actions → wake the site → Enable workflow**.
+
+**Orqaga qaytarish:** kodni 5-bo'limdagidek qaytaring. Eski versiya bazani ishlatmaydi. Bazani butunlay bo'shatish kerak bo'lsa, Neon'ning **SQL Editor** oynasida: `DROP TABLE passages, documents;`
+
+**Manzil sizib chiqsa:** Neon'da **Roles** bo'limida parolni yangilang, keyin Render'dagi qiymatni almashtiring.

@@ -1,7 +1,6 @@
 ## Now
-1.0.0 is live and tagged; the portfolio is complete. Deadline 2026-12-27.
-Next: the developer sends the submission form (SUBMISSION.md).
-After that: merge the branch feat/neon-uploads as 1.1.0.
+1.0.0 is submitted (2026-12-26). 1.1.0 is merged into main: uploaded documents live in Neon PostgreSQL.
+Next: DATABASE_URL on Render, deploy by hand, restart the service and check that an upload is still there.
 
 ## Open
 - [ ] Developer: check the 8 questions in eval/samples.json
@@ -10,14 +9,16 @@ After that: merge the branch feat/neon-uploads as 1.1.0.
 - [ ] Find out why Gemini refuses the embedding model from the developer's computer (403)
 - [ ] Developer: read the Russian and English page texts in app/static/texts.js
 - [ ] Developer: check the 10 English questions in eval/english.json
-- [ ] 1.1.0: uploads in Neon PostgreSQL, works on the branch feat/neon-uploads, merge and deploy
+- [ ] 1.1.0 on the live site: DATABASE_URL on Render, deploy, restart check, connection times to Neon
 - [ ] 1.2.0: login with roles
 - [ ] Developer: answer questions 15-17 in docs/OPEN_QUESTIONS.md
 
 ## Phases
-- [ ] Submit: the developer sends the form (SUBMISSION.md)
+- [ ] 7. After the submission: 1.1.0 on the live site, then 1.2.0
 
 ## Done
+- [x] Uploaded documents survive a restart: PostgreSQL with pgvector (1.1.0)
+- [x] Submitted by the developer (1.0.0)
 - [x] Phase 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md (1.0.0)
 - [x] Phase 5. Ship: live URL, docs/DEPLOY.md with rollback steps (0.5.0)
 - [x] Phase 4. Build (0.5.0)

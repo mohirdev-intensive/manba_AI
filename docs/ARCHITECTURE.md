@@ -12,7 +12,7 @@ flowchart LR
   User[Foydalanuvchi] --> Page[HTML sahifa] --> API[FastAPI]
   API --> Limit[So'rov va xarajat cheklovi] --> Search[Qidiruv: embedding + kalit so'z]
   Index --> Search
-  Upload[(Yuklangan hujjatlar, xotirada)] --> Search
+  Upload[(Yuklangan hujjatlar, Neon PostgreSQL)] --> Search
   Search --> LLM[Gemini: javob yozish] --> Check[Manbani tekshirish] --> Page
 ```
 
@@ -23,7 +23,7 @@ flowchart LR
 | Backend | Python, FastAPI | Cheklovlar serverda turadi; dasturchi backendni o'rganadi |
 | LLM | `gemini-3.5-flash-lite` (sozlamada almashtiriladi) | Bepul rejasi bor, pullikda arzon |
 | Embedding | `gemini-embedding-2`, 768 o'lcham | Shu kalit bilan ishlaydi |
-| Saqlash | Indeks fayli va server xotirasi | Hujjatlar kam, yuklanganlar vaqtincha; baza kerak emas |
+| Saqlash | Namuna Bank: indeks fayli. Yuklangan hujjatlar: Neon PostgreSQL + pgvector (`DATABASE_URL` bo'lmasa, server xotirasi) | Server qayta ishga tushsa ham yuklangan hujjat yo'qolmaydi |
 | Hosting | Render, bepul reja | Python server uchun mos, git orqali deploy |
 | Auth | Foydalanuvchi hisobi yo'q, bitta umumiy kirish kodi (bepul Gemini davrida) | 1-versiya doirasidan tashqari; yuklangan fayl tasodifiy sessiya kaliti bilan ajratiladi |
 | Test | pytest, GitHub Actions | Test o'tmasa deploy bo'lmaydi |
@@ -33,6 +33,28 @@ flowchart LR
 - **Bo'lak (chunk):** `id`, `hujjat_id`, band raqami yoki sahifa, sarlavha, matn, embedding.
 - **Sessiya:** tasodifiy kalit (cookie), yuklangan hujjatlari, tugash vaqti.
 - **So'rov yozuvi:** vaqt, model, prompt versiyasi, tokenlar, narx, davomiyligi, holati. **Savol matni yozilmaydi**, chunki unda shaxsiy ma'lumot bo'lishi mumkin.
+
+### Baza jadvallari (`app/database.py`)
+```mermaid
+erDiagram
+  documents ||--o{ passages : "o'chsa, bo'laklari ham o'chadi"
+  documents {
+    text id PK
+    text owner_hash "cookie'ning SHA-256 hash'i"
+    text title
+    text size "8 sahifa"
+    timestamptz expires_at "yuklangan vaqt + 24 soat"
+  }
+  passages {
+    text document_id PK, FK
+    integer number PK
+    text section
+    text place "4-sahifa"
+    text text
+    vector embedding "768 o'lcham, kichik faylda bo'sh"
+  }
+```
+Jadvallarni server birinchi murojaatda o'zi yaratadi. Bazada asl fayl ham, cookie'ning o'zi ham yo'q.
 
 ## 4. Asosiy oqimlar
 
@@ -48,9 +70,11 @@ Tekshiruv manba haqiqatan mavjudligini kafolatlaydi, lekin javob unga to'liq mos
 ### Hujjat yuklash (jonli saytda sozlamasiz faqat `documents/namuna-fayllar`; o'z fayli `UPLOADS=free` yoki `UPLOADS=paid` bilan)
 1. Foydalanuvchi ogohlantirishni o'qib, rozilik beradi. Rozilikni server ham tekshiradi.
 2. Server turi, soni (5 tagacha) va hajmini (10 MB gacha) tekshiradi, matnni alohida jarayonda oladi (`app/extract.py`: `pypdf`, `python-docx`; vaqt va xotira chegarasi bor, API kalit berilmaydi). Matn 81 000 belgidan oshsa, o'qish darhol to'xtaydi. Server bir vaqtda bitta faylni qabul qiladi va o'qiydi, bir odam kuniga 30 ta fayl yuklay oladi. Asl fayl saqlanmaydi.
-3. Matn raqamli band, topilmasa sahifa, sarlavha yoki xatboshi bo'yicha bo'linadi (`app/uploads.py`); embeddinglar xotirada turadi (namuna va 15 tagacha bo'lakli faylniki faqat qidiruv kerak bo'lganda hisoblanadi). PDF manbasida sahifa, Word'da bo'lim nomi ko'rsatiladi. Savol faqat tanlangan to'plamdan qidiriladi.
+3. Matn raqamli band, topilmasa sahifa, sarlavha yoki xatboshi bo'yicha bo'linadi (`app/uploads.py`); bo'lak va embeddinglar bazaga yoziladi (namuna va 15 tagacha bo'lakli faylniki faqat qidiruv kerak bo'lganda hisoblanadi). PDF manbasida sahifa, Word'da bo'lim nomi ko'rsatiladi. Savol faqat tanlangan to'plamdan qidiriladi.
    Egasi tasodifiy kalitli cookie bilan aniqlanadi (`HttpOnly`, `SameSite=Strict`).
-4. 24 soatdan keyin o'chadi. Bepul Render uxlasa yoki qayta ishga tushsa, **undan oldin ham o'chadi**: sahifada shu yoziladi.
+4. Har so'rovda egasi va muddat tekshiriladi: begona yoki muddati o'tgan hujjat bazadan chiqmaydi. 24 soatdan keyin hujjat darhol ko'rinmay qoladi, bazadan esa server ishga tushganda va har soatda o'chiriladi. Render uxlab qolsa, `.github/workflows/wake.yml` har soatda saytni uyg'otadi.
+5. Katta fayldan qidiruvni pgvector bajaradi (`<=>`, to'liq qidiruv). Bir odamda ko'pi bilan 450 bo'lak bor, shuning uchun vektor indeksi yo'q.
+6. Baza javob bermasa, faqat yuklangan hujjatlar ishlamaydi (`503`), Namuna Bank ishlayveradi. Bazani bir vaqtda ko'pi bilan 5 ta so'rov kutadi, shunda sekin baza butun saytni to'xtatmaydi. `/health` bazaga murojaat qilmaydi, aks holda bepul baza uxlamay, oylik soati tugaydi.
 
 ### Sifat testi
 `eval/` skripti 40 savolni o'tkazadi va quyidagilarni alohida yozadi: to'g'ri band birinchi 5 tada bormi, javob to'g'rimi, "topilmadi" to'g'ri aytildimi, narx va vaqt.
@@ -79,6 +103,8 @@ app/
   main.py          # FastAPI: sahifa, /api/ask, /api/documents, /health
   chunking.py      # hujjatni bandlarga bo'lish
   search.py        # embedding + BM25 qidiruv
+  uploads.py       # faylni o'qish, bo'laklash, xotirada saqlash
+  database.py      # yuklangan hujjatlarni PostgreSQL'da saqlash va qidirish
   build_index.py   # indeksni qayta hisoblash (hujjat o'zgarganda)
   llm.py           # Gemini bilan ishlash; boshqa xizmatga almashtirish shu yerda
   answer.py        # oqim va manbani tekshirish
