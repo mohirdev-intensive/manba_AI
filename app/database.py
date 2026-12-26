@@ -47,7 +47,7 @@ CREATE TABLE IF NOT EXISTS passages (
 MAX_CONNECTIONS = 5
 WAIT_SECONDS = 1.0
 CONNECTION = {
-    "connect_timeout": 10,
+    "connect_timeout": 5,  # for each of the three addresses Neon has; usually it takes under a second
     "prepare_threshold": None,  # Neon's pooler gives each transaction another session
     # Notice a connection that died silently: without these Linux waits about 15 minutes.
     "tcp_user_timeout": 15_000, "keepalives_idle": 10, "keepalives_interval": 5, "keepalives_count": 3,

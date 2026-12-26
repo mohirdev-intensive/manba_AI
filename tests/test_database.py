@@ -133,7 +133,8 @@ def test_the_database_finds_the_same_passages_as_memory(database):
     assert found[0][0] == passages[7].id and len(found[0]) == 5
 
 
-def test_uploads_at_the_same_moment_cannot_pass_the_limit(database):
+def test_uploads_at_the_same_moment_cannot_pass_the_limit(database, monkeypatch):
+    monkeypatch.setattr(database_module, "WAIT_SECONDS", 60)  # the test database may be far away
     store = DatabaseStore(database)
 
     def attempt(number):

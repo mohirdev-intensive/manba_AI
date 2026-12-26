@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres: # empty for every run, so no real address or password is needed here
-        image: pgvector/pgvector:pg17
+        image: pgvector/pgvector:pg18 # the version Neon runs
         env:
           POSTGRES_PASSWORD: only-for-tests
           POSTGRES_DB: test
