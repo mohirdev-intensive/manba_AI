@@ -33,7 +33,7 @@ manba_AI qoidalari va hujjatlari juda ko'p tashkilotlarning xodimlariga qulay.
 | Qaror | Nima tanladim | Nega | Muqobil |
 |---|---|---|---|
 | Stack | FastAPI va bitta HTML sahifa | Limit va byudjet serverda turadi, bitta Python servis muddatga sig'adi | Streamlit: limit va dizayn qiyinroq. Next.js + Supabase: ikkinchi til |
-| Ma'lumotlar bazasi | Avval fayl va xotira. 1.1.0 da yuklangan hujjatlar uchun Neon PostgreSQL + pgvector (hozir alohida branch'da) | Server qayta ishga tushsa, yuklangan fayl yo'qolardi | Supabase, Qdrant: bepul rejasi bir hafta ishlatilmasa to'xtaydi |
+| Ma'lumotlar bazasi | Avval fayl va xotira. 1.1.0 da yuklangan hujjatlar uchun Neon PostgreSQL + pgvector | Server qayta ishga tushsa, yuklangan fayl yo'qolardi | Supabase, Qdrant: bepul rejasi bir hafta ishlatilmasa to'xtaydi |
 | Hosting | Render, bepul reja | Byudjetdan kelib chiqib: pul ketmaydi va Python'ga mos. Kamchiligi: 15 daqiqada uxlaydi, birinchi ochilish sekin, xotira 512 MB | |
 
 Batafsil: `docs/decisions.md`
@@ -43,7 +43,7 @@ Batafsil: `docs/decisions.md`
 
 1. **Manbani serverda tekshirish.** Model manbani o'ylab topishi mumkin, server buni to'xtatadi. Lekin manba borligi javob to'g'ri degani emas. (`app/answer.py`)
 2. **Yangi savollar bilan tekshirish.** Avval 9/10, tuzatilgach 10/10. Halol raqam 9/10, chunki xatoni ko'rib tuzatdik (data leakage). (`eval/README.md`)
-3. **Xotira va baza farqi.** Xotira dastur bilan o'chadi, baza alohida turadi. Neon'da sinaldi: server qayta ishga tushdi, hujjat joyida qoldi. (`feat/neon-uploads` branch'i)
+3. **Xotira va baza farqi.** Xotira dastur bilan o'chadi, baza alohida turadi. Neon'da sinaldi: server qayta ishga tushdi, hujjat joyida qoldi. (`app/database.py`)
 
 ## 6. AI bilan qanday ishladim
 - Loyiha qanchaga tushdi: taxminan 15,7 soat (23–26-dekabr; 21–22-dekabr vaqti yozilmagan), token va AI obunasi narxi noma'lum, Gemini va hosting $0 (`ai-log/COSTS.md`)
@@ -59,7 +59,7 @@ Batafsil: `docs/decisions.md`
 ## 7. Qiyinchiliklar
 **Google embedding so'rovlarini rad etdi (403), Word fayl yuklanmadi.** Yechim: 15 tagacha bo'lak qidiruvsiz modelga beriladi. 8 savoldan 7 tasi to'g'ri. 403 sababi hali noma'lum.
 
-**Baza javob bermay qolsa, butun sayt sekinlashardi** (1.1.0 branch'ida). Buni mustaqil AI tekshiruvi topdi. Ulanishlar 5 taga cheklangach, sahifa 7,6 o'rniga 0,2 soniyada ochildi.
+**Baza javob bermay qolsa, butun sayt sekinlashardi** (1.1.0). Buni mustaqil AI tekshiruvi topdi. Ulanishlar 5 taga cheklangach, sahifa 7,6 o'rniga 0,2 soniyada ochildi.
 
 ## 8. Keyingi qadam
 Login va rollar (1.2.0) yoki frontend asoslari.

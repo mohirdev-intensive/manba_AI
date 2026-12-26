@@ -2,7 +2,7 @@
 
 <p align="center">
   O'zingiz yuklagan yoki tashkilot hujjatlari bo'yicha savollarga javob beradigan va har javobning manbasini ko'rsatadigan AI yordamchi.<br>
-  <sub>Versiya 0.5.0 · veb · Python, FastAPI, Gemini</sub>
+  <sub>Versiya 1.1.0 · veb · Python, FastAPI, PostgreSQL, Gemini</sub>
 </p>
 
 <p align="center"><a href="https://manba-ai.onrender.com"><b>Jonli sayt</b></a> · <a href="#2-qism-dasturchilar-uchun">Dasturchilar uchun</a> · <a href="CHANGELOG.md">O'zgarishlar</a></p>

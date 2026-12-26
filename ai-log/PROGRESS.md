@@ -22,4 +22,4 @@ Jami 69 ta prompt, o'rtacha 3,8. Baholarni AI qo'ygan.
 - Keyin takrorlash kerak: `needs review` dagi 15 mavzu (`savol` buyrug'i).
 
 ## Bosqichlar
-- Bajarilgan stage'lar: 5 (0.1.0 dan 1.0.0 gacha). 1.1.0 kodi alohida branch'da, hali chiqarilmagan.
+- Bajarilgan stage'lar: 5 (0.1.0 dan 1.0.0 gacha). 1.1.0 (hujjatlar bazada) topshirilgandan keyin main'ga qo'shildi.

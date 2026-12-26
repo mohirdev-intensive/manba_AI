@@ -17,6 +17,17 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-26 — Uploaded documents survive a server restart (1.1.0)
+Source: developer, 2026-12-26 ("when the server restarts, the files are lost")
+
+### Added
+- Uploaded documents are kept in Neon PostgreSQL with pgvector for 24 hours when `DATABASE_URL` is set. The original file is not stored.
+- The site is opened every hour by a GitHub workflow, so expired documents are deleted even when nobody visits.
+### Changed
+- The upload window says that the text stays in a database for 24 hours.
+- The page opens without waiting for the list of uploads. When the database does not answer, Namuna Bank questions still work.
+- Reading documents is limited to 60 requests a minute per visitor.
+
 ## 2026-12-26 — First full version, ready to submit (1.0.0)
 Source: developer, 2026-12-26 (portfolio answers in their own words)
 

@@ -106,7 +106,8 @@
 - [x] Testlar: qayta ishga tushish, begona hujjat, muddat
 - [x] Bazasi bor GitHub testi va saytni har soatda uyg'otish
 - [x] Haqiqiy Neon bazasida sinash (26-dekabr, kompyuterdan)
-- [ ] main'ga qo'shish, versiya, deploy
+- [x] main'ga qo'shish va versiya
+- [ ] Deploy: Render'da `DATABASE_URL`
 
 **Tayyor deb hisoblanadi:**
 - [ ] Jonli saytda yuklangan hujjat Render qayta ishga tushgandan keyin ham ro'yxatda turadi
