@@ -1,6 +1,6 @@
 ## Now
-1.0.0 is ready on main: portfolio, progress and costs are filled in. Deadline 2026-12-27.
-Next: push main and the tag, deploy by hand, then the developer sends the submission form.
+1.0.0 is live and tagged; the portfolio is complete. Deadline 2026-12-27.
+Next: the developer sends the submission form (SUBMISSION.md).
 After that: merge the branch feat/neon-uploads as 1.1.0.
 
 ## Open

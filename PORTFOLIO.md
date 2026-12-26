@@ -47,10 +47,10 @@ Batafsil: `docs/decisions.md`
 
 ## 6. AI bilan qanday ishladim
 - Loyiha qanchaga tushdi: taxminan 15,7 soat (23–26-dekabr; 21–22-dekabr vaqti yozilmagan), token va AI obunasi narxi noma'lum, Gemini va hosting $0 (`ai-log/COSTS.md`)
-- Promptlar soni: 69, o'rtacha baho: 4,0 (birinchi kun) → 4,2 (oxirgi kun), umumiy 3,8 (`ai-log/PROGRESS.md`)
+- Promptlar soni: 69 (1.0.0 gacha), o'rtacha baho: 4,0 (birinchi kun) → 4,2 (oxirgi kun), umumiy 3,8 (`ai-log/PROGRESS.md`)
 - Eng yaxshi promptlarim va nega:
-  - "AI'lar yaxshi javob beryapti, bizning modelimiz nima uchun kerak?"
-  - "Rejalar o'zgardi: 1.1.0: yuklangan hujjatlarni Neon PostgreSQL + pgvector'da saqlaymiz. Sababi: server qayta ishga tushsa, fayllar yo'qolyapti. (...) Avval reja va jadvallar sxemasini ko'rsat, tasdiqlaganimdan keyin kod yoz. Push'dan oldin so'ra." To'liq matni: `ai-log/sessions/2026-12-26.md`
+  - **"AI'lar yaxshi javob beryapti, bizning modelimiz nima uchun kerak?"** Tayyor vositalarni o'zim sinab ko'rib, loyihamiz haqiqatan kerakmi, deb shubhalandim. Shu savoldan keyin asosiy farqimiz aniq bo'ldi: tashkilot uchun umumiy hujjatlar bazasi va o'lchangan sifat.
+  - **"Telefonda dizayn juda noqulay, qulayroq qilish kerak. Variantlar ber, o'zgartiramiz. Hujjat yuklash va hujjatlar yuqorida katta bo'lib turibdi (...), savol va javob qismi esa juda kichkina."** Nima katta, nima kichik ekanini aniq aytdim, telefonimdan skrinshot yubordim va darrov kod emas, variantlar so'radim. Natijada 3 ta namunadan birini tanladim va telefonda chatga joy kengaydi. To'liq matni: `ai-log/sessions/2026-12-25.md`
 - AI xato qilgan joy va men uni qanday topdim:
   - **Yuklash tugmasi yo'q edi.** Telefondagi hujjatlar oynasida AI uni unutgan, testlar ham sezmagan. Ishlatib ko'rib topdim.
   - **Telefonda chat juda kichik edi.** AI ro'yxat yopiq holatdagina tekshirgan, men esa haqiqiy telefonda ko'rdim.
