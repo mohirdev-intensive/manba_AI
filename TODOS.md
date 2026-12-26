@@ -10,7 +10,7 @@ Next: PORTFOLIO.md answers 4-7 from the developer, then 1.0.0 from main and the 
 - [ ] Find out why Gemini refuses the embedding model from the developer's computer (403)
 - [ ] Developer: read the Russian and English page texts in app/static/texts.js
 - [ ] Developer: check the 10 English questions in eval/english.json
-- [ ] 1.1.0, branch feat/neon-uploads: try it on the real Neon database, merge after 1.0.0, deploy
+- [ ] 1.1.0, branch feat/neon-uploads: works on the real Neon database; merge after 1.0.0, deploy
 - [ ] 1.2.0: login with roles
 - [ ] Developer: answer questions 15-17 in docs/OPEN_QUESTIONS.md
 

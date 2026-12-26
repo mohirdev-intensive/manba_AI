@@ -105,7 +105,7 @@
 - [x] Neon PostgreSQL + pgvector: ikki jadval, saqlash, qidirish, o'chirish
 - [x] Testlar: qayta ishga tushish, begona hujjat, muddat
 - [x] Bazasi bor GitHub testi va saytni har soatda uyg'otish
-- [ ] Haqiqiy Neon bazasida sinash (dasturchi loyiha ochadi)
+- [x] Haqiqiy Neon bazasida sinash (26-dekabr, kompyuterdan)
 - [ ] main'ga qo'shish, versiya, deploy
 
 **Tayyor deb hisoblanadi:**
