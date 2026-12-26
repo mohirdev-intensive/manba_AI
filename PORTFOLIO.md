@@ -14,7 +14,7 @@ manba_AI qoidalari va hujjatlari juda ko'p tashkilotlarning xodimlariga qulay.
 - Jonli sayt: https://manba-ai.onrender.com
 - Repo: https://github.com/mohirdev-intensive/manba_AI
 - Dizayn: [docs/design/](docs/design/)
-- Demo video (1–2 daqiqa): <URL>
+- Demo video: hozircha yo'q
 
 ## 3. Mening rolim va jarayon
 **Hal qildim:**
@@ -32,30 +32,34 @@ manba_AI qoidalari va hujjatlari juda ko'p tashkilotlarning xodimlariga qulay.
 ## 4. Texnik qarorlar
 | Qaror | Nima tanladim | Nega | Muqobil |
 |---|---|---|---|
-| Stack | | | |
-| Ma'lumotlar bazasi | | | |
-| Hosting | | | |
+| Stack | FastAPI va bitta HTML sahifa | Limit va byudjet serverda turadi, bitta Python servis muddatga sig'adi | Streamlit: limit va dizayn qiyinroq. Next.js + Supabase: ikkinchi til |
+| Ma'lumotlar bazasi | Avval fayl va xotira. 1.1.0 da yuklangan hujjatlar uchun Neon PostgreSQL + pgvector (hozir alohida branch'da) | Server qayta ishga tushsa, yuklangan fayl yo'qolardi | Supabase, Qdrant: bepul rejasi bir hafta ishlatilmasa to'xtaydi |
+| Hosting | Render, bepul reja | Byudjetdan kelib chiqib: pul ketmaydi va Python'ga mos. Kamchiligi: 15 daqiqada uxlaydi, birinchi ochilish sekin, xotira 512 MB | |
 
 Batafsil: `docs/decisions.md`
 
 ## 5. Nimani o'rgandim (eng muhim bo'lim)
 > `ai-log/LEARNING.md` dan eng muhim 3–5 tasini tanlang va o'z so'zlaringiz bilan yozing.
 
-1. **<Mavzu>** — oldin bilmasdim ... endi tushunaman ... loyihada bu yerda ishlatdim: <fayl/havola>
-2.
-3.
+1. **Manbani serverda tekshirish.** Model manbani o'ylab topishi mumkin, server buni to'xtatadi. Lekin manba borligi javob to'g'ri degani emas. (`app/answer.py`)
+2. **Yangi savollar bilan tekshirish.** Avval 9/10, tuzatilgach 10/10. Halol raqam 9/10, chunki xatoni ko'rib tuzatdik (data leakage). (`eval/README.md`)
+3. **Xotira va baza farqi.** Xotira dastur bilan o'chadi, baza alohida turadi. Neon'da sinaldi: server qayta ishga tushdi, hujjat joyida qoldi. (`feat/neon-uploads` branch'i)
 
 ## 6. AI bilan qanday ishladim
-- Loyiha qanchaga tushdi: <soat>, <token>, <$> (`ai-log/COSTS.md`)
-- Promptlar soni: <N>, o'rtacha baho: <birinchi hafta> → <oxirgi hafta> (`ai-log/PROGRESS.md`)
-- Eng yaxshi promptim va nega:
+- Loyiha qanchaga tushdi: taxminan 15,7 soat (23–26-dekabr; 21–22-dekabr vaqti yozilmagan), token va AI obunasi narxi noma'lum, Gemini va hosting $0 (`ai-log/COSTS.md`)
+- Promptlar soni: 69, o'rtacha baho: 4,0 (birinchi kun) → 4,2 (oxirgi kun), umumiy 3,8 (`ai-log/PROGRESS.md`)
+- Eng yaxshi promptlarim va nega:
+  - "AI'lar yaxshi javob beryapti, bizning modelimiz nima uchun kerak?"
+  - "Rejalar o'zgardi: 1.1.0: yuklangan hujjatlarni Neon PostgreSQL + pgvector'da saqlaymiz. Sababi: server qayta ishga tushsa, fayllar yo'qolyapti. (...) Avval reja va jadvallar sxemasini ko'rsat, tasdiqlaganimdan keyin kod yoz. Push'dan oldin so'ra." To'liq matni: `ai-log/sessions/2026-12-26.md`
 - AI xato qilgan joy va men uni qanday topdim:
   - **Yuklash tugmasi yo'q edi.** Telefondagi hujjatlar oynasida AI uni unutgan, testlar ham sezmagan. Ishlatib ko'rib topdim.
   - **Telefonda chat juda kichik edi.** AI ro'yxat yopiq holatdagina tekshirgan, men esa haqiqiy telefonda ko'rdim.
   - **Ikkinchi fayl yuklanmadi.** Jonli saytda topdim. Ehtimoliy sabab: Google so'rovni rad etgan.
 
 ## 7. Qiyinchiliklar
-<Nima qiyin bo'ldi, qanday hal qildingiz.>
+**Google embedding so'rovlarini rad etdi (403), Word fayl yuklanmadi.** Yechim: 15 tagacha bo'lak qidiruvsiz modelga beriladi. 8 savoldan 7 tasi to'g'ri. 403 sababi hali noma'lum.
+
+**Baza javob bermay qolsa, butun sayt sekinlashardi** (1.1.0 branch'ida). Buni mustaqil AI tekshiruvi topdi. Ulanishlar 5 taga cheklangach, sahifa 7,6 o'rniga 0,2 soniyada ochildi.
 
 ## 8. Keyingi qadam
-<Qaysi bilim bo'shlig'ini keyingi loyihada to'ldirmoqchisiz.>
+Login va rollar (1.2.0) yoki frontend asoslari.
