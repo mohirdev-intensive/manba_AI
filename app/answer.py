@@ -8,7 +8,6 @@ import numpy as np
 from app.chunking import Passage
 from app.language import NAMES, Language, is_clean, language_of
 from app.llm import LLMError, Usage
-from app.search import PassageIndex
 
 Status = Literal["answered", "conflict", "not_found"]
 
@@ -37,6 +36,12 @@ class Model(Protocol):
     def generate_json(self, instructions: str, content: str, schema: dict) -> tuple[dict, Usage]: ...
 
 
+class Index(Protocol):
+    """PassageIndex in memory or DatabaseIndex in PostgreSQL."""
+
+    def search(self, question: str, vector: np.ndarray) -> list[Passage]: ...
+
+
 @dataclass(frozen=True)
 class Answer:
     status: Status
@@ -46,7 +51,7 @@ class Answer:
     usage: Usage
 
 
-def answer_question(question: str, index: PassageIndex, model: Model, instructions: str) -> Answer:
+def answer_question(question: str, index: Index, model: Model, instructions: str) -> Answer:
     retrieved = index.search(question, model.embed_query(question))
     return answer_from_passages(question, retrieved, model, instructions)
 

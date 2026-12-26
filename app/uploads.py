@@ -1,4 +1,7 @@
-"""Visitors' own documents: read, split, keep in memory for a day, show only to their owner."""
+"""Visitors' own documents: read, split, keep for a day, show only to their owner.
+
+UploadStore keeps them in memory; app/database.py has the same methods over PostgreSQL.
+"""
 import hashlib
 import json
 import os
@@ -49,14 +52,19 @@ class UploadError(Exception):
         self.code = code
 
 
+class StorageError(Exception):
+    """The database did not answer. The reason is already in the log, without private data."""
+
+
 @dataclass
 class Upload:
     id: str
     title: str
     size: str  # "8 sahifa"
     passages: list[Passage]
-    vectors: np.ndarray | None  # None: a sample or short file, embedded only when a search needs it
     expires: float
+    embedded: bool  # False: a sample or short file, embedded only when a search needs it
+    vectors: np.ndarray | None = None  # only in memory; the database searches its own
 
 
 def clean_title(name: str) -> str:
@@ -167,10 +175,10 @@ class UploadStore:
             self._forget_old()
             self._check_room(owner, len(passages))
             upload = Upload(
-                passages[0].document_id, title, size, passages, vectors,
-                self._clock() + LIFETIME_SECONDS,
+                passages[0].document_id, title, size, passages, self._clock() + LIFETIME_SECONDS,
+                embedded=vectors is not None, vectors=vectors,
             )
-            self._owners.setdefault(_hash(owner), {})[upload.id] = upload
+            self._owners.setdefault(owner_hash(owner), {})[upload.id] = upload
             return upload
 
     def check_room(self, owner: str, passages: int = 1) -> None:
@@ -179,21 +187,31 @@ class UploadStore:
             self._forget_old()
             self._check_room(owner, passages)
 
+    def index(self, owner: str, mine: list[Upload]) -> PassageIndex:
+        return PassageIndex(
+            [p for upload in mine for p in upload.passages],
+            np.concatenate([upload.vectors for upload in mine]),
+        )
+
     def list(self, owner: str) -> list[Upload]:
         with self._lock:
             self._forget_old()
-            return [*self._owners.get(_hash(owner), {}).values()]
+            return [*self._owners.get(owner_hash(owner), {}).values()]
+
+    def save_vectors(self, owner: str, upload: Upload, vectors: np.ndarray) -> None:
+        with self._lock:
+            upload.vectors, upload.embedded = vectors, True
 
     def delete(self, owner: str, document_id: str) -> bool:
         with self._lock:
-            return self._owners.get(_hash(owner), {}).pop(document_id, None) is not None
+            return self._owners.get(owner_hash(owner), {}).pop(document_id, None) is not None
 
     def forget_old(self) -> None:
         with self._lock:
             self._forget_old()
 
     def _check_room(self, owner: str, passages: int) -> None:
-        if len(self._owners.get(_hash(owner), {})) >= MAX_FILES:
+        if len(self._owners.get(owner_hash(owner), {})) >= MAX_FILES:
             raise UploadError("count")
         used = sum(len(u.passages) for uploads in self._owners.values() for u in uploads.values())
         if used + passages > MAX_TOTAL_PASSAGES:
@@ -208,12 +226,5 @@ class UploadStore:
                 del self._owners[owner]
 
 
-def index_of(uploads: list[Upload]) -> PassageIndex:
-    return PassageIndex(
-        [p for upload in uploads for p in upload.passages],
-        np.concatenate([upload.vectors for upload in uploads]),
-    )
-
-
-def _hash(owner: str) -> str:
+def owner_hash(owner: str) -> str:
     return hashlib.sha256(owner.encode("utf-8", "replace")).hexdigest()

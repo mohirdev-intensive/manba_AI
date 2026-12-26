@@ -602,7 +602,17 @@ addEventListener("hashchange", showView);
 $("language").value = language;
 labelThemeButton();
 try {
-  [info, mine] = await Promise.all([request("/api/collection"), request("/api/uploads")]);
+  // Not awaited: a slow database must not hold back the sample documents. New uploads wait for
+  // it, because the answer also brings the cookie that makes them this visitor's.
+  lastUpload = request("/api/uploads").then(
+    (saved) => {
+      mine = [...saved, ...mine];
+      const untouched = !$("turns").children.length && !$("question").value;
+      choose(saved.length && untouched ? "mine" : chosen);
+    },
+    (error) => addTurn({ question: "", status: "failed", answer: error.message }),
+  );
+  info = await request("/api/collection");
   $("set-sample").textContent = info.name;
   $("examples").append(
     ...info.examples.map((question) => listItem(button(question, () => ask(question)))),

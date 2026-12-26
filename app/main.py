@@ -3,9 +3,11 @@ import asyncio
 import hmac
 import json
 import logging
+import re
 import secrets
 import threading
-from collections.abc import Iterator
+from collections.abc import AsyncIterator, Iterator
+from contextlib import asynccontextmanager
 from functools import lru_cache
 from typing import Annotated, Literal
 from urllib.parse import unquote
@@ -21,13 +23,14 @@ from starlette.requests import ClientDisconnect
 from app.answer import Answer, Model, Status, answer_from_passages, answer_question
 from app.chunking import Passage, load_folder
 from app.config import COLLECTION, DOCUMENTS, INDEX, PROMPT, SAMPLE_FILES, STATIC, VERSION, Settings
+from app.database import DatabaseStore
 from app.limits import DailyBudget, RateLimiter, client_key
 from app.llm import Gemini, LLMError, embedding_cost
 from app.search import load_index
 from app.stats import DailyStats
 from app.uploads import (
-    FEW_PASSAGES, LIFETIME_SECONDS, MAX_FILE_BYTES, Upload, UploadError, UploadStore, clean_title,
-    index_of, read_file,
+    FEW_PASSAGES, LIFETIME_SECONDS, MAX_FILE_BYTES, StorageError, Upload, UploadError, UploadStore,
+    clean_title, read_file,
 )
 
 logger = logging.getLogger("uvicorn.error")
@@ -39,6 +42,7 @@ MAX_QUESTIONS_AT_ONCE = 5
 MAX_UPLOADS_AT_ONCE = 1  # reading a file takes memory, and the free server has 512 MB
 RECEIVE_SECONDS = 30  # to send one file
 UPLOADS_PER_DAY = 30  # per visitor: one person must not fill the memory shared by all
+CLEAN_EVERY_SECONDS = 60 * 60
 OWNER_COOKIE = "manba_owner"
 SECURITY_HEADERS = {
     "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; "
@@ -48,7 +52,30 @@ SECURITY_HEADERS = {
     "Cache-Control": "no-cache",  # after a deploy, visitors get the new page at once
 }
 
-app = FastAPI(title="manba_AI", version=VERSION, docs_url=None, redoc_url=None, openapi_url=None)
+
+async def forget_old_uploads() -> None:
+    """At the start and then every hour. Not in /health: the host asks for that every few seconds,
+    and a free database that never sleeps runs out of its monthly hours."""
+    while True:
+        try:
+            await asyncio.to_thread(uploads.forget_old)
+        except StorageError:
+            pass  # already logged; expired documents stay hidden, the next hour tries again
+        await asyncio.sleep(CLEAN_EVERY_SECONDS)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    if settings.secure_cookies and not settings.database_url:
+        logger.warning("DATABASE_URL is empty: uploaded documents are lost when the server restarts")
+    cleaning = asyncio.create_task(forget_old_uploads())
+    yield
+    cleaning.cancel()
+
+
+app = FastAPI(
+    title="manba_AI", version=VERSION, docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan
+)
 settings = Settings.from_env()
 passages = load_folder(DOCUMENTS)
 index = load_index(INDEX, passages)
@@ -59,8 +86,9 @@ everyone = RateLimiter(60)  # stays under the provider's limit of 100 embeddings
 budget = DailyBudget(settings.daily_budget_usd)
 stats = DailyStats()
 asking = threading.BoundedSemaphore(MAX_QUESTIONS_AT_ONCE)
-uploads = UploadStore()
+uploads = DatabaseStore(settings.database_url) if settings.database_url else UploadStore()
 sample_files = json.loads((SAMPLE_FILES / "files.json").read_text(encoding="utf-8"))
+reads_per_client = RateLimiter(60)
 uploads_per_client = RateLimiter(UPLOADS_PER_DAY, window=24 * 60 * 60)
 reading = threading.BoundedSemaphore(MAX_UPLOADS_AT_ONCE)
 
@@ -108,6 +136,11 @@ async def invalid_request(request: Request, error: RequestValidationError) -> JS
     return JSONResponse({"detail": "Savol 3 tadan 500 tagacha belgidan iborat bo'lsin."}, 422)
 
 
+@app.exception_handler(StorageError)
+async def storage_failed(request: Request, error: StorageError) -> JSONResponse:
+    return JSONResponse({"detail": "Yuklangan hujjatlar bazasi hozir javob bermayapti. Birozdan keyin urinib ko'ring."}, 503)
+
+
 @lru_cache
 def get_model() -> Model:
     return Gemini.from_env()
@@ -137,7 +170,14 @@ def allowed(request: Request, x_access_code: Annotated[str, Header()] = "") -> N
         raise HTTPException(401, "Kirish kodi noto'g'ri.")
 
 
+def may_read(request: Request) -> None:
+    """Pages that need no code still reach the database, which has a monthly limit."""
+    if not reads_per_client.allow(client_ip(request)):
+        raise HTTPException(429, "Savollar juda tez-tez yuborildi. Bir daqiqadan keyin urinib ko'ring.")
+
+
 Owner = Annotated[str, Cookie(alias=OWNER_COOKIE)]
+UPLOAD_ID = re.compile(r"u-[0-9a-f]{16}")
 
 
 @app.get("/")
@@ -148,7 +188,6 @@ def page() -> FileResponse:
 @app.get("/health")
 async def health() -> dict[str, str]:
     """Shows that the server is up and which version is deployed."""
-    uploads.forget_old()  # the host calls this often, so old files go on time
     return {"status": "ok", "version": VERSION}
 
 
@@ -165,10 +204,11 @@ def get_collection() -> dict:
     }
 
 
-@app.get("/api/documents/{document_id}")
+@app.get("/api/documents/{document_id}", dependencies=[Depends(may_read)])
 def get_document(document_id: str, owner: Owner = "") -> dict:
-    mine = [p for upload in uploads.list(owner) for p in upload.passages]
-    found = [p for p in passages + mine if p.document_id == document_id]
+    found = [p for p in passages if p.document_id == document_id]
+    if UPLOAD_ID.fullmatch(document_id):
+        found = [p for u in uploads.list(owner) if u.id == document_id for p in u.passages]
     if not found:
         raise HTTPException(404, "Bunday hujjat yo'q.")
     return {
@@ -197,7 +237,7 @@ def ask(
 ) -> AskResponse:
     mine = uploads.list(owner) if request.collection == "mine" else []
     if request.collection == "mine" and not mine:
-        raise HTTPException(409, "Avval hujjat yuklang. Eski hujjatlaringiz 24 soatdan keyin yoki server qayta ishga tushganda o'chgan bo'lishi mumkin.")
+        raise HTTPException(409, "Avval hujjat yuklang. Eski hujjatlaringiz 24 soatdan keyin o'chgan bo'lishi mumkin.")
     if not budget.available():
         raise HTTPException(503, "Bugungi savollar limiti tugadi. Ertaga qayta urinib ko'ring.")
     if not everyone.allow("all"):
@@ -206,7 +246,7 @@ def ask(
         raise HTTPException(503, "Hozir savollar ko'p. Bir necha soniyadan keyin urinib ko'ring.")
     try:
         if mine:
-            result = answer_from_uploads(request.question, mine, model)
+            result = answer_from_uploads(request.question, owner, mine, model)
         else:
             result = answer_question(request.question, index, model, instructions)
     except LLMError as error:
@@ -243,14 +283,14 @@ def ask(
     )
 
 
-def answer_from_uploads(question: str, mine: list[Upload], model: Model) -> Answer:
+def answer_from_uploads(question: str, owner: str, mine: list[Upload], model: Model) -> Answer:
     everything = [p for upload in mine for p in upload.passages]
     if len(everything) <= FEW_PASSAGES:
         return answer_from_passages(question, everything, model, instructions)
     for upload in mine:
-        if upload.vectors is None:
-            upload.vectors = embed(upload.title, upload.passages, model)
-    return answer_question(question, index_of(mine), model, instructions)
+        if not upload.embedded:
+            uploads.save_vectors(owner, upload, embed(upload.title, upload.passages, model))
+    return answer_question(question, uploads.index(owner, mine), model, instructions)
 
 
 def embed(title: str, found: list[Passage], model: Model) -> np.ndarray:
@@ -302,10 +342,11 @@ def remember_owner(response: Response, owner: str) -> str:
     return owner
 
 
-@app.get("/api/uploads")
+@app.get("/api/uploads", dependencies=[Depends(may_read)])
 def list_uploads(response: Response, owner: Owner = "") -> list[dict[str, str]]:
     """The page asks this first, so the cookie exists before any upload starts."""
-    return [describe(upload) for upload in uploads.list(remember_owner(response, owner))]
+    remember_owner(response, owner)
+    return [describe(upload) for upload in uploads.list(owner)]
 
 
 # The file is the whole request body, so no form parser is needed. The checks in the decorator
