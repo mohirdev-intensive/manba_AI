@@ -8,6 +8,15 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgres: # empty for every run, so no real address or password is needed here
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_PASSWORD: only-for-tests
+          POSTGRES_DB: test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 2s --health-timeout 5s --health-retries 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -17,3 +26,5 @@ jobs:
           cache-dependency-path: requirements*.txt
       - run: pip install -r requirements-dev.txt
       - run: pytest
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:only-for-tests@localhost:5432/test

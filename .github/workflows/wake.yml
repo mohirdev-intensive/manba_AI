@@ -1,0 +1,20 @@
+# The free host sleeps when nobody visits, and a sleeping server cannot delete expired documents.
+# Opening the site starts it, and the server deletes them at the start. No secrets are needed.
+# GitHub runs this only from the main branch, sometimes late, and turns it off after 60 days
+# without activity in the repository.
+name: wake the site
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  wake:
+    if: github.repository == 'mohirdev-intensive/manba_AI'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: curl --fail --silent --show-error --max-time 90 --retry 2 --retry-all-errors https://manba-ai.onrender.com/health
