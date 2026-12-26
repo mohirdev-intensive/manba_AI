@@ -89,13 +89,13 @@
 
 ## Stage 5 — Topshirish · 1.0.0
 **Vazifalar:**
-- [ ] README: skrinshotlar, jonli havola, test natijalari va cheklovlar
-- [ ] Dasturchi `PORTFOLIO.md` ni o'z so'zi bilan yozadi (Faza 6)
-- [ ] `ai-log/PROGRESS.md`, `ai-log/COSTS.md`
-- [ ] `SUBMISSION.md` ro'yxati bo'yicha tekshiruv
+- [x] README: skrinshotlar, jonli havola, test natijalari va cheklovlar
+- [x] Dasturchi `PORTFOLIO.md` ni o'z so'zi bilan yozadi (Faza 6)
+- [x] `ai-log/PROGRESS.md`, `ai-log/COSTS.md`
+- [x] `SUBMISSION.md` ro'yxati bo'yicha tekshiruv
 
 **Tayyor deb hisoblanadi:**
-- [ ] `SUBMISSION.md` dagi hamma band belgilangan
+- [x] `SUBMISSION.md` dagi hamma band belgilangan
 
 ## Stage 6 — Login va rollar · 1.1.0 (keyingi versiya)
 **Boshlash sharti:** 1.0.0 topshirildi.

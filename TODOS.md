@@ -1,6 +1,7 @@
 ## Now
-Phase 6, deadline 2026-12-27. 0.5.0 is live; the developer checked it on a real phone and it works.
-Next: the PORTFOLIO.md interview (the developer answers), then PROGRESS, COSTS and the submission.
+1.0.0 is ready on main: portfolio, progress and costs are filled in. Deadline 2026-12-27.
+Next: push main and the tag, deploy by hand, then the developer sends the submission form.
+After that: merge the branch feat/neon-uploads as 1.1.0.
 
 ## Open
 - [ ] Developer: check the 8 questions in eval/samples.json
@@ -9,13 +10,15 @@ Next: the PORTFOLIO.md interview (the developer answers), then PROGRESS, COSTS a
 - [ ] Find out why Gemini refuses the embedding model from the developer's computer (403)
 - [ ] Developer: read the Russian and English page texts in app/static/texts.js
 - [ ] Developer: check the 10 English questions in eval/english.json
-- [ ] Next version: login with roles
+- [ ] 1.1.0: uploads in Neon PostgreSQL, works on the branch feat/neon-uploads, merge and deploy
+- [ ] 1.2.0: login with roles
 - [ ] Developer: answer questions 15-17 in docs/OPEN_QUESTIONS.md
 
 ## Phases
-- [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
+- [ ] Submit: the developer sends the form (SUBMISSION.md)
 
 ## Done
+- [x] Phase 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md (1.0.0)
 - [x] Phase 5. Ship: live URL, docs/DEPLOY.md with rollback steps (0.5.0)
 - [x] Phase 4. Build (0.5.0)
 - [x] Own files on the free tier with a warning (0.5.0)

@@ -58,7 +58,7 @@ Bu loyihada aniq joyi ko'rsatilgan manba, zidlikni aytish, o'lchanadigan sifat v
 
 - Har savol alohida tushuniladi, oldingi savol eslab qolinmaydi.
 - Foydalanuvchi hisobi (login) yo'q, hamma bitta kirish kodi bilan kiradi.
-- Yuklangan fayllar server xotirasida turadi: sayt uxlasa yoki qayta ishga tushsa, 24 soatdan oldin ham o'chadi.
+- Yuklangan fayllar server xotirasida turadi: sayt uxlasa yoki qayta ishga tushsa, 24 soatdan oldin ham o'chadi. Bazada saqlash [alohida branch'da](https://github.com/mohirdev-intensive/manba_AI/tree/feat/neon-uploads) sinalyapti.
 - Ruscha javobda "сум" o'rniga ba'zan "сом" chiqadi.
 
 "Namuna Bank" va buyurtmachi **o'ylab topilgan**, faqat test va namoyish uchun. Haqiqiy bank hujjatlari ishlatilmaydi.

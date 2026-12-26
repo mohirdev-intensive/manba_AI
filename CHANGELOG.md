@@ -17,6 +17,14 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-26 — First full version, ready to submit (1.0.0)
+Source: developer, 2026-12-26 (portfolio answers in their own words)
+
+### Added
+- The portfolio, the progress report and the cost log are filled in.
+### Changed
+- README describes the current site with new screenshots, measured results and limits. The site itself works as in 0.5.0.
+
 ## 2026-12-25 — New phone layout and page language (0.5.0)
 Source: developer, 2026-12-25 (tested on a real phone: "the question and answer part is very small"; chose sample C)
 
