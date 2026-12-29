@@ -12,5 +12,7 @@
 | 2026-12-24 | Claude Code (desktop) / Claude Opus | 4 | ~3,5 (jurnal: 00:03–02:45, 12:14–13:05, 22:55–23:00) | unknown | unknown | Gemini bepul rejada: $0 |
 | 2026-12-25 | Claude Code (desktop) / Claude Opus | 4–6 | ~1,8 (jurnal: 00:05–00:13, 14:24–14:47, 17:21–18:35) | unknown | unknown | Gemini bepul rejada: $0 |
 | 2026-12-26 | Claude Code (desktop) / Claude Opus | 6, 1.1.0 rejasi va kodi | ~2,4 (jurnal: 13:23–15:46, tanaffuslar bilan) | unknown | unknown | Gemini, Neon va Render bepul rejada: $0 |
+| 2026-12-26 (davomi) | Claude Code (desktop) / Claude Opus | 1.0.0 va 1.1.0 ni chiqarish | ~0,5 (jurnal: 18:50–19:20) | unknown | unknown | $0 |
+| 2026-12-29 | Claude Code (desktop) / Claude Opus | 1.1.0 push va deploy | ~0,9 (jurnal: 16:50–16:55, 20:34–21:22) | unknown | unknown | Gemini, Neon va Render bepul rejada: $0 |
 
-**Jami:** ~15,7 soat (23–26-dekabr) · token unknown · narx unknown
+**Jami:** ~17,1 soat (23–29-dekabr) · token unknown · narx unknown

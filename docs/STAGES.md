@@ -107,10 +107,10 @@
 - [x] Bazasi bor GitHub testi va saytni har soatda uyg'otish
 - [x] Haqiqiy Neon bazasida sinash (26-dekabr, kompyuterdan)
 - [x] main'ga qo'shish va versiya
-- [ ] Deploy: Render'da `DATABASE_URL`
+- [x] Deploy: Render'da `DATABASE_URL` (29-dekabr)
 
 **Tayyor deb hisoblanadi:**
-- [ ] Jonli saytda yuklangan hujjat Render qayta ishga tushgandan keyin ham ro'yxatda turadi
+- [x] Jonli saytda yuklangan hujjat Render qayta ishga tushgandan keyin ham ro'yxatda turadi (29-dekabr, dasturchi tekshirdi)
 
 ## Stage 7 — Login va rollar · 1.2.0 (keyingi versiya)
 **Boshlash sharti:** 1.0.0 topshirildi.

@@ -8,6 +8,7 @@ that prevents it next time. Newest first.
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
 
+- 2026-12-29 — 1.1.0 was thought to be deployed, but Render had started no new deploy and `DATABASE_URL` was only in the local `.env` → Rule: a deploy is done when Render's Events shows the new commit as live and `/health` returns the new version.
 - 2026-12-26 — README still said 0.5.0 in the submitted 1.0.0 → Rule: at every release search the README for the old version number.
 - 2026-12-23 — The Gemini key was pasted into .env but the file was never saved, so the value stayed empty → Rule: check that a key is present (its length, never its value) before relying on it.
 - 2026-12-23 — Building the index failed with HTTP 429: every text in a batch counts toward the free limit of 100 per minute → Rule: read the provider's error body for the exact limit before changing code.

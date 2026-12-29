@@ -76,7 +76,7 @@ Rasmiy sahifalardan 2026-12-26 da tekshirildi: [rejalar](https://neon.com/docs/i
 
 1. https://neon.com da bepul loyiha oching. Region: **AWS Europe (Frankfurt)**, Render bilan bir joyda.
 2. **Connect** oynasida **Connection pooling** yoqilgan holda manzilni nusxalang (ichida `-pooler` bor).
-3. Render → **Environment** da `DATABASE_URL` ga yozing va qayta deploy qiling. Manzilda parol bor: repoga, chatga yoki skrinshotga tushmasin.
+3. Render → **Environment** da `DATABASE_URL` ni qo'lda qo'shing (`.env` Render'ga o'tmaydi) va **Manual Deploy → Deploy latest commit** ni bosing. **Events** da yangi commit **live** bo'lishini va `/health` yangi versiyani ko'rsatishini tekshiring. Manzilda parol bor: repoga, chatga yoki skrinshotga tushmasin.
 4. Testlar uchun shu loyihada **alohida, bo'sh baza** (database) oching, nomida `test` bo'lsin (masalan, `manba_test`), va manzilini faqat kompyuterdagi `.env` ga `TEST_DATABASE_URL` deb yozing. Testlar undagi hamma narsani o'chiradi.
 
 Jadvallarni server o'zi yaratadi. Tekshirish: o'ylab topilgan fayl yuklang, Render'da **Manual Deploy → Restart service** bosing, sahifani yangilang: hujjat ro'yxatda turishi kerak.

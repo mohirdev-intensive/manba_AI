@@ -1,6 +1,6 @@
 ## Now
-1.0.0 is submitted (2026-12-26). 1.1.0 is merged into main: uploaded documents live in Neon PostgreSQL.
-Next: DATABASE_URL on Render, deploy by hand, restart the service and check that an upload is still there.
+1.0.0 is submitted (2026-12-26). 1.1.0 is live (2026-12-29): the developer restarted the service and the uploaded document was still there.
+Next: check that the hourly wake workflow really runs, then choose between 1.2.0 (login) and review questions.
 
 ## Open
 - [ ] Developer: check the 8 questions in eval/samples.json
@@ -9,15 +9,16 @@ Next: DATABASE_URL on Render, deploy by hand, restart the service and check that
 - [ ] Find out why Gemini refuses the embedding model from the developer's computer (403)
 - [ ] Developer: read the Russian and English page texts in app/static/texts.js
 - [ ] Developer: check the 10 English questions in eval/english.json
-- [ ] 1.1.0 on the live site: DATABASE_URL on Render, deploy, restart check, connection times to Neon
+- [ ] The hourly "wake the site" workflow had no runs 4 hours after the push: run it once by hand, check the schedule again
+- [ ] Every database call adds about 1.3 s on the live site: decide whether a connection pool is worth it
 - [ ] 1.2.0: login with roles
 - [ ] Developer: answer questions 15-17 in docs/OPEN_QUESTIONS.md
 
 ## Phases
-- [ ] 7. After the submission: 1.1.0 on the live site, then 1.2.0
+- [ ] 7. After the submission: 1.2.0
 
 ## Done
-- [x] Uploaded documents survive a restart: PostgreSQL with pgvector (1.1.0)
+- [x] Uploaded documents survive a restart, checked on the live site: PostgreSQL with pgvector (1.1.0)
 - [x] Submitted by the developer (1.0.0)
 - [x] Phase 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md (1.0.0)
 - [x] Phase 5. Ship: live URL, docs/DEPLOY.md with rollback steps (0.5.0)
