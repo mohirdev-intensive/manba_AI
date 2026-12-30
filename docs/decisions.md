@@ -12,6 +12,11 @@ Consequence: Neon now holds the text too, and can restore deleted data for up to
 Rejected: Supabase and Qdrant (free projects pause after a week without use); a disk on Render (not on the free plan); keeping the original files (not needed for answers, more to lose).
 Revisit when: login arrives, Namuna Bank also moves to the database, or the free hours run out.
 
+## 2026-12-30 — ASSUMPTION: deleting expired documents within several hours is good enough
+Why: this corrects the "1–2 hours" in the 2026-12-26 entry about the hourly ping. GitHub started the workflow only twice in the first night, more than 5 hours apart. An expired document is hidden at once anyway, so only the delete is late. The developer can overrule this.
+Rejected: an outside cron service (one more account to look after); a paid server that never sleeps.
+Revisit when: real private documents are uploaded, or the gap grows beyond a day.
+
 ## 2026-12-26 — Expired documents are deleted at the start, every hour, and with the help of an hourly ping
 Why: an expired document is hidden at once, because every query checks the deadline. Deleting it needs a running server, and the free host sleeps. A GitHub workflow opens `/health` every hour; that starts the server, and it deletes at the start. The workflow needs no secret. Usually the row is gone within 1–2 hours after the deadline.
 Limit: GitHub may run it late, and turns it off after 60 days without activity in the repository.
