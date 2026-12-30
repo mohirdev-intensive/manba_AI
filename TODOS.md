@@ -1,6 +1,7 @@
 ## Now
 1.0.0 is submitted (2026-12-26). 1.1.0 is live (2026-12-29): the developer restarted the service and the uploaded document was still there.
-Next: check that the hourly wake workflow really runs, then choose between 1.2.0 (login) and review questions.
+The wake workflow works, but GitHub runs it about every 5 hours, not every hour; the README says so.
+Next: review questions (15 topics), then the plan for 1.2.0 (login).
 
 ## Open
 - [ ] Developer: check the 8 questions in eval/samples.json
@@ -9,7 +10,6 @@ Next: check that the hourly wake workflow really runs, then choose between 1.2.0
 - [ ] Find out why Gemini refuses the embedding model from the developer's computer (403)
 - [ ] Developer: read the Russian and English page texts in app/static/texts.js
 - [ ] Developer: check the 10 English questions in eval/english.json
-- [ ] The hourly "wake the site" workflow had no runs 4 hours after the push: run it once by hand, check the schedule again
 - [ ] Every database call adds about 1.3 s on the live site: decide whether a connection pool is worth it
 - [ ] 1.2.0: login with roles
 - [ ] Developer: answer questions 15-17 in docs/OPEN_QUESTIONS.md

@@ -58,7 +58,7 @@ Bu loyihada aniq joyi ko'rsatilgan manba, zidlikni aytish, o'lchanadigan sifat v
 
 - Har savol alohida tushuniladi, oldingi savol eslab qolinmaydi.
 - Foydalanuvchi hisobi (login) yo'q, hamma bitta kirish kodi bilan kiradi.
-- Yuklangan hujjat 24 soatdan keyin darhol ko'rinmay qoladi, bazadan esa odatda yana 1–2 soat ichida o'chiriladi. Neon o'chirilgan ma'lumotni 6 soatgacha tiklay oladi.
+- Yuklangan hujjat 24 soatdan keyin darhol ko'rinmay qoladi, bazadan esa keyinroq, odatda bir necha soat ichida o'chiriladi (sayt uxlab yotgan bo'lsa, uni GitHub taxminan 5 soatda bir uyg'otyapti). Neon o'chirilgan ma'lumotni 6 soatgacha tiklay oladi.
 - Ruscha javobda "сум" o'rniga ba'zan "сом" chiqadi.
 
 "Namuna Bank" va buyurtmachi **o'ylab topilgan**, faqat test va namoyish uchun. Haqiqiy bank hujjatlari ishlatilmaydi.

@@ -81,7 +81,7 @@ Rasmiy sahifalardan 2026-12-26 da tekshirildi: [rejalar](https://neon.com/docs/i
 
 Jadvallarni server o'zi yaratadi. Tekshirish: o'ylab topilgan fayl yuklang, Render'da **Manual Deploy → Restart service** bosing, sahifani yangilang: hujjat ro'yxatda turishi kerak.
 
-**Soatlik uyg'otish:** `.github/workflows/wake.yml` faqat `main` da ishlaydi. Repoda 60 kun o'zgarish bo'lmasa, GitHub uni o'chiradi: **Actions → wake the site → Enable workflow**.
+**Uyg'otish:** `.github/workflows/wake.yml` faqat `main` da ishlaydi. Jadvalda har soat yozilgan, lekin GitHub ko'p ishga tushirishni o'tkazib yuboradi: 29–30-dekabrda ikki ishga tushish orasi 5 soatdan oshdi. Repoda 60 kun o'zgarish bo'lmasa, GitHub uni o'chiradi: **Actions → wake the site → Enable workflow**.
 
 **Orqaga qaytarish:** kodni 5-bo'limdagidek qaytaring. Eski versiya bazani ishlatmaydi. Bazani butunlay bo'shatish kerak bo'lsa, Neon'ning **SQL Editor** oynasida: `DROP TABLE passages, documents;`
 
