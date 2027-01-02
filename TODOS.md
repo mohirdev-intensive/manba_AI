@@ -1,7 +1,7 @@
 ## Now
 1.0.0 is submitted (2026-12-26). 1.1.0 is live (2026-12-29): the developer restarted the service and the uploaded document was still there.
 The wake workflow works, but GitHub runs it about every 5 hours, not every hour; the README says so.
-Next: review questions (15 topics), then the plan for 1.2.0 (login).
+First review round done (5 questions, 11 topics left). Next: the plan for 1.2.0 (login).
 
 ## Open
 - [ ] Developer: check the 8 questions in eval/samples.json

@@ -63,6 +63,7 @@
 - **Muqobil:** Promptda "manbani o'ylab topma" deyish. Yordam beradi, lekin kafolat emas.
 - **Tekshiruv savoli:** Manba haqiqiy bo'lsa, javob ham albatta to'g'rimi?
 - **Javob (2026-12-23):** "Har doim ham emas: model noto'g'ri tushungan yoki manba eskirgan bo'lishi mumkin." To'g'ri. Qo'shimcha: qidiruv kerakli bandni topmay, o'xshashini topgan bo'lishi ham mumkin. Shuning uchun band topilishi va javob to'g'riligi alohida o'lchanadi.
+- **Takrorlash (2027-01-02):** Band haqiqiy, lekin javob uni noto'g'ri aytsa-chi? "Yo'q, kod faqat band borligini tekshiradi, ma'nosini emas." To'g'ri. Xatoni foydalanuvchi asl band matnidan, biz esa test savollaridan bilamiz; test jonli saytdagi yangi savollarni qamramaydi.
 - **Holat:** understood
 
 ## 2026-12-23 — Hujjatni bandlarga bo'lish (chunking)
@@ -155,7 +156,7 @@
 - **Nega:** Prompt iltimos, kafolat emas. Kod esa har safar bir xil ishlaydi. Xuddi shu usul bilan manbalar ham tekshiriladi.
 - **Muqobil:** Promptni yana kuchaytirish. Arzon, lekin xato kamayadi, yo'qolmaydi.
 - **Tekshiruv savoli:** Eski test 40/40 ko'rsatgan, lekin aralash javoblar bor edi. Test nega buni sezmagan?
-- **Holat:** needs review
+- **Holat:** understood (2027-01-02; savol: promptda aytilgan bo'lsa ham, nega kod bilan tekshiramiz? Dasturchi: "prompt buyruq, kod esa nazorat")
 
 ## 2026-12-24 — Teg nima uchun kerak
 - **Faza / stage:** 4 / 4-bosqich
@@ -171,7 +172,7 @@
 - **Nega:** Qidiruv ko'p matndan keraklisini ajratadi. Matn oz bo'lsa, ajratadigan narsa yo'q, qidiruv esa yana bitta tashqi xizmatga bog'lab qo'yadi. U rad etsa, hammasi to'xtaydi.
 - **Muqobil:** Vektorlarni oldindan hisoblab saqlash. Hujjat ko'p bo'lsa shu to'g'ri, lekin har savolga baribir embedding kerak.
 - **Tekshiruv savoli:** Nega Namuna Bank uchun ham shunday qilib, hamma hujjatni modelga bermaymiz?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-30; dasturchi: "hujjatlar ko'p, hammasini yuborsak limit tez tugaydi")
 
 ## 2026-12-25 — Bitta HTML, ikki xil ko'rinish (responsive dizayn)
 - **Faza / stage:** 4 / 0.5.0
@@ -195,7 +196,7 @@
 - **Nega:** Xotira dastur bilan birga yo'qoladi, baza esa alohida serverda turadi. Bepul Render uxlaganda ham dastur to'xtaydi.
 - **Muqobil:** Xotirada qoldirish: tez va sodda, lekin qayta ishga tushganda hammasi yo'qoladi.
 - **Tekshiruv savoli:** Nega hujjat egasini cookie'ning o'zi bilan emas, uning hash'i bilan saqlaymiz?
-- **Holat:** needs review
+- **Holat:** understood (2027-01-02; dasturchi: "xesh cookie'ni himoya qiladi, lekin hujjat matni bazada ochiq turadi")
 
 ## 2026-12-26 — Yashirish va o'chirish bir narsa emas
 - **Faza / stage:** 4 / 1.1.0
@@ -203,4 +204,4 @@
 - **Nega:** O'chirish uchun server uyg'oq bo'lishi kerak. Faqat o'chirishga tayansak, server uxlaganda eski hujjat keyin ko'rinib qolardi.
 - **Muqobil:** Faqat jadval bo'yicha o'chirish: kechiksa, muddati o'tgan hujjat ko'rinadi.
 - **Tekshiruv savoli:** Nega `/health` bazaga murojaat qilmasligi kerak?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-30, ishora bilan; savol: muddati o'tgan, lekin hali o'chmagan hujjat nega ko'rinmaydi? Dasturchi: "faqat muddati tugamagan hujjatlarni ber")
